@@ -1,0 +1,140 @@
+{
+  "status": "TIMEOUT",
+  "error": "qwen-ai ask timed out after 900s",
+  "url": "https://chat.qwen.ai/c/f15ba17d-273e-47b1-a872-40dcaae414da",
+  "page": "C0D26ED6CE5240A067D33B1FC0D7CEBE",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796838877922
+    },
+    {
+      "phase": "confirmed"
+    },
+    {
+      "phase": "foreground_recovery",
+      "error": "FOCUS_REQUIRED: {\"before\":{\"focused\":false,\"url\":\"https://chat.qwen.ai/c/f15ba17d-273e-47b1-a872-40dcaae414da\",\"vis\":\"hidden\"},\"after\":{\"focused\":true,\"url\":\"https://chat.qwen.ai/c/f15ba17d-273e-47b1-a872-40dcaae414da\",\"vis\":\"hidden\"},\"page\":\"C0D26ED6CE5240A067D33B1FC0D7CEBE\"}"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Предпросмотр 06_Инструкция по установки Альт - 18201.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 06_Инструкция по установки Альт - 18201.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Редактировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Свернуть код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Прокрутить вниз",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Стоп",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": false,
+    "url": "https://chat.qwen.ai/c/f15ba17d-273e-47b1-a872-40dcaae414da",
+    "vis": "hidden"
+  }
+}

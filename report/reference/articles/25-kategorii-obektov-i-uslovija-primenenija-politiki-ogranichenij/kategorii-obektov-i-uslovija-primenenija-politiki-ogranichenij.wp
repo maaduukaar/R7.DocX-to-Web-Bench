@@ -1,0 +1,56 @@
+<h1>Категории объектов и условия применения политики ограничений</h1>
+
+<h2>1. Общее описание</h2>
+Администратор ведёт справочник категорий для классификации файлов и папок. Пользователи назначают категории объектам в модуле «Диск» и ищут объекты по категориям. Порядок работы:
+<ul>
+ 	<li>Создаётся категория.</li>
+ 	<li>При необходимости на категорию настраивается политика ограничений.</li>
+ 	<li>Категория назначается файлам и папкам.</li>
+</ul>
+Политика ограничений необязательна: категорию можно создать и назначить объектам и без неё. Тогда категория работает как метка для классификации и поиска.
+<h2>2. Модуль управления</h2>
+<h3>2.1. Категории объектов в разделе «Политики»</h3>
+В разделе «Политики» под блоком «Политика ограничений» добавлен блок «Категории объектов». Для каждой категории показаны название, описание и кому она доступна; системные категории помечены «Системная». Новая категория добавляется кнопкой «Добавить категорию».
+
+[caption id="attachment_71809" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-scaled.jpg"><img class="wp-image-71809 size-full" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-scaled.jpg" alt="" width="2560" height="1251" /></a> Раздел «Политики»: блок «Категории объектов» под блоком «Политика ограничений»[/caption]
+
+[caption id="attachment_71810" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-1-scaled.jpg"><img class="size-full wp-image-71810" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-1-scaled.jpg" alt="" width="2560" height="1251" /></a> Список категорий объектов[/caption]
+<h3>2.2. Окно добавления и редактирования категории</h3>
+Категория создаётся и редактируется в модальном окне: название (обязательное), описание и круг пользователей, которые могут её использовать. Доступны варианты «Все пользователи», «Пользователи с ролью» (с выбором роли) и «Только администраторы».
+
+[caption id="attachment_71811" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-2-scaled.jpg"><img class="size-full wp-image-71811" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-2-scaled.jpg" alt="" width="2560" height="1251" /></a> Окно добавления категории[/caption]
+
+[caption id="attachment_71812" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-3-scaled.jpg"><img class="size-full wp-image-71812" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-3-scaled.jpg" alt="" width="2560" height="1251" /></a> Окно добавления категории, выбран вариант «Пользователи с ролью»[/caption]
+<h3>2.3. Контекстное меню для действий с категорией</h3>
+У каждой категории в списке есть контекстное меню с действиями над ней.
+<h3>2.4. Фильтрация категорий</h3>
+Список категорий можно отфильтровать по типу и по праву назначения.
+<h3>2.5. Условия применения политики ограничения</h3>
+В окно добавления политики ограничения добавлен блок «Условия применения» с двумя условиями. Условие «Сеть»: политика действует в любой сети, только во внутренней (адреса из настройки «IP-адреса внутренней сети») или только во внешней (все остальные подключения). Условие «Категории»: политика действует на файлы и папки с выбранными категориями, в том числе унаследованными от папки; если категории не выбраны, политика действует на все файлы и папки.
+
+[caption id="attachment_71813" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-4-scaled.jpg"><img class="size-full wp-image-71813" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-4-scaled.jpg" alt="" width="2560" height="1251" /></a> Окно добавления политики ограничения, блок «Условия применения»[/caption]
+
+[caption id="attachment_71814" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-5-scaled.jpg"><img class="size-full wp-image-71814" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-5-scaled.jpg" alt="" width="2560" height="1251" /></a> Выбор категорий для политики[/caption]
+
+Кому запретить действие, выбирается в блоке «Выберите кому запретить действие»: можно добавить группы и пользователей или включить переключатель «Все сотрудники, кроме».
+
+[caption id="attachment_71815" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-6-scaled.jpg"><img class="size-full wp-image-71815" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-6-scaled.jpg" alt="" width="2560" height="1251" /></a> Политика с условиями по сети и категориям и выбранными группой и пользователем[/caption]
+<h2>3. Модуль «Диск»</h2>
+<h3>3.1. Пункт «Назначить категорию» в контекстном меню</h3>
+В контекстное меню файла и папки добавлен пункт «Назначить категорию».
+
+[caption id="attachment_71816" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-7-scaled.jpg"><img class="size-full wp-image-71816" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-7-scaled.jpg" alt="" width="2560" height="1273" /></a> Контекстное меню папки с пунктом «Назначить категорию»[/caption]
+<h3>3.2. Поиск по категориям</h3>
+В расширенный поиск добавлен выпадающий список «Категории». Можно выбрать одну или несколько категорий.
+<h3>3.3. Окно назначения категории</h3>
+Окно «Назначение категории» открывается из контекстного меню. Категории разделены на системные, категории организации (их создаёт администратор) и пользовательские, нужные отмечаются чекбоксами. Кнопка «Создать категорию» позволяет добавить свою категорию, не выходя из окна. После сохранения показывается уведомление «Категории сохранены».
+
+[caption id="attachment_71817" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-8-scaled.jpg"><img class="size-full wp-image-71817" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-8-scaled.jpg" alt="" width="2560" height="1251" /></a> Окно «Назначение категории»[/caption]
+
+[caption id="attachment_71818" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-9-scaled.jpg"><img class="size-full wp-image-71818" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-9-scaled.jpg" alt="" width="2560" height="1251" /></a> Уведомление «Категории сохранены»[/caption]
+<h3>3.4. Категории в свойствах объекта</h3>
+Назначенные категории отображаются в свойствах файла или папки, в строке «Категории».
+
+[caption id="attachment_71819" align="aligncenter" width="2560"]<a href="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-10-scaled.jpg"><img class="size-full wp-image-71819" src="http://support.r7-office.ru/wp-content/uploads/2026/11/kategorii-obektov-10-scaled.jpg" alt="" width="2560" height="1251" /></a> Категория в свойствах папки[/caption]
+<h3>3.5. Наследование категорий</h3>
+Категории, назначенные для папки, автоматически применяются и для вложенных в нее подпапок, файлов.

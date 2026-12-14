@@ -1,0 +1,40 @@
+<h1>Работа с облачными сервисами</h1>
+
+Редактор Р7 Офис позволяет напрямую работать с файлами, хранящимися в облачных хранилищах. Это дает возможность открывать, сохранять и редактировать документы в облаке без необходимости их предварительной загрузки на компьютер.
+<h2>Подключение облака</h2>
+Чтобы работать с файлами, сначала нужно подключить облачное хранилище. На стартовом экране редактора нажмите кнопку «Совместная работа», здесь находится управление подключением к облачным сервисам:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami.jpg"><img class="aligncenter wp-image-45136" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-e1770972639782.jpg" alt="" width="290" height="546" /></a>
+
+Откроется панель «Подключитесь к облаку». Если вы подключаете хранилище впервые, список будет пуст. Нажмите кнопку в зависимости от желаемого сервиса для подключения к экосистеме Р7. Например VK WorkSpace или Р7-Диск.
+
+В открывшемся окне выберите тип облачного сервиса для подключения:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-1.png"><img class="aligncenter size-full wp-image-61915" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-1.png" alt="" width="903" height="531" /></a>
+
+&nbsp;
+
+Р7 Офис / Р7 Диск: Для подключения к корпоративному или персональному облаку Р7. Введите адрес вашего облачного офиса и нажмите «Подключить»:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-2.jpg"><img class="aligncenter wp-image-45140" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-2.jpg" alt="" width="477" height="272" /></a>
+
+Облако Mail.ru (VK WorkSpace): Для подключения к личному хранилищу Облако Mail.ru. Нажмите «Подключить»:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-3.jpg"><img class="aligncenter wp-image-45141" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-3.jpg" alt="" width="477" height="274" /></a>
+
+После нажатия на кнопку откроется окно авторизации в облаке. В поле «Email account name» необходимо ввести логин почтового аккаунта и выбрать домен из выпадающего списка, затем нажмите кнопку «Sign In»:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-4.jpg"><img class="aligncenter wp-image-45142" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-4.jpg" alt="" width="312" height="511" /></a>
+<h2>Доступ к файлам в облаке</h2>
+После успешного подключения облако появится в списке на стартовом экране в разделе «Подключенные облака». Чтобы открыть файл из облака:
+<ol>
+ 	<li>Нажмите на имя подключенного облака;</li>
+ 	<li>В окне редактора откроется файловый менеджер, отображающий содержимое облачного хранилища.</li>
+</ol>
+Перейдите в нужную папку и дважды кликните по документу, чтобы открыть его для просмотра и редактирования.
+<h2>Управление подключениями</h2>
+Все добавленные облака отображаются в левой части стартового экрана. Чтобы отключить облачное хранилище или выйти из учетной записи, нажмите на его название правой кнопкой мыши и выберите соответствующий пункт в контекстном меню:
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-6.jpg"><img class="aligncenter wp-image-45144 size-full" src="http://support.r7-office.ru/wp-content/uploads/2026/02/rabota-s-oblachnymi-servisami-6.jpg" alt="" width="406" height="237" /></a>
+
+&nbsp;

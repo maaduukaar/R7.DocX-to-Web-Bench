@@ -1,0 +1,73 @@
+<h1>Р7 Проекты — Участники проекта: роли и пригласительные ссылки</h1>
+
+<h2>Добавление участника проекта</h2>
+1. Для добавления участника проекта нажмите кнопку <img class="alignnone wp-image-72345" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-1.png" width="14" height="20" /> <strong>Действия</strong> у названия проекта и выберите <strong>Участники</strong>.
+
+2. В окне <strong>Участники проекта</strong> нажмите кнопку <strong>Добавить участника</strong>:
+
+[caption id="attachment_72346" align="aligncenter" width="533"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-2.png"><img class="aligncenter wp-image-72346" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-2.png" alt="Кнопка «Добавить участника» в окне «Участники проекта»" width="533" height="515" /></a> Кнопка «Добавить участника» в окне «Участники проекта»[/caption]
+
+3. В окне <strong>Добавить участника</strong> в первом поле начните вводить e-mail пользователя или его имя/фамилию. Ниже поля отобразится результат поиска, кликните по найденному участнику. Доступен множественный ввод пользователей:
+
+[caption id="attachment_72347" align="aligncenter" width="533"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-3.png"><img class="aligncenter wp-image-72347" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-3.png" alt="Окно «Добавить участника»" width="533" height="294" /></a> Окно «Добавить участника»[/caption]
+
+4. В поле <strong>Роль в проекте</strong> выберите роль из доступных:
+<table style="width: 100%; table-layout: fixed;">
+<thead>
+<tr>
+<th style="text-align: center; width: 28%;"><strong>Роль</strong></th>
+<th style="text-align: center; width: 72%;"><strong>Описание</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Просмотр</td>
+<td>Только чтение</td>
+</tr>
+<tr>
+<td>Комментирование</td>
+<td>Просмотр + комментирование</td>
+</tr>
+<tr>
+<td>Ревью</td>
+<td>Комментирование + смена статусов задач</td>
+</tr>
+<tr>
+<td>Редактирование</td>
+<td>Полноценная работа с задачами, спринтами и папками</td>
+</tr>
+<tr>
+<td>Полный доступ</td>
+<td>Редактирование + удаление проекта, импорт/экспорт, настройки</td>
+</tr>
+<tr>
+<td>Владелец проекта</td>
+<td>Полный доступ</td>
+</tr>
+</tbody>
+</table>
+[note type="clarification"]Роли иерархичны: каждая следующая включает права предыдущих. Владелец проекта всегда имеет полный доступ.[/note]
+
+5. Нажмите кнопку <strong>Добавить</strong>.
+<h2>Изменение роли участника проекта</h2>
+1. Для изменения роли участника проекта нажмите кнопку <img class="alignnone wp-image-72345" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-1.png" width="14" height="20" /> <strong>Действия</strong> у названия проекта и выберите <strong>Участники</strong>.
+
+2. В окне <strong>Участники проекта</strong> напротив участника раскройте список ролей и выберите новую роль:
+
+[caption id="attachment_72348" align="aligncenter" width="481"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-4.png"><img class="aligncenter wp-image-72348" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-4.png" alt="Выпадающий список выбора роли участника в окне «Участники проекта»" width="481" height="278" /></a> Выпадающий список выбора роли участника в окне «Участники проекта»[/caption]
+<h2>Удаление участника проекта</h2>
+1. Для удаления участника проекта нажмите кнопку <img class="alignnone wp-image-72345" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-1.png" width="14" height="20" /> <strong>Действия</strong> у названия проекта и выберите <strong>Участники</strong>.
+
+2. В окне <strong>Участники проекта</strong> напротив участника раскройте список ролей и нажмите Удалить:
+
+[caption id="attachment_72349" align="aligncenter" width="503"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-5.png"><img class="aligncenter wp-image-72349" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-5.png" alt="Кнопка «Удалить» в меню управления ролью участника" width="503" height="280" /></a> Кнопка «Удалить» в меню управления ролью участника[/caption]
+<h2>Создание пригласительной ссылки</h2>
+1. Для создания пригласительной ссылки для участника проекта нажмите кнопку <img class="alignnone wp-image-72345" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-1.png" width="14" height="20" /> <strong>Действия</strong> у названия проекта и выберите <strong>Участники</strong>.
+
+2. В окне <strong>Участники проекта</strong> включите опцию <strong>Пригласительные ссылки</strong>, нажав на слайдер.
+
+3. Напротив пригласительной ссылки раскройте список и выберите роль для участника.
+
+4. Скопируйте ссылку, нажав на кнопку <strong>Копировать</strong>:
+
+[caption id="attachment_72350" align="aligncenter" width="530"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-6.png"><img class="aligncenter wp-image-72350" src="https://support.r7-office.ru/wp-content/uploads/2026/11/r7-proekty-uchastniki-proekta-6.png" alt="Блок «Пригласительные ссылки» в окне «Участники проекта»" width="530" height="152" /></a> Блок «Пригласительные ссылки» в окне «Участники проекта»[/caption]

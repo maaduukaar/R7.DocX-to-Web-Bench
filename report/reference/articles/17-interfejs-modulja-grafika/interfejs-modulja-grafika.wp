@@ -1,0 +1,184 @@
+<h1>Интерфейс модуля «Графика»</h1>
+
+<h2>Главная страница</h2>
+На странице модуля «Графика» можно выделить следующие разделы:
+
+<strong>Левая панель</strong> – библиотека фигур. По умолчанию здесь открыт раздел «Общие» с базовым набором геометрических элементов, а ниже расположены свернутые категории: «Прочее», «Расширенные», «Базовые», «Стрелки» и «Блок-схемы». В верхней части панели находится строка поиска, а внизу – кнопка «+ Больше фигур» для подключения дополнительных библиотек.
+
+<strong>Центральная зона </strong>– рабочий холст, на котором строится диаграмма. Он бесконечен в обоих направлениях, поэтому схему любого размера можно разместить на нем без ограничений. Перемещение по холсту выполняется колесом мыши или зажатым пробелом с протаскиванием, масштаб регулируется через <span class="key"><strong>Ctrl</strong></span> + колесо мыши или кнопки в верхней панели.
+
+<strong>Правая панель</strong> меняется в зависимости от контекста. Если ничего не выделено, она показывает вкладки «Диаграмма» и «Стиль» с настройками самого холста: отображение сетки, цвет фона, параметры соединительных линий. При выделении фигуры или соединителя здесь появляются три вкладки – «Стиль», «Текст» и «Расположение» – с инструментами оформления конкретного элемента.
+
+Сверху располагается <strong>главное меню</strong>: «Файл», «Правка», «Вид», «Положение», «Дополнительно» и «Помощь». Под ним – панель инструментов с кнопками масштаба, отмены и повтора действий (<span class="key"><strong>Ctrl</strong></span> + <span class="key"><strong>Z</strong></span> и <span class="key"><strong>Ctrl</strong></span> + <span class="key"><strong>Y</strong></span>), удаления и другими часто используемыми командами:
+
+[caption id="" align="aligncenter" width="1922"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-1.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-1.png" alt="Интерфейс модуля «Графика»" width="1922" height="991" /></a> Интерфейс модуля «Графика»[/caption]
+<h2>Левая боковая панель (палитра фигур и настройки)</h2>
+Ниже расположены конкретные категории:
+<ul>
+ 	<li>Избранное — личная папка для быстрого доступа;</li>
+ 	<li>Общие / Базовые / Стрелки — стандартные фигуры, линии, стрелки;</li>
+ 	<li>Блок-схемы — готовые элементы для схем процессов;</li>
+ 	<li>UML — фигуры для проектирования программ;</li>
+ 	<li>Active Directory — иконки для проектирования сетевых служб;</li>
+ 	<li>Библиотеки Cisco и AWS 3D — профессиональные наборы иконок для рисования сетевых топологий и облачных архитектур.</li>
+</ul>
+<h2>Центральная рабочая область</h2>
+Занимает большую часть экрана. В ней отображается:
+<ul>
+ 	<li>Страница документа с тенью (визуальный эффект);</li>
+ 	<li>Текущий фон (цвет фона);</li>
+ 	<li>Область для размещения фигур и построения диаграммы;</li>
+ 	<li>Включена сетка (видна в виде точек), помогающая точно выравнивать объекты.</li>
+</ul>
+<h2>Правая боковая панель (параметры страницы и документа)</h2>
+Имеет две вкладки:
+<ul>
+ 	<li>Диаграмма;</li>
+ 	<li>Стиль.</li>
+</ul>
+<h3>Вкладка «Диаграмма»</h3>
+[caption id="" align="aligncenter" width="301"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-2.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-2.png" alt="Вкладка «Диаграмма»" width="301" height="619" /></a> Вкладка «Диаграмма»[/caption]
+
+Вкладка «Диаграмма» содержит инструменты для настройки:
+
+1. Вид:
+<ul>
+ 	<li>Сетка (включена) — переключатель видимости сетки, размер клеток и цвет;</li>
+ 	<li>Вид страницы (режим просмотра).</li>
+</ul>
+2. Фон — подраздел с настройками фона страницы:
+<ul>
+ 	<li>Цвет фона (текущий — голубой);</li>
+ 	<li>Тень (применена к странице);</li>
+ 	<li>Набросок (режим черновика).</li>
+</ul>
+3. Параметры:
+<ul>
+ 	<li>Стрелки соединения (опции для линий-связок);</li>
+ 	<li>Точки соединения (видимость точек для присоединения линий к фигурам);</li>
+ 	<li>Направляющие (включение/выключение направляющих линий);</li>
+ 	<li>Автосохранение (настройка интервала).</li>
+</ul>
+4. Размер бумаги: установлен стандартный формат A4 (210x297 мм);
+<ul>
+ 	<li>Ориентация: выбрана Альбомная (активна), опция «Портретная» неактивна.</li>
+</ul>
+5. Кнопки:
+<ul>
+ 	<li>Редактировать данные;</li>
+ 	<li>Очистить стиль по умолчанию — сбрасывает форматирование к базовым настройкам.</li>
+</ul>
+<h3>Вкладка «Стиль»</h3>
+Вкладка «Стиль» позволяет быстро изменить стиль диаграммы (цвет текста, рамок и заливки фигур в диаграмме), а также с помощью функции <strong>Скруглённый </strong>сделать края фигур более плавными:
+
+[caption id="" align="aligncenter" width="304"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-3.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-3.png" alt="Вкладка «Стиль»" width="304" height="720" /></a> Вкладка «Стиль»[/caption]
+<h2>Верхняя панель настроек</h2>
+Верхняя панель настроек содержит вспомогательные элементы для редактирования и улучшения объектов схемы. Описание элементов верхней панели настроек (Таблица 1):
+
+[caption id="" align="aligncenter" width="607"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-4.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-4.png" alt="Верхняя панель настроек" width="607" height="34" /></a> Верхняя панель настроек[/caption]
+
+<strong>Таблица 1 – Описание элементов верхней панели настроек</strong>.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>№</strong></th>
+<th style="text-align: center;"><strong>Элемент панели</strong></th>
+<th style="text-align: center;"><strong>Описание</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-5.png" width="37" height="25" /></td>
+<td>Кнопка «Вид» позволяет отображать/скрывать окна: Фигуры, Формат, Линейка, Найти/Заменить, Слои, Метки, Контур. Также позволяет активировать полноэкранный режим отображения.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-6.png" width="35" height="25" /></td>
+<td>Кнопка «Масштаб» позволяет Вписать в окно/Сбросить режим просмотра, выбрать масштаб в %, или ввести свои данные.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-7.png" width="32" height="25" /></td>
+<td>Кнопки «Увеличить/Уменьшить». Позволяют уменьшить или увеличить масштаб изображения.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-8.png" width="35" height="25" /></td>
+<td>Кнопки «Отменить/Вернуть». Позволяют отменить действие или вернуть отмененные изменения.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-9.png" width="28" height="25" /></td>
+<td>Кнопка «Удалить». Позволяет удалить выбранный элемент схемы.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-10.png" width="28" height="25" /></td>
+<td>Кнопка «На передний план» переносит схему на передний план.</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-11.png" width="23" height="25" /></td>
+<td>Кнопка «На задний план» переносит схему на задний план.</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-12.png" width="25" height="25" /></td>
+<td>Кнопка «Цвет заливки» позволяет изменить цвет элемента схемы.</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-13.png" width="24" height="25" /></td>
+<td>Кнопка «Цвет линии» позволяет изменить цвет обводки элемента схемы.</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-14.png" width="25" height="25" /></td>
+<td>Кнопка «Тень» позволяет добавить тень элементу схемы.</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-15.png" width="28" height="25" /></td>
+<td>Кнопка «Соединение» позволяет выбрать тип соединения элементов схемы из выпадающего меню:
+• Линия
+• Ссылка
+• Стрелка
+• Простая стрелка</td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-16.png" width="29" height="25" /></td>
+<td>Кнопка «Опорные точки» позволяет выбрать вид опорных точек из выпадающего списка:
+• Прямая
+• Ортогональный
+• Простой
+• Изометрический
+• Кривая
+• Отношения сущностей</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-17.png" width="28" height="25" /></td>
+<td>Кнопка «Добавить» позволяет добавить:
+• Прямоугольник
+• Эллипс
+• Ромб
+• Линия
+• Заметку
+• Текст
+• Ссылку
+• Фигуру
+• Включить режим рисования и создать изображение с помощью кисти
+• Добавить изображение в виде URL-адреса, либо загрузить с персонального ПК
+• Добавить шаблон таблицы
+• Настроить схему страницы
+• Открыть панель расширенных настроек</td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;"><img class="alignnone" src="https://support.r7-office.ru/wp-content/uploads/2026/09/interfejs-modulja-grafika-18.png" width="27" height="25" /></td>
+<td>Кнопка «Таблица» позволяет вставить таблицу с нужными параметрами и названием.</td>
+</tr>
+</tbody>
+</table>

@@ -1,0 +1,213 @@
+{
+  "status": "NO_REPORT",
+  "url": "https://chat.qwen.ai/c/6fd0641d-aefc-4a9f-9465-c8eb35a3e140",
+  "page": "92B5F65F1258475BB731A940C75DD843",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796808471925
+    },
+    {
+      "phase": "confirmed"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Предпросмотр 09_config.json дополненное описание параметров.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 09_config.json дополненное описание параметров.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Развернуть",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Редактировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Удалить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Свернуть код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Свернуть код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Хороший ответ",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Плохой ответ",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Поделиться",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Сгенерировать заново",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Больше действий",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": "Отправить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "alert",
+        "tag": "DIV"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "alert",
+        "tag": "DIV"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.qwen.ai/c/6fd0641d-aefc-4a9f-9465-c8eb35a3e140",
+    "vis": "visible"
+  }
+}

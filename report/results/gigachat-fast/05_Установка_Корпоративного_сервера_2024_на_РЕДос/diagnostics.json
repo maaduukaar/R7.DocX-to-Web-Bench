@@ -1,0 +1,129 @@
+{
+  "status": "INCOMPLETE",
+  "url": "https://giga.chat/sessions/01a25b77-8b45-729f-a8e3-599282441d7c",
+  "page": "5119B05C00D6A05B7344D0E6465DE28A",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796830890040
+    },
+    {
+      "phase": "confirmed"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Создать подкаст",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Поделиться чатом",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Добавить в избранное",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скопировать запрос",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скопировать код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Хороший ответ",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Плохой ответ",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Перегенерировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Озвучить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скопировать ответ",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Поделиться ответом",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Сообщение",
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Добавить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Голосовой ввод",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Голосовой звонок",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": true,
+    "url": "https://giga.chat/sessions/01a25b77-8b45-729f-a8e3-599282441d7c",
+    "vis": "visible"
+  }
+}

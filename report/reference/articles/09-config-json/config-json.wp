@@ -1,0 +1,257 @@
+<h1>config.json</h1>
+
+<code>config.json</code> лежит в корне папки плагина и описывает плагин: название, идентификатор, в каких редакторах он работает, как выглядит его окно и какие данные он получает. Редактор читает файл при открытии документа: после правки <code>config.json</code> откройте новый документ.
+<h2>Пример</h2>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">{
+    "name": "My plugin",
+    "nameLocale": { "ru": "Мой плагин" },
+    "guid": "asc.{6C8E0A2B-4D5F-4E7A-9B1C-3D5E7F9A1B2C}",
+    "version": "1.0.0",
+    "variations": [{
+        "description": "My plugin",
+        "descriptionLocale": { "ru": "Мой плагин" },
+        "url": "index.html",
+        "icons": ["resources/icon.png", "resources/icon@2x.png"],
+        "EditorsSupport": ["word", "cell", "slide"],
+        "isVisual": true,
+        "isModal": true,
+        "isInsideMode": false,
+        "initDataType": "text",
+        "initData": "",
+        "size": [420, 260],
+        "buttons": [
+            { "text": "OK", "textLocale": { "ru": "Принять" }, "primary": true },
+            { "text": "Cancel", "textLocale": { "ru": "Отмена" }, "primary": false }
+        ],
+        "events": []
+    }]
+}</pre>
+Логические значения задавайте без кавычек: <code>true</code> и <code>false</code>, а не <code>"true"</code>.
+<h2>Параметры плагина</h2>
+<table style="width: 100%; table-layout: fixed;">
+<thead>
+<tr>
+<th style="text-align: center; vertical-align: middle; width: 19%;"><strong>Параметр</strong></th>
+<th style="text-align: center; vertical-align: middle; width: 16%;"><strong>Тип</strong></th>
+<th style="text-align: center; vertical-align: middle; width: 19%;"><strong>Обязательный</strong></th>
+<th style="text-align: center; width: 46%;"><strong>Описание</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;"><code>name</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">да</td>
+<td>Название плагина: надпись кнопки на вкладке «Плагины», подсказка кнопки и заголовок окна плагина.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>nameLocale</code></td>
+<td style="text-align: center; vertical-align: middle;">объект</td>
+<td style="text-align: center; vertical-align: middle;">нет</td>
+<td>Переводы названия, ключ — код языка: <code>{ "ru": "Мой плагин" }</code>. Если перевода для языка интерфейса нет, берётся <code>"en"</code>, затем <code>name</code>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>guid</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">да</td>
+<td>Идентификатор плагина в формате <code>asc.{UUID}</code>. У каждого плагина свой.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>version</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">нет</td>
+<td>Версия плагина в формате <code>X.Y.Z</code>. Если два плагина с одним <code>guid</code>, редактор использует более новую версию.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>minVersion</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">нет</td>
+<td>Минимальная версия редактора. В Десктоп редакторах <strong>2026.3.1</strong> не действует: плагин показывается при любом значении.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>baseUrl</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">нет</td>
+<td>Адрес папки плагина. В <code>config.json</code> установленного плагина не указывается; обязателен в объекте для методов <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/installplugin/" target="_blank" rel="noopener">InstallPlugin</a> и <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/updateplugin/" target="_blank" rel="noopener">UpdatePlugin</a>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>group</code></td>
+<td style="text-align: center; vertical-align: middle;">объект</td>
+<td style="text-align: center; vertical-align: middle;">нет</td>
+<td>Группа кнопки на вкладке «Плагины»: <code>{ "name": "Имя группы", "rank": 1 }</code>. <code>rank</code> задаёт порядок групп.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>variations</code></td>
+<td style="text-align: center; vertical-align: middle;">массив объектов</td>
+<td style="text-align: center; vertical-align: middle;">да</td>
+<td>Вариации плагина. Первая — основное окно, остальные — дополнительные окна, например «О программе» или настройки.</td>
+</tr>
+</tbody>
+</table>
+<h2>Параметры вариации</h2>
+<table style="width: 100%; table-layout: fixed;">
+<thead>
+<tr>
+<th style="text-align: center; vertical-align: middle; width: 20%;"><strong>Параметр</strong></th>
+<th style="text-align: center; vertical-align: middle; width: 19%;"><strong>Тип</strong></th>
+<th style="text-align: center; vertical-align: middle; width: 18%;"><strong>По умолчанию</strong></th>
+<th style="text-align: center; width: 43%;"><strong>Описание</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;"><code>url</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Обязательный. HTML-файл плагина относительно его папки, обычно <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-files/index-html/" target="_blank" rel="noopener">index.html</a>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>description</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Описание вариации.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>descriptionLocale</code></td>
+<td style="text-align: center; vertical-align: middle;">объект</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Переводы описания, как <code>nameLocale</code>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>EditorsSupport</code></td>
+<td style="text-align: center; vertical-align: middle;">массив строк</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Редакторы, в которых доступна вариация: <code>"word"</code> — документы, <code>"cell"</code> — таблицы, <code>"slide"</code> — презентации.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>icons</code></td>
+<td style="text-align: center; vertical-align: middle;">массив строк</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Иконки кнопки: <code>["resources/icon.png", "resources/icon@2x.png"]</code> — для обычного экрана и для масштаба 200%.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>icons2</code></td>
+<td style="text-align: center; vertical-align: middle;">массив</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Расширенное описание иконок (разные масштабы и темы). Если задан, используется вместо <code>icons</code>. Подробнее — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/plugin-icons/" target="_blank" rel="noopener">«Иконки плагина»</a>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>help</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Адрес справки. Если задан, в заголовке окна плагина появляется кнопка «?».</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isVisual</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td><code>true</code> — у плагина есть окно или панель. <code>false</code> — плагин работает в фоне без интерфейса; так делаются, например, плагины с помощником ввода.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isModal</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td><code>true</code> — пока окно открыто, документ недоступен. <code>false</code> — с документом можно работать при открытом окне.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isInsideMode</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td><code>true</code> — плагин открывается на панели слева, а не в отдельном окне.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>size</code></td>
+<td style="text-align: center; vertical-align: middle;">массив [ширина, высота]</td>
+<td style="text-align: center; vertical-align: middle;">—</td>
+<td>Размер области окна плагина в пикселях, без заголовка и кнопок.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>buttons</code></td>
+<td style="text-align: center; vertical-align: middle;">массив объектов</td>
+<td style="text-align: center; vertical-align: middle;"><code>OK</code> и <code>Cancel</code></td>
+<td>Кнопки внизу окна, <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-files/config-json/#%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8">см. таблицу ниже</a>. Нажатие приходит в обработчик <code>button(id)</code>, <code>id</code> — номер кнопки с 0. Чтобы кнопок не было, укажите пустой массив.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>initDataType</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;"><code>"none"</code></td>
+<td>Что редактор передаёт в <code>init</code> при запуске: <code>"none"</code> — значение <code>initData</code>; <code>"text"</code> — выделенный текст; <code>"html"</code> — выделенный фрагмент в HTML с оформлением; <code>"ole"</code> — данные OLE-объекта плагина.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>initData</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td style="text-align: center; vertical-align: middle;"><code>""</code></td>
+<td>Данные для <code>init</code> при <code>initDataType</code> <code>"none"</code></td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>initOnSelectionChanged</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td><code>true</code> — при каждой смене выделения редактор снова вызывает <code>init</code> с новыми данными. Имеет смысл для немодальных окон и панелей.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>events</code></td>
+<td style="text-align: center; vertical-align: middle;">массив строк</td>
+<td style="text-align: center; vertical-align: middle;"><code>[]</code></td>
+<td>События редактора, которые получает плагин. Список событий — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/events/events-plugins/" target="_blank" rel="noopener">«События»</a>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isViewer</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td><code>true</code> — плагин доступен, когда документ открыт только для просмотра.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isDisplayedInViewer</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>true</code></td>
+<td><code>false</code> — не показывать кнопку плагина в режиме просмотра, даже если <code>isViewer</code> равен <code>true</code>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isSystem</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td><code>true</code> — системный плагин: кнопки на вкладке нет, плагин запускается автоматически при открытии документа.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isUpdateOleOnResize</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td style="text-align: center; vertical-align: middle;"><code>false</code></td>
+<td>Для плагинов с OLE-объектами: <code>true</code> — при изменении размера объекта редактор запускает плагин, чтобы тот перерисовал объект.</td>
+</tr>
+</tbody>
+</table>
+<h3>Параметры кнопки</h3>
+<table style="width: 100%; table-layout: fixed;">
+<thead>
+<tr>
+<th style="text-align: center; vertical-align: middle; width: 19%;"><strong>Параметр</strong></th>
+<th style="text-align: center; vertical-align: middle; width: 19%;"><strong>Тип</strong></th>
+<th style="text-align: center; width: 62%;"><strong>Описание</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;"><code>text</code></td>
+<td style="text-align: center; vertical-align: middle;">строка</td>
+<td>Надпись на кнопке.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>textLocale</code></td>
+<td style="text-align: center; vertical-align: middle;">объект</td>
+<td>Переводы надписи: <code>{ "ru": "Принять" }</code>.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>primary</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td><code>true</code> — основная кнопка, выделена цветом.</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;"><code>isViewer</code></td>
+<td style="text-align: center; vertical-align: middle;">логическое</td>
+<td><code>false</code> — скрывать кнопку в режиме просмотра.</td>
+</tr>
+</tbody>
+</table>
+<h2>Параметры плагинов шифрования</h2>
+Параметры <code>cryptoMode</code>, <code>cryptoDisabledOnStart</code>, <code>cryptoDisabledForInternalCloud</code> и <code>cryptoDisabledForExternalCloud</code> относятся только к плагинам сквозного шифрования. Обычным плагинам их указывать не нужно.

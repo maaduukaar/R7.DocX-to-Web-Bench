@@ -1,0 +1,266 @@
+<code>config.json</code> лежит в корне папки плагина и описывает плагин: название, идентификатор, в каких редакторах он работает, как выглядит его окно и какие данные он получает. Редактор читает файл при открытии документа: после правки <code>config.json</code> откройте новый документ.
+
+<h2>Пример</h2>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="json">{
+    "name": "My plugin",
+    "nameLocale": { "ru": "Мой плагин" },
+    "guid": "asc.{6C8E0A2B-4D5F-4E7A-9B1C-3D5E7F9A1B2C}",
+    "version": "1.0.0",
+    "variations": [{
+        "description": "My plugin",
+        "descriptionLocale": { "ru": "Мой плагин" },
+        "url": "index.html",
+        "icons": ["resources/icon.png", "resources/icon@2x.png"],
+        "EditorsSupport": ["word", "cell", "slide"],
+        "isVisual": true,
+        "isModal": true,
+        "isInsideMode": false,
+        "initDataType": "text",
+        "initData": "",
+        "size": [420, 260],
+        "buttons": [
+            { "text": "OK", "textLocale": { "ru": "Принять" }, "primary": true },
+            { "text": "Cancel", "textLocale": { "ru": "Отмена" }, "primary": false }
+        ],
+        "events": []
+    }]
+}</pre>
+
+Логические значения задавайте без кавычек: <code>true</code> и <code>false</code>, а не <code>"true"</code>.
+
+<h2>Параметры плагина</h2>
+
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>строка</td>
+<td>да</td>
+<td>Название плагина: надпись кнопки на вкладке <strong>Плагины</strong>, подсказка кнопки и заголовок окна плагина</td>
+</tr>
+<tr>
+<td><code>nameLocale</code></td>
+<td>объект</td>
+<td>нет</td>
+<td>Переводы названия, ключ — код языка: <code>{ "ru": "Мой плагин" }</code>. Если перевода для языка интерфейса нет, берётся <code>"en"</code>, затем <code>name</code></td>
+</tr>
+<tr>
+<td><code>guid</code></td>
+<td>строка</td>
+<td>да</td>
+<td>Идентификатор плагина в формате <code>asc.{UUID}</code>. У каждого плагина свой</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>строка</td>
+<td>нет</td>
+<td>Версия плагина в формате <code>X.Y.Z</code>. Если два плагина с одним <code>guid</code>, редактор использует более новую версию</td>
+</tr>
+<tr>
+<td><code>minVersion</code></td>
+<td>строка</td>
+<td>нет</td>
+<td>Минимальная версия редактора. В Десктоп редакторах 2026.3.1 не действует: плагин показывается при любом значении</td>
+</tr>
+<tr>
+<td><code>baseUrl</code></td>
+<td>строка</td>
+<td>нет</td>
+<td>Адрес папки плагина. В <code>config.json</code> установленного плагина не указывается; обязателен в объекте для методов <code>InstallPlugin</code> и <code>UpdatePlugin</code></td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>объект</td>
+<td>нет</td>
+<td>Группа кнопки на вкладке <strong>Плагины</strong>: <code>{ "name": "Имя группы", "rank": 1 }</code>. <code>rank</code> задаёт порядок групп</td>
+</tr>
+<tr>
+<td><code>variations</code></td>
+<td>массив объектов</td>
+<td>да</td>
+<td>Вариации плагина. Первая — основное окно, остальные — дополнительные окна, например «О программе» или настройки</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Параметры вариации</h2>
+
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>строка</td>
+<td>—</td>
+<td>Обязательный. HTML-файл плагина относительно его папки, обычно <code>index.html</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>строка</td>
+<td>—</td>
+<td>Описание вариации</td>
+</tr>
+<tr>
+<td><code>descriptionLocale</code></td>
+<td>объект</td>
+<td>—</td>
+<td>Переводы описания, как <code>nameLocale</code></td>
+</tr>
+<tr>
+<td><code>EditorsSupport</code></td>
+<td>массив строк</td>
+<td>—</td>
+<td>Редакторы, в которых доступна вариация: <code>"word"</code> — документы, <code>"cell"</code> — таблицы, <code>"slide"</code> — презентации</td>
+</tr>
+<tr>
+<td><code>icons</code></td>
+<td>массив строк</td>
+<td>—</td>
+<td>Иконки кнопки: <code>["resources/icon.png", "resources/icon@2x.png"]</code> — для обычного экрана и для масштаба 200%</td>
+</tr>
+<tr>
+<td><code>icons2</code></td>
+<td>массив</td>
+<td>—</td>
+<td>Расширенное описание иконок (разные масштабы и темы). Если задан, используется вместо <code>icons</code>. Подробнее — в статье «Иконки плагина»</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>строка</td>
+<td>—</td>
+<td>Адрес справки. Если задан, в заголовке окна плагина появляется кнопка <strong>?</strong></td>
+</tr>
+<tr>
+<td><code>isVisual</code></td>
+<td>логическое</td>
+<td>—</td>
+<td><code>true</code> — у плагина есть окно или панель. <code>false</code> — плагин работает в фоне без интерфейса; так делаются, например, плагины с помощником ввода</td>
+</tr>
+<tr>
+<td><code>isModal</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td><code>true</code> — пока окно открыто, документ недоступен. <code>false</code> — с документом можно работать при открытом окне</td>
+</tr>
+<tr>
+<td><code>isInsideMode</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td><code>true</code> — плагин открывается на панели слева, а не в отдельном окне</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>массив [ширина, высота]</td>
+<td>—</td>
+<td>Размер области окна плагина в пикселях, без заголовка и кнопок</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td>массив объектов</td>
+<td><code>OK</code> и <code>Cancel</code></td>
+<td>Кнопки внизу окна, см. таблицу ниже. Нажатие приходит в обработчик <code>button(id)</code>, <code>id</code> — номер кнопки с 0. Чтобы кнопок не было, укажите пустой массив</td>
+</tr>
+<tr>
+<td><code>initDataType</code></td>
+<td>строка</td>
+<td><code>"none"</code></td>
+<td>Что редактор передаёт в <code>init</code> при запуске: <code>"none"</code> — значение <code>initData</code>; <code>"text"</code> — выделенный текст; <code>"html"</code> — выделенный фрагмент в HTML с оформлением; <code>"ole"</code> — данные OLE-объекта плагина</td>
+</tr>
+<tr>
+<td><code>initData</code></td>
+<td>строка</td>
+<td><code>""</code></td>
+<td>Данные для <code>init</code> при <code>initDataType</code> <code>"none"</code></td>
+</tr>
+<tr>
+<td><code>initOnSelectionChanged</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td><code>true</code> — при каждой смене выделения редактор снова вызывает <code>init</code> с новыми данными. Имеет смысл для немодальных окон и панелей</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>массив строк</td>
+<td><code>[]</code></td>
+<td>События редактора, которые получает плагин. Список событий — в статье «События»</td>
+</tr>
+<tr>
+<td><code>isViewer</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td><code>true</code> — плагин доступен, когда документ открыт только для просмотра</td>
+</tr>
+<tr>
+<td><code>isDisplayedInViewer</code></td>
+<td>логическое</td>
+<td><code>true</code></td>
+<td><code>false</code> — не показывать кнопку плагина в режиме просмотра, даже если <code>isViewer</code> равен <code>true</code></td>
+</tr>
+<tr>
+<td><code>isSystem</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td><code>true</code> — системный плагин: кнопки на вкладке нет, плагин запускается автоматически при открытии документа</td>
+</tr>
+<tr>
+<td><code>isUpdateOleOnResize</code></td>
+<td>логическое</td>
+<td><code>false</code></td>
+<td>Для плагинов с OLE-объектами: <code>true</code> — при изменении размера объекта редактор запускает плагин, чтобы тот перерисовал объект</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Параметры кнопки</h3>
+
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>строка</td>
+<td>Надпись на кнопке</td>
+</tr>
+<tr>
+<td><code>textLocale</code></td>
+<td>объект</td>
+<td>Переводы надписи: <code>{ "ru": "Принять" }</code></td>
+</tr>
+<tr>
+<td><code>primary</code></td>
+<td>логическое</td>
+<td><code>true</code> — основная кнопка, выделена цветом</td>
+</tr>
+<tr>
+<td><code>isViewer</code></td>
+<td>логическое</td>
+<td><code>false</code> — скрывать кнопку в режиме просмотра</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Параметры плагинов шифрования</h2>
+
+Параметры <code>cryptoMode</code>, <code>cryptoDisabledOnStart</code>, <code>cryptoDisabledForInternalCloud</code> и <code>cryptoDisabledForExternalCloud</code> относятся только к плагинам сквозного шифрования. Обычным плагинам их указывать не нужно.

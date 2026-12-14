@@ -1,0 +1,163 @@
+<h2>1. Список необходимых пакетов</h2>
+
+Список приведён для виртуальной машины (ВМ) без внешних репозиториев и без доступа в интернет.
+
+<h3>1.1. Что должно быть установлено (пакеты / команды)</h3>
+
+На сервере Корпоративный сервер 2024 обязательно установите:
+<ul>
+ 	<li><code>nodejs</code>:<ul><li>backend-плагин написан на Node.js;</li><li>версия ≥ 10 (рекомендуется 16+).</li></ul>[note type="important"]Установщик пытается установить <code>nodejs</code> сам через <code>apt</code>/<code>dnf</code>/<code>yum</code>/<code>zypper</code>, но в офлайне рекомендуется поставить пакет заранее системными средствами.[/note]</li>
+ 	<li><code>unzip</code>.</li>
+</ul>
+
+<h2>2. Действия скрипта установки</h2>
+
+Скрипт <code>r7-upload-limit-install.sh</code> выполняет установку / обновление / удаление Upload Limit:
+<ul>
+ 	<li>разворачивает backend в <code>/opt/r7-upload-limit</code>;</li>
+ 	<li>создаёт systemd-сервис <code>r7-upload-limit</code>;</li>
+ 	<li>создаёт и поддерживает конфигурацию <code>/opt/r7-upload-limit/config/limit.json</code>;</li>
+ 	<li>записывает runtime-параметры <code>/opt/r7-upload-limit/.env</code>;</li>
+ 	<li>копирует JS-инжекты в assets порталов:<ul><li><code>/var/www/r7-office/admin/assets/</code>;</li><li><code>/var/www/r7-office/cddisk/assets/</code>.</li></ul></li>
+ 	<li>патчит <code>index.html</code> порталов:<ul><li><code>admin</code>: <code>/assets/inject-manager.js</code> + <code>/assets/inject-upload-limit-tab.js</code> + <code>/assets/inject-upload-limit-guard.js</code>;</li><li><code>cddisk</code>: <code>/assets/inject-manager.js</code> + <code>/assets/inject-upload-limit-guard.js</code>.</li></ul></li>
+ 	<li>патчит <code>nginx</code>:<ul><li>перенаправляет <code>POST /api/v1/Documents/UploadPartial</code> на <code>localhost:&lt;SERVICE_PORT&gt;</code>;</li><li>на <code>admin</code>-хосте публикует <code>/upload-limit/api/config</code>;</li><li>на обоих хостах закрывает прочие <code>/upload-limit/api/*</code> через <code>404</code>.</li></ul></li>
+ 	<li>ведёт логи службы:<ul><li><code>/var/log/r7-upload-limit/service.log</code>;</li><li><code>journalctl -u r7-upload-limit.service</code>.</li></ul></li>
+ 	<li>поддерживает режим удаления (с вопросом — удалять ли <code>inject-manager.js</code>);</li>
+ 	<li>на каждом старте службы запускает self-heal через <code>reconcile.sh</code>.</li>
+</ul>
+
+<h2>3. Подготовка перед запуском</h2>
+
+Распакуйте архив:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">unzip Plugin-upload-limit.zip -d r7-upload-limit</pre>
+
+После распаковки структура каталога будет выглядеть так:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">r7-upload-limit-install.sh README.md
+data/
+├── inject-manager.js
+├── inject-upload-limit-tab.js
+└── inject-upload-limit-guard.js
+backend/
+├── server.js
+├── reconcile.sh
+├── r7-upload-limit.service
+├── .env.example
+├── config/
+│     └── limit.json
+└── data/
+    ├── inject-manager.js
+    ├── inject-upload-limit-tab.js
+    └── inject-upload-limit-guard.js</pre>
+
+<code>inject-manager.js</code> — общий для нескольких плагинов и копируется без дублирования.
+
+<code>inject-upload-limit-tab.js</code> нужен только для <code>admin</code>-портала.
+
+<code>inject-upload-limit-guard.js</code> нужен и для <code>admin</code>, и для <code>cddisk</code>, потому что именно он показывает предупреждения на клиенте перед / во время загрузки.
+
+<h2>4. Запуск скрипта</h2>
+
+<h3>4.1. Установка</h3>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cd r7-upload-limit
+chmod +x r7-upload-limit-install.sh
+sudo bash ./r7-upload-limit-install.sh install</pre>
+
+Скрипт выполняет установку с параметрами по умолчанию, в конце установки для справки выводятся параметры, которые скрипт применил.
+
+<h3>4.2. Повторный запуск</h3>
+
+Повторный запуск не ломает установленный плагин. При повторном запуске выполняется обновление файлов плагина.
+
+<h4>4.2.1. Использование ключей</h4>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo bash ./r7-upload-limit-install.sh install
+sudo bash ./r7-upload-limit-install.sh update
+sudo bash ./r7-upload-limit-install.sh delete</pre>
+
+Также поддерживаются алиасы вида <code>--install</code> / <code>--update</code> / <code>--delete</code> / <code>uninstall</code> / <code>remove</code>.
+
+<h3>4.3. Проверка после установки</h3>
+
+<h4>4.3.1. Сервис</h4>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl status r7-upload-limit --no-pager
+journalctl -u r7-upload-limit.service -n 200 --no-pager</pre>
+
+<h4>4.3.2. NGINX</h4>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">nginx -t
+systemctl reload nginx</pre>
+
+<h4>4.3.3. Функциональная проверка</h4>
+
+<ol>
+ 	<li>Откройте <code>admin</code>-портал и убедитесь, что появилась вкладка <strong>Лимит загрузки</strong>.</li>
+ 	<li>Измените <code>defaultLimit</code> или правила, сохраните и проверьте, что обновился <code>/opt/r7-upload-limit/config/limit.json</code>.</li>
+ 	<li>Попробуйте загрузить файл, заведомо превышающий лимит.<p>Загрузка должна быть отклонена клиентом и/или сервером с <code>413</code>.</p></li>
+</ol>
+
+<h3>4.4. Удаление плагина</h3>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo bash ./r7-upload-limit-install.sh delete</pre>
+
+Во время удаления:
+<ul>
+ 	<li>сервис останавливается и отключается;</li>
+ 	<li>systemd-unit удаляется;</li>
+ 	<li>frontend-файлы <code>inject-upload-limit-tab.js</code> и <code>inject-upload-limit-guard.js</code> удаляются из <code>admin</code> / <code>cddisk</code>;</li>
+ 	<li>nginx-патчи <code>R7_UPLOAD_LIMIT</code> удаляются;</li>
+ 	<li>каталог <code>/opt/r7-upload-limit</code> удаляется;</li>
+ 	<li>логи в <code>/var/log/r7-upload-limit</code> сохраняются.</li>
+</ul>
+
+Будет задан вопрос: удалять ли <code>inject-manager.js</code>.
+
+[note type="attention"]Если в <code>index.html</code> обнаружены другие inject-плагины, скрипт предупреждает, что удаление manager может их сломать.[/note]
+
+<h2>Инструкция для пользователя</h2>
+
+md5: <code>d5efe3d80808ed7a8c12d64ff5c2dbbb</code>
+
+<ol>
+ 	<li>Скачайте любым удобным способом архив с плагином на сервер и распакуйте его:<pre class="EnlighterJSRAW" data-enlighter-language="shell">unzip Plugin-upload-limit-*.zip -d r7-upload-limit</pre></li>
+ 	<li>Перейдите в распакованный каталог:<pre class="EnlighterJSRAW" data-enlighter-language="shell">cd r7-upload-limit</pre></li>
+ 	<li>Установите плагин:<pre class="EnlighterJSRAW" data-enlighter-language="shell">chmod +x r7-upload-limit-install.sh
+sudo bash ./r7-upload-limit-install.sh install</pre><p>Скрипт выполняет установку с параметрами по умолчанию, в конце установки для справки выводятся параметры, которые скрипт применил.</p></li>
+</ol>
+
+Повторный запуск не ломает установленный плагин. При повторном запуске выполняется обновление файлов плагина.
+
+Скрипт установки поддерживает несколько ключей:
+<table>
+<thead>
+<tr>
+<th>Ключ</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>install</code></td>
+<td>Установка плагина</td>
+</tr>
+<tr>
+<td><code>delete</code></td>
+<td>Удаление плагина</td>
+</tr>
+<tr>
+<td><code>update</code></td>
+<td>Обновление плагина — нужно, если плагин был частично удалён или устанавливаете новую версию</td>
+</tr>
+</tbody>
+</table>
+
+Пример команд:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo bash ./r7-upload-limit-install.sh install
+sudo bash ./r7-upload-limit-install.sh delete
+sudo bash ./r7-upload-limit-install.sh update</pre>
+
+В процессе удаления будет задан вопрос «удалять ли <code>inject-manager.js</code>». Этот плагин нужен, если у вас установлены другие плагины, кроме этого. В таком случае оставьте <code>inject-manager.js</code>. Если это единственный установленный плагин и вы его хотите удалить полностью, тогда можно ответить на вопрос утвердительно.

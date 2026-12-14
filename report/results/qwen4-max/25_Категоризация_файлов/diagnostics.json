@@ -1,0 +1,56 @@
+{
+  "status": "UPLOAD_ERROR",
+  "error": "Timed out waiting for 4 file(s) to finish uploading/parsing in Qwen. Current chips: [{\"fullText\":\"25_Категоризация_файлов .docx 2.8 MB Анализ...\",\"hasErr\":false,\"name\":\"25_Категоризация_файлов.docx\",\"parsingText\":true,\"spinning\":true},{\"fullText\":\"01-регламент-html-форматирования .md 52.0 KB\",\"hasErr\":false,\"name\":\"01-регламент-html-форматирования.md\",\"parsingText\":false,\"spinning\":false},{\"fullText\":\"02-стайлгайд .md 19.4 KB\",\"hasErr\":false,\"name\":\"02-стайлгайд.md\",\"parsingText\":false,\"spinning\":false},{\"fullText\":\"03-шаблоны-статей .md 14.9 KB\",\"hasErr\":false,\"name\":\"03-шаблоны-статей.md\",\"parsingText\":false,\"spinning\":false}]",
+  "url": "https://chat.qwen.ai/",
+  "page": "2864EFE006106E6D7E4C0004B0DF40C2",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Удалить файл",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Удалить файл",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Удалить файл",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Удалить файл",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Отправить",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.qwen.ai/",
+    "vis": "visible"
+  }
+}

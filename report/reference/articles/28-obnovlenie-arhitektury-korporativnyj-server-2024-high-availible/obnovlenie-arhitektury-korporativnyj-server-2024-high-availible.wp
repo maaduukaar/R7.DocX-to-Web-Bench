@@ -1,0 +1,233 @@
+<h1>Обновление Корпоративного сервера 2024 High Availible архитектуры до актуальной версии</h1>
+
+<a href="https://support.r7-office.ru/wp-content/uploads/2025/05/arhitektura-full-cs24-pravki-1.jpg"><img class="aligncenter size-full wp-image-28734" src="https://support.r7-office.ru/wp-content/uploads/2025/05/arhitektura-full-cs24-pravki-1.jpg" alt="" width="901" height="846" /></a>
+
+На схеме отображена архитектура с установленной версией Корпоративный сервер 2024.
+
+Далее описана инструкция по обновлению этой архитектуры до актуальной версии Корпоративный сервер 2024.
+
+[note type="attention"]Перед обновлением обязательно прочитайте инструкцию до конца.[/note]
+
+[note type="attention"]Обновление НЕ изменит файлы конфигурации.
+Но предварительно настоятельно рекомендуем создать снэпшоты и бэкапы обновляемых сервисов и базы данных! После обновления каждой ноды кластера рекомендуется выполнить перезапуск обновляемого сервера.[/note]
+Для проверки текущей версии перейдите по URL:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">https://cddisk.ваш-домен/version</pre>
+Где:
+<ul>
+ 	<li><code>cddisk</code> — адрес Р7 Диск;</li>
+ 	<li><code>ваш-домен</code> — используемый домен для работы портала.</li>
+</ul>
+Скачать дистрибутив и патч обновления возможно по ссылке: <a class="external-link" href="https://old.r7-office.ru/downloadserver" target="_blank" rel="nofollow noopener">Скачать "Р7 Офис. Корпоративный сервер"</a>.
+<h2>1. Обновление одиночных модулей бэкенда</h2>
+<h2>1.1.1. Обновление зависимостей на API-ноде с установленным КС</h2>
+На сервере, где был установлен Корпоративный сервер, необходимо выполнить обновление системных зависимостей.
+
+Подробная инструкция по обновлению зависимостей доступна по ссылке: <a href="https://support.r7-office.ru/corporate-server2024/install-r7server/single/ruchnoe-obnovlenie-korporativnyj-server-2024/" target="_blank" rel="noopener">Ручное обновление Корпоративного сервера 2024</a>.
+
+После завершения обновления зависимостей продолжайте выполнение шагов, описанных в настоящей инструкции.
+<h3>1.1.2. Обновление сервиса Api и обновление базы данных</h3>
+[note type="important"]Обновление базы данных достаточно выполнить только на одном сервере c Api.[/note]
+
+Подключитесь к каждому из серверов с вынесенным сервисом <strong>Api</strong> и <strong>Sso.Api</strong>.
+
+Скачайте на серверы любым удобным способом дистрибутив и файл с патчем обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt
+wget https://download.r7-office.ru/disk/update/Patch_&lt;версия&gt;.zip</pre>
+Распакуйте скрипт обновления из архива с обновлением в эту же папку:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip Patch_&lt;версия&gt;.zip Patch/update.sh -d /mnt</pre>
+Запустите скрипт обновления с параметром -s и названием обновляемого сервиса.
+
+Так как в нашем случае два сервиса <strong>Api</strong> и <strong>Sso.Api</strong>  находятся на одном сервере, команду выполнить нужно два раза с разными параметрами:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -s api Patch_&lt;версия&gt;.zip
+bash Patch/update.sh -s sso Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> - скрипт обновления;</li>
+ 	<li><code>-s</code> - ключ для обновления бэкенда;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> - полный путь до скачанного на ВМ патча для обновления <strong>Api и Sso.Api</strong>.</li>
+</ul>
+[note type="attention"]В процессе установки на вопрос об обновлении базы данных необходимо ответить - "ДА", только на одном сервере и только один раз с сервисом <strong>Api</strong>, на втором сервере и последующих этого делать не нужно.[/note]
+
+Настройки подключения в базе данных будут взяты из файла конфигурации <strong>appsetings.json. </strong>В нашем случае произойдет подключение через Haproxy к лидирующей ноде PostgreSQL и будет проведено обновление.
+
+Во время обновления будет происходить обновление базы данных с помощью SQL скриптов до актуальной, для версии патча.
+<h4>1.1.3. Обновление одной лишь базы данных, без обновления сервисов</h4>
+Если в процессе обновления не было предложено обновление базы данных, либо требуется выполнить обновление только базы данных без обновления сервисов Корпоративного сервера, выполните следующую команду на одном сервере с сервисом Api, на котором установлен Корпоративный сервер:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -d Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> - скрипт обновления;</li>
+ 	<li><code>-d</code> - ключ для обновления Базы Данных;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> - полный путь до скачанного на ВМ обновления Корпоративный сервер 2024.</li>
+</ul>
+<h3>1.2. Обновление сервиса Processing</h3>
+Подключитесь к каждому из серверов с вынесенным сервисом <strong>Processing</strong>.
+
+Скачайте на серверы любым удобным способом файл с патчем обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt
+wget https://download.r7-office.ru/disk/update/Patch_&lt;версия&gt;.zip</pre>
+Распакуйте скрипт обновления из архива с обновлением в эту же папку:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip Patch_&lt;версия&gt;.zip Patch/update.sh -d /mnt</pre>
+Запустите скрипт обновления с параметром -s и названием обновляемого сервиса:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -s processing Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> - скрипт обновления;</li>
+ 	<li><code>-s</code> - ключ для обновления бэкенда;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> - полный путь до скачанного на ВМ патча для обновления <strong>Processing</strong>.</li>
+</ul>
+<h3>1.3. Обновление сервиса FileStorage/Registry</h3>
+Подключитесь к каждому из серверов с вынесенным сервисом <strong>FileStorage/Registry</strong>.
+
+Скачайте на серверы любым удобным способом файл с обновлением:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt
+wget https://download.r7-office.ru/disk/update/Patch_&lt;версия&gt;.zip</pre>
+Распакуйте скрипт обновления из архива с обновлением в эту же папку:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip Patch_&lt;версия&gt;.zip Patch/update.sh -d /mnt</pre>
+Запустите скрипт обновления с параметром -s и названием обновляемого сервиса.
+
+Так как в нашем случае два сервиса <strong>FileStorage </strong>и <strong>Registry</strong>  находятся на одном сервере, команду выполнить нужно два раза с разными параметрами:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -s fs Patch_&lt;версия&gt;.zip
+bash Patch/update.sh -s sr Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> - скрипт обновления;</li>
+ 	<li><code>-s</code> - ключ для обновления бэкенда;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> - полный путь до скачанного на ВМ патча для обновления <strong>FileStorage/Registry</strong>.</li>
+</ul>
+<h3>1.4. Обновление сервиса SearchApi</h3>
+Подключитесь к каждому из серверов с вынесенным сервисом <strong>SearchApi</strong>.
+
+Скачайте на серверы любым удобным способом файл с обновлением:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt
+wget https://download.r7-office.ru/disk/update/Patch_&lt;версия&gt;.zip</pre>
+Распакуйте скрипт обновления из архива с обновлением в эту же папку:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip Patch_&lt;версия&gt;.zip Patch/update.sh -d /mnt</pre>
+Запустите скрипт обновления с параметром -s и названием обновляемого сервиса:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -s search Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> - скрипт обновления;</li>
+ 	<li><code>-s</code> - ключ для обновления бэкенда;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> - полный путь до скачанного на ВМ патча для обновления <strong>SearchApi</strong>.</li>
+</ul>
+<h2>2. Полное обновление веб модулей</h2>
+Во время обновления веба (то, что отображается в браузере, фронтенд) будет происходить замена старых файлов, на новые.
+
+Данный вариант обновит весь веб доступный из файла с обновлением, если конфигурационные файлы и статика сайтов есть на обновляемой ВМ.
+
+[note type="clarification"]Во время обновления будет происходить обновление статичных файлов веба из патча (<code>cddisk</code>, <code>cdmail</code>, <code>admin</code>, <code>contacts</code>, <code>calendar</code>, <code>projects</code>).[/note]
+
+Для обновления согласно нашей архитектуре, необходимо:
+
+1. Подключиться к серверу с балансировщиком NGINX;
+
+2. Скачать на серверы любым удобным способом файл с патчем обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt
+wget https://download.r7-office.ru/disk/update/Patch_&lt;версия&gt;.zip</pre>
+3. Из архива патча распаковать скрипт <code>update.sh</code> и разместить его в одной директории с архивом патча;:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip Patch_&lt;версия&gt;.zip Patch/update.sh -d /mnt</pre>
+4. Отредактировать файл <code>update.sh</code> закомментировав строчку с обновлением <code>dotnet</code> в функции <code>check_installed</code>:
+
+<a href="https://support.r7-office.ru/wp-content/uploads/2025/05/image2025-4-30_17-0-52.png"><img class="size-full wp-image-28735 aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2025/05/image2025-4-30_17-0-52.png" alt="" width="450" height="232" /></a>
+
+5. Выполнить команду обновления статики:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash Patch/update.sh -f Patch_&lt;версия&gt;.zip
+systemctl restart nginx</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-f</code> — ключ для запуска возможного полного обновления веб;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ патча Корпоративного сервера 2024.</li>
+</ul>
+<h2>3. Одиночное обновление веб модулей</h2>
+Во время обновления веба (то, что отображается в браузере, фронтенд) будет происходить замена старых файлов, на новые.
+<h3>3.1. admin</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w admin Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7-Админ.</li>
+</ul>
+<h3>3.2. cddisk</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w cddisk Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7 Диск.</li>
+</ul>
+<h3>3.3. calendar</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w calendar Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7 Календарь.</li>
+</ul>
+<h3>3.4. cdmail</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w cdmail Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7 Почта.</li>
+</ul>
+<h3>3.5. contacts</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w contacts Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7 Контакты.</li>
+</ul>
+<h3>3.6. projects</h3>
+Пример выполнения обновления:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">bash update.sh -w projects Patch_&lt;версия&gt;.zip</pre>
+Где:
+<ul>
+ 	<li><code>update.sh</code> — скрипт обновления;</li>
+ 	<li><code>-w</code> — ключ для обновления веба;</li>
+ 	<li><code>Patch_&lt;версия&gt;.zip</code> — полный путь до скачанного на ВМ обновлённого веб Р7 Проекты.</li>
+</ul>
+<h2>4. Перечень вопросов во время инсталляции</h2>
+<h3>4.1. Обновлять Базу данных?</h3>
+<h4>4.1.1. Ответить Нет</h4>
+Не будет запущен процесс обновления БД.
+
+[note type="important"]Актуально, если обновление БД не требуется, и она уже обновлена до версии этого патча.[/note]
+<h4>4.1.2. Ответить Да</h4>
+Будет обновлена БД бэкенда до актуального состояния.
+<h3>4.2. Обновлять веб?</h3>
+<h4>4.2.1. Ответить Да</h4>
+Будет запущен процесс обновления веба.
+<h4>4.2.2. Ответить Нет</h4>
+Обновление веба будет пропущено.
+
+[note type="important"]Актуально, если ваш веб-сервер находится на отдельной виртуальной машине.[/note]
+<h2>5. Команды проверки версии dotnet</h2>
+Команда для Astra Linux:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">apt-cache depends cddisk |grep dotnet</pre>
+Команда для РЕД ОС:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">rpm -qR cddisk |grep dotnet</pre>
+Команда для Альт Linux:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">rpm -qR cddisk |grep dotnet</pre>
+<h2>6. Логирование скрипта</h2>
+Лог выводится в консоль в реальном времени, также дублируется в системный лог в файл каталога <code>/var/log/log-date+time-update.sh.log</code>.
+<h3>Известные проблемы после обновления</h3>
+<ul>
+ 	<li>Если после обновления на портале у пользователей пропали аватары (изображения профилей), то выполните следующее обновление в базе данных:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo -i -u postgres psql cddisk
+ 
+update public."Users" set "PhotoId"=(SELECT "AvatarId" FROM public."ChatAvatarRelations" r where r."EntityId"=public."Users"."Id" and r."Type"=1 order by r."Id" desc limit 1) where "PhotoId" IS NULL;
+ 
+\q</pre>
+</li>
+ 	<li>При обновлении на 2025.1.18.15276 не будут доступны модули Р7 Страницы и Р7 Формы.</li>
+</ul>

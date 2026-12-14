@@ -1,0 +1,19 @@
+{
+  "status": "INCOMPLETE",
+  "url": "https://chat.deepseek.com/a/chat/s/380374ae-9d79-428a-afb0-072f9320f96a",
+  "page": "C3A89E5E905DDC6D819FE6D35F849FB7",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.deepseek.com/a/chat/s/380374ae-9d79-428a-afb0-072f9320f96a",
+    "vis": "visible"
+  }
+}

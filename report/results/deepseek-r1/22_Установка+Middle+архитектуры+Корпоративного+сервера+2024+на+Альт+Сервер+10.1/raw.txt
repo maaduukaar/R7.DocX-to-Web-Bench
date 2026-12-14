@@ -1,0 +1,277 @@
+```html
+Требуется SSL-сертификат типа wildcard для корректной работы комплекса.
+
+<h2>0. Технические требования</h2>
+<ul>
+ 	<li>6 виртуальных машин (без slave и файлового сервера — 4);</li>
+ 	<li>для сервера NFS дополнительно 3 диска (для Р7 Диска, для Сервера документов, для Сервера поиска);</li>
+ 	<li>TX Машин, для тестирования, возможно использовать: от 2 CPU; от 4 ГБ RAM (для ролей Поиска и Р7 Диска рекомендуем использовать от 8 ГБ); от 20 ГБ свободного пространства на диске;</li>
+ 	<li>более конкретные данные рассчитываются по обращению в ТП;</li>
+ 	<li>отключение или перевод selinux в режим permissive для корректной работы сервисов.</li>
+</ul>
+
+<h2>1. Архитектура</h2>
+<h3>1.1. Схема</h3>
+[[РИСУНОК 1 | image1.png | Схема архитектуры]]
+<h3>1.2. Описание</h3>
+<h4>1.2.1. Роль Р7 Диск</h4>
+Фронт и бэкенд сервиса Р7 Диска, модули Р7 Диск, Р7 Почта, Р7 Управление, Р7 Календарь и т. д. Хранение и обработка пользовательских сессий и файлов.
+<h4>1.2.2. Роль PostgreSQL</h4>
+Хранение информации о пользователях, файлах, ролях, событиях и т. п. Критически важная роль для работы продукта.
+<h4>1.2.3. Роль Поиск</h4>
+Отвечает за поиск файлов и писем в продукте Р7 Диск, крайне требователен к ресурсам сервера. Чем больше данных и чаще ведётся поиск, тем больше требуется ресурсов.
+<h4>1.2.4. Роль NFS сервер</h4>
+Является файловым хранилищем, в данном примере является хранилищем пользовательских файлов и индексов в Р7 Диске и Сервисе Поиска, а также хранение кеша и лицензии Сервера документов.
+<h4>1.2.5. Роль Сервер документов</h4>
+Отвечает за функционал редактирования документов.
+
+<h2>2. Роль PostgreSQL</h2>
+[note type="clarification"]При включённой службе firewalld необходимо выполнить настройку для PostgreSQL.[/note]
+<pre class="EnlighterJSRAW" data-enlighter-language="shell"># Добавляем службу:
+firewall-cmd --permanent --zone=public --add-service=postgresql
+# Перезапускаем службу firewalld:
+firewall-cmd --reload
+# Проверяем правила для зоны public:
+firewall-cmd --zone=public --list-all</pre>
+<h3>2.1. Установите PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">apt-get update -y &amp;&amp; apt-get install -y postgresql14-server /etc/init.d/postgresql initdb</pre>
+<h3>2.2. Отредактируйте postgresql.conf</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/postgresql.conf</pre>
+Приводим параметры к виду:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">listen_addresses = 'localhost,192.168.26.48' # what IP address(es) to listen on;
+port = 5432</pre>
+Где:
+<ul>
+ 	<li><code>localhost,192.168.26.48</code> — адреса, которые слушает сервис;</li>
+ 	<li><code>5432</code> — порт, который сервис прослушивает.</li>
+</ul>
+<h3>2.3. Измените pg_hba.conf</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/pg_hba.conf</pre>
+Добавьте строку:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">host cddisk cddisk 192.168.26.99/24 trust
+host pagesdb cddisk 192.168.26.99/24 trust
+host cddisk postgres 192.168.26.99/24 trust
+host pagesdb postgres 192.168.26.99/24 trust
+host postgres postgres 192.168.26.99/24 trust</pre>
+Где:
+<ul>
+ 	<li><code>cddisk</code> — имя базы данных Р7 Диска;</li>
+ 	<li><code>cddisk</code> — имя пользователя для Р7 Диска;</li>
+ 	<li><code>pagesdb</code> — имя базы данных для модуля Р7 Страницы;</li>
+ 	<li><code>192.168.26.99</code> — адрес, с которого будет подключаться Р7 Диск.</li>
+</ul>
+<h3>2.4. Запустите службу БД и добавьте в автозагрузку</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable postgresql.service --now</pre>
+<h3>2.5. Создайте пользователя и БД</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE USER cddisk WITH password 'cddisk';\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE cddisk TO cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE pagesdb OWNER cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE pagesdb TO cddisk;\""</pre>
+Где:
+<ul>
+ 	<li><code>cddisk</code> — имя БД для работы Р7 Диска;</li>
+ 	<li><code>cddisk</code> — пользователь с доступом к БД cddisk;</li>
+ 	<li><code>cddisk</code> — пароль от пользователя cddisk;</li>
+ 	<li><code>pagesdb</code> — имя базы данных для модуля Р7 Страницы.</li>
+</ul>
+
+<h2>3. Роль DS</h2>
+Актуальная инструкция на сайте: <a href="https://support.r7-office.ru/document_server/install-document_server/document_server_linux/install_ds_altlinux" target="_blank" rel="noopener">Установка Сервера документов на Альт Сервер</a>.
+[note type="important"]При включённой службе firewalld необходимо выполнить настройку для DS.[/note]
+<pre class="EnlighterJSRAW" data-enlighter-language="shell"># Добавляем службу:
+firewall-cmd --permanent --zone=public --add-service=https
+firewall-cmd --permanent --zone=public --add-service=http
+# Перезапускаем службу firewalld:
+firewall-cmd --reload
+# Проверяем правила для зоны public:
+firewall-cmd --zone=public --list-all</pre>
+<h3>3.1. Установка зависимостей</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get update -y &amp;&amp; sudo apt-get install -y xorg-x11-font-utils cabextract</pre>
+<h3>3.2. Установите NGINX</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install nginx -y</pre>
+После этого отредактируйте конфигурационный файл NGINX <code>/etc/nginx/nginx.conf</code>, чтобы он выглядел следующим образом:
+<pre class="EnlighterJSRAW" data-enlighter-language="nginx">worker_processes 1;
+error_log /var/log/nginx/error.log warn;
+pid /var/run/nginx.pid;
+events {
+  worker_connections 1024;
+}
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+    '$status $body_bytes_sent "$http_referer" '
+    '"$http_user_agent" "$http_x_forwarded_for"';
+  access_log /var/log/nginx/access.log main;
+  sendfile on;
+  #tcp_nopush on;
+  keepalive_timeout 65;
+  #gzip on;
+  include /etc/nginx/sites-enabled/*;
+  include /etc/nginx/sites-enabled.d/*;
+}</pre>
+<h3>3.3. Установка и настройка PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y postgresql14-server</pre>
+<h3>3.4. Инициализируйте базу данных PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo /etc/init.d/postgresql initdb</pre>
+<h3>3.5. Запустите PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable --now postgresql</pre>
+Проверьте включён ли метод аутентификации «trust» для адреса localhost в формате IPv4 и IPv6. Откройте файл <code>/var/lib/pgsql/data/pg_hba.conf</code> в текстовом редакторе:
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/pg_hba.conf</pre>
+Пример:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini"># "local" is for Unix domain socket connections only
+local all all trust
+# IPv4 local connections:
+host all all 127.0.0.1/32 trust
+# IPv6 local connections:
+host all all ::1/128 trust
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+local replication all trust
+host replication all 127.0.0.1/32 trust
+host replication all ::1/128 trust</pre>
+Перезапустите сервис PostgreSQL:
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo systemctl restart postgresql
+sudo systemctl enable postgresql</pre>
+<h3>3.6. Создайте БД и пользователя</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo -u postgres psql -c "CREATE USER r7office WITH password 'r7office';"
+sudo -u postgres psql -c "CREATE DATABASE r7office OWNER r7office;"
+sudo -u postgres psql -c "GRANT ALL privileges ON DATABASE r7office TO r7office;"</pre>
+<h3>3.7. Установите вспомогательные сервисы</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install "rabbitmq-server=3.*" redis -y</pre>
+<h3>3.8. Запустите сервисы</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo systemctl enable rabbitmq redis
+sudo systemctl start rabbitmq redis</pre>
+<h3>3.9. Установите дополнительные пакеты</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">apt-get install ca-certificates apt-https</pre>
+<h3>3.10. Установка Сервера документов</h3>
+<h4>3.10.1. Добавьте репозиторий для установки зависимостей</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">apt-repo add "rpm https://alt-repo.r7-office.ru r7server/x86_64 r7server"
+apt-get update</pre>
+<h4>3.10.2. Установите пакеты</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">apt-get install r7-office-documentserver-ee -y</pre>
+<h3>3.11. Запустите DS</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo systemctl start ds-docservice.service
+sudo systemctl start ds-converter.service
+sudo systemctl start ds-metrics.service
+sudo systemctl enable ds-docservice.service
+sudo systemctl enable ds-converter.service
+sudo systemctl enable ds-metrics.service
+sudo systemctl start nginx.service
+sudo systemctl enable nginx.service</pre>
+<h4>3.11.1. Настройка сервера документов</h4>
+Запустите скрипт <code>documentserver-configure.sh</code> для конфигурирования:
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">bash documentserver-configure.sh</pre>
+Вам будет предложено указать параметры подключения к PostgreSQL, Redis и RabbitMQ. Используйте следующие данные:
+Для PostgreSQL:
+<ul>
+ 	<li>Host: <code>localhost</code>;</li>
+ 	<li>Database: <code>r7office</code>;</li>
+ 	<li>User: <code>r7office</code>;</li>
+ 	<li>Password: <code>r7office</code>.</li>
+</ul>
+Где:
+<ul>
+ 	<li><code>host</code> — IP-адрес сервера с PostgreSQL или его DNS-имя (в данном примере <code>localhost</code>);</li>
+ 	<li><code>Database</code> — имя базы данных;</li>
+ 	<li><code>User</code> — имя пользователя;</li>
+ 	<li><code>Password</code> — пароль от пользователя.</li>
+</ul>
+Для AMQP:
+<ul>
+ 	<li>Host: <code>localhost</code>;</li>
+ 	<li>User: <code>guest</code>;</li>
+ 	<li>Password: <code>guest</code>.</li>
+</ul>
+Где:
+<ul>
+ 	<li><code>host</code> — IP-адрес сервера с RabbitMQ или его DNS-имя (в данном примере <code>localhost</code>);</li>
+ 	<li><code>user</code> — пользователь для подключения;</li>
+ 	<li><code>password</code> — пароль от пользователя.</li>
+</ul>
+<h4>3.11.2. JWT_SECRET</h4>
+Выполните:
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">documentserver-jwt-status.sh</pre>
+Запомните значение <code>JWT_SECRET</code>, так как оно пригодится на шаге установки Р7 Диска.
+<h3>3.12. Переведите на HTTPS</h3>
+[note type="clarification"]Актуальная инструкция на странице <a href="#TODO-ссылка">#TODO-ссылка</a>.[/note]
+<h4>3.12.1. Создайте директорию</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo mkdir /var/www/r7-office/Data/ssl</pre>
+<h4>3.12.2. Поместите сертификат и ключ</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">/var/www/r7-office/Data/ssl/имя_файла.crt
+/var/www/r7-office/Data/ssl/имя_файла.key</pre>
+Где:
+<ul>
+ 	<li><code>имя_файла</code> — домен или произвольное название.</li>
+</ul>
+<h4>3.12.3. Замените конфигурационный файл на HTTPS</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo cp /etc/r7-office/documentserver/nginx/ds.conf /etc/r7-office/documentserver/nginx/ds.conf_orig
+sudo cp -f /etc/r7-office/documentserver/nginx/ds-ssl.conf.tmpl /etc/r7-office/documentserver/nginx/ds.conf</pre>
+<h4>3.12.4. Измените конфигурационный файл</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/r7-office/documentserver/nginx/ds.conf</pre>
+В разделе HTTPS host измените строки:
+<pre class="EnlighterJSRAW" data-enlighter-language="nginx">#ssl on
+ssl_certificate /var/www/r7-office/Data/ssl/имя_файла.crt;
+ssl_certificate_key /var/www/r7-office/Data/ssl/имя_файла.key;</pre>
+Где:
+<ul>
+ 	<li><code>имя_файла</code> — домен или произвольное название.</li>
+</ul>
+<h4>3.12.5. Проверьте конфигурацию</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">nginx -t</pre>
+<h4>3.12.6. Перезапустите сервис nginx</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart nginx</pre>
+<h4>3.12.7. Запустите скрипт для обновления секрета storage</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo bash /usr/bin/documentserver-update-securelink.sh</pre>
+```
+
+```markdown
+# Отчёт для редактора: «Установка Middle архитектуры Корпоративного сервера 2024 на Альт Сервер 10.1»
+
+## Поля записи
+- Заголовок записи: Установка Middle архитектуры Корпоративного сервера 2024 на Альт Сервер 10.1 (название восстановлено по имени файла, в тексте .docx заголовка нет)
+- Версия продукта: в .docx не указана — нужно заполнить
+- Рекомендуемые статьи: в .docx нет
+
+## Состав
+Разделов H2 — 4, H3 — 19, H4 — 16; шагов (ol) — 0; блоков кода — 18; примечаний — 3; таблиц — 0; рисунков — 1; иконок — 0.
+
+## Рисунки для загрузки
+1. image1.png — «Схема архитектуры»
+Повторяются файлы: Нет
+Рисунки без подписи в .docx (подпись предложена ИИ): image1.png
+
+## Что изменено при вёрстке (без изменения смысла)
+- Удалено ручное оглавление (оно строится автоматически).
+- Исправлена кодировка текста (артефакты CP1251, например, `Ïðèìå÷àíèå:` заменено на `Примечание:`) в разделах 2 и 3.
+- Названия продуктов приведены по стайлгайду: Р7-Диск → Р7 Диск, Р7-Почта → Р7 Почта, Р7-Управление → Р7 Управление, Р7-Календарь → Р7 Календарь, Р7-Страницы → Р7 Страницы.
+- Термин «https» приведён к написанию «HTTPS» в заголовках.
+- Абзацы «Примечание: …» и «Важно …» вынесены в шорткоды `[note]`.
+- Команды из примечаний и обычного текста вынесены в блоки кода с соответствующим языком.
+- Списки параметров и переменных оформлены маркированными списками.
+- В разделе 3.11.1 параметры подключения оформлены списками.
+- В п. 3.12.4 инструкция «# Закомментировать #ssl on # Изменить…» преобразована в блок кода с комментарием и пояснением.
+- В п. 1.2.1 исправлено «т.д.» на «т. д.».
+- В п. 3.7 исправлена опечатка в заголовке: «Установите вспомогательных сервисов» → «Установите вспомогательные сервисы».
+- В п. 3.10.2 исправлена опечатка в заголовке: «Установите пакета» → «Установите пакеты».
+
+## Исправления в коде
+- `systemctl enable postgresql.service -- now` → `systemctl enable postgresql.service --now` (удалён лишний пробел).
+- В конфигурации NGINX восстановлены переносы строк, которые «поехали» в .docx: `error_log /var/log/nginx/error.log warn;`, `default_type application/octet-stream;`, `log_format main '$remote_addr - ...'`.
+- В `pg_hba.conf` исправлено `ident на trust` на `trust` (артефакт автозамены Word).
+- В п. 3.12.3 убраны пробелы в путях: `ds .conf` → `ds.conf`, `ds -ssl.conf.tmpl` → `ds-ssl.conf.tmpl`.
+- В п. 3.12.7 убран пробел в команде: `documentserver- update-securelink.sh` → `documentserver-update-securelink.sh`.
+
+## Вопросы к автору (смысл, не вёрстка)
+1. **Обрыв документа** — статья заканчивается на пункте 3.12.7. В оглавлении заявлены разделы 4–8 (включая установку самого Корпоративного сервера, роли Поиска и NFS, а также репликацию PostgreSQL). Текст этих разделов в файле отсутствует. Нужно прислать полную версию документа.
+2. **Опечатка в требованиях** — в разделе «0. Технические требования» указано «TX Машин». По контексту, вероятно, имеются в виду «Тестовые ВМ». Проверьте, пожалуйста.
+3. **Ссылка без адреса** — в п. 3.12 «Уточнение» указано «Актуальная инструкция на странице .». Адрес ссылки в .docx отсутствует. В исходнике поставлен `#TODO-ссылка`.
+4. **Разные пароли БД** — в п. 3.6 создаётся пользователь `r7office` с паролем `r7office`. При этом в оглавлении (п. 4.7.3.2) упоминается «Укажите пароль для БД r7-office из п 3.6». Уточните, пожалуйста, правильное имя БД и пароль (`r7office` или `r7-office`).
+5. **Пути к файлам** — в п. 3.10.1 в ссылке репозитория указано `r7server`, а в названии пакета — `r7-office-documentserver-ee`. Уточните, пожалуйста, нет ли здесь опечатки в названии репозитория или пакета.
+
+Обработка предоставленного файла завершена. Текст в приложенном документе `.docx` обрывается на странице 17 (пункт 3.12.7 «Запустите скрипт для обновления секрета storage»). 
+
+Поскольку в документе отсутствуют разделы 4, 5, 6, 7 и 8 (включая установку самого Корпоративного сервера 2024, настройку ролей Поиска, NFS, подключение сетевых каталогов и репликацию PostgreSQL), я не могу продолжить верстку этих разделов, так как их текста просто нет в исходнике.
+
+Пожалуйста, **пришлите оставшуюся часть документа** (страницы 18 и далее), и я с удовольствием продолжу преобразование в HTML-исходник и дополню отчет для редактора строго по регламенту.

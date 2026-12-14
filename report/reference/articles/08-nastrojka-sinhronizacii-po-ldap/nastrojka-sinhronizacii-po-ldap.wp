@@ -1,0 +1,74 @@
+<h1>Настройка синхронизации пользователей по протоколу LDAP</h1>
+
+В статье описаны подключение к службе каталогов по LDAP, настройка фильтра пользователей, синхронизация групп и запуск процесса синхронизации.
+<h2>Шаг 1. Настройка подключения</h2>
+1. Откройте Р7-Управление: <code>https://admin.example.com</code>
+
+2. Перейдите в раздел «Организации»:
+
+[caption id="attachment_72385" align="aligncenter" width="1919"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-1.png"><img class="aligncenter wp-image-72385" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-1.png" alt="Раздел «Организации»" width="1919" height="280" /></a> Раздел «Организации»[/caption]
+
+3. Выберите нужную и нажмите значок редактирования:
+
+[caption id="attachment_72386" align="aligncenter" width="1919"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-2.png"><img class="aligncenter wp-image-72386" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-2.png" alt="Выбор нужной организации" width="1919" height="274" /></a> Выбор нужной организации[/caption]
+
+4. В настройках организации откройте раздел «Аутентификация» и выберите метод LDAP:
+
+[caption id="attachment_72387" align="aligncenter" width="1920"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-3.png"><img class="aligncenter wp-image-72387" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-3.png" alt="Выбор метода LDAP в настройках организации" width="1920" height="571" /></a> Выбор метода LDAP в настройках организации[/caption]
+
+5. Заполните параметры подключения и сопоставления атрибутов по данным вашего LDAP-сервера:
+
+[caption id="" align="aligncenter" width="2770"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-4.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-4.png" alt="Пример заполнения полей для синхронизации по LDAP" width="2770" height="4531" /></a> Пример заполнения полей для синхронизации по LDAP[/caption]
+
+На скриншоте выше указаны базовые атрибуты AD, при необходимости администратор может указать другие.
+
+[note type="important"]
+<ul>
+ 	<li>Настройте синхронизацию отдельно для каждой организации.</li>
+ 	<li>В поле <strong>«Логин»</strong> рекомендуется использовать <code>userPrincipalName</code>. По этому атрибуту выполняется поиск пользователя при авторизации в Active Directory (AD).</li>
+ 	<li>Если в вашей AD используется другой атрибут, укажите его.</li>
+ 	<li>У каждого пользователя должен быть заполнен атрибут <strong>Email</strong>, который берётся из атрибута <code>mail</code> в AD, иначе пользователь не появится на портале.</li>
+ 	<li>Если используется защищённое соединение LDAPS, укажите порт <code>636</code> и поставьте флажок в строке <strong>«Использовать SSL»</strong>.</li>
+</ul>
+[/note]
+<h2>Шаг 2. Настройка фильтра пользователей</h2>
+Укажите фильтр в поле «Фильтр пользователей».
+
+Фильтр определяет, какие пользователи будут синхронизироваться с порталом.
+
+Все пользователи с заполненным <code>userPrincipalName</code>:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">(userPrincipalName=*)</pre>
+Только пользователи группы <code>r7test</code>:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">(&amp;(userPrincipalName=*)(memberOf=CN=r7test,CN=Users,DC=example,DC=com))</pre>
+Замените DN группы на путь к вашей группе в Active Directory.
+
+Исключить отключённые учётные записи:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">(&amp;(userPrincipalName=*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))</pre>
+Исключить заблокированные учётные записи:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">(&amp;(userPrincipalName=*)(lockoutTime=0))</pre>
+Условия можно объединять в один фильтр в зависимости от требований к синхронизации:
+
+[caption id="" align="aligncenter" width="2770"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-5.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-5.png" alt="Пример заполнения полей для синхронизации по LDAP" width="2770" height="4531" /></a> Пример заполнения полей для синхронизации по LDAP[/caption]
+<h2>Шаг 3. Настройка синхронизации групп</h2>
+Для синхронизации групп из AD в качестве ролей Корпоративного сервера 2024 выполните действия:
+
+1. В настройках LDAP включите опцию «Экспорт групп»:
+
+[caption id="attachment_72390" align="aligncenter" width="659"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-6.png"><img class="aligncenter wp-image-72390" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-6.png" alt="Включение опции экспорта групп" width="659" height="192" /></a> Включение опции экспорта групп[/caption]
+
+2. Заполните соответствующие поля данными вашей AD:
+<ul>
+ 	<li>DN каталог групп: <code>CN=Users,DC=example,DC=com</code>;</li>
+ 	<li>Фильтр групп: <code>(objectClass=group)</code>.</li>
+</ul>
+[caption id="" align="aligncenter" width="2770"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-7.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-7.png" alt="Настройка опции «Экспорт групп» для синхронизации групп из AD" width="2770" height="4531" /></a> Настройка опции «Экспорт групп» для синхронизации групп из AD[/caption]
+
+Группы AD становятся ролями, для пользователей ничего не меняется.
+<h2>Последний шаг. Запуск синхронизации и проверка пользователей</h2>
+1. Нажмите «Сохранить», чтобы применить настройки.
+
+2. Нажмите «Синхронизировать», чтобы запустить синхронизацию с LDAP:
+
+[caption id="" align="aligncenter" width="2770"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-8.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/11/nastrojka-sinhronizacii-po-ldap-8.png" alt="Сохранение настроек и синхронизация" width="2770" height="4531" /></a> Сохранение настроек и синхронизация[/caption]
+
+3. После завершения синхронизации перейдите в раздел «Пользователи» и проверьте, что пользователи из службы каталогов появились в списке.

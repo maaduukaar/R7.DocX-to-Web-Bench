@@ -1,0 +1,76 @@
+{
+  "status": "INCOMPLETE",
+  "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+  "page": "C3A89E5E905DDC6D819FE6D35F849FB7",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796833585405,
+      "focus": {
+        "before": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "page": "C3A89E5E905DDC6D819FE6D35F849FB7"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "cleared": true,
+      "completion": false,
+      "count": 2,
+      "focused": true,
+      "session": true,
+      "stop": false,
+      "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+      "vis": "visible"
+    },
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796833716311,
+      "focus": {
+        "before": {
+          "focused": false,
+          "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+          "vis": "hidden"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+          "vis": "visible"
+        },
+        "page": "C3A89E5E905DDC6D819FE6D35F849FB7"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "cleared": true,
+      "completion": false,
+      "count": 3,
+      "focused": true,
+      "session": true,
+      "stop": false,
+      "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+      "vis": "visible"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+    "vis": "visible"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "status": "UPLOAD_ERROR",
+  "error": "Timed out waiting for file 17_interfejs-modulja-grafika.docx (1/2) in GigaChat. Attached so far: [{\"hasErr\":false,\"id\":\"516529cc-4adb-484b-ade1-3a92c403416e\",\"loading\":true,\"text\":\"Загрузка…\"}]",
+  "url": "https://giga.chat/",
+  "page": "3CC856DF146A405D47D683ED0AE745C5",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Меню",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Новогодний розыгрыш. 30 млн ₽",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скрыть",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Сообщение",
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Добавить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Голосовой ввод",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Быстрый ответ",
+        "role": "radio",
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Продуманный ответ",
+        "role": "radio",
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": "Отправить",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": false,
+    "url": "https://giga.chat/",
+    "vis": "hidden"
+  }
+}

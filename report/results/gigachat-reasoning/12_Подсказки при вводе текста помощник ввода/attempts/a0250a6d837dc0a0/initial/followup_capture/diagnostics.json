@@ -1,0 +1,62 @@
+{
+  "status": "EXTRACTION_ERROR",
+  "error": "EXTRACTION_ERROR: conversation redirected away from requested URL",
+  "url": "https://giga.chat/",
+  "page": "C7A3A9006635C377D14A51B81FDE586A",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Новогодний розыгрыш. 30 млн ₽",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скрыть",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Сообщение",
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Добавить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Голосовой ввод",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "",
+        "role": "radio",
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "",
+        "role": "radio",
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Голосовой звонок",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": false,
+    "url": "https://giga.chat/",
+    "vis": "visible"
+  }
+}

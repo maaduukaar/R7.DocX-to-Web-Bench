@@ -1,0 +1,49 @@
+{
+  "status": "CAPTCHA_BLOCKED",
+  "error": "DeepSeek blocked by CAPTCHA / Access Verification (captcha_element: iframe[title*=\"captcha\" i]). Please solve it manually in the open Chrome tab and retry.",
+  "url": "https://chat.deepseek.com/a/chat/s/2774282d-5174-47e7-ad78-3fec41bdbdb6",
+  "page": "A6210F48EF0F60698B62AEEA4F4556B0",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796869207582,
+      "focus": {
+        "before": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "page": "A6210F48EF0F60698B62AEEA4F4556B0"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "cleared": true,
+      "completion": false,
+      "count": 2,
+      "focused": true,
+      "session": true,
+      "stop": false,
+      "url": "https://chat.deepseek.com/a/chat/s/2774282d-5174-47e7-ad78-3fec41bdbdb6",
+      "vis": "visible"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.deepseek.com/a/chat/s/2774282d-5174-47e7-ad78-3fec41bdbdb6",
+    "vis": "visible"
+  }
+}

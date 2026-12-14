@@ -1,0 +1,580 @@
+<h1>executeMethod: методы по задачам</h1>
+
+<code>executeMethod</code> вызывает готовый метод редактора по имени: плагин передаёт имя метода и параметры, а редактор возвращает результат в функцию callback.
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("ИмяМетода", [параметры], function (result) {
+    // результат доступен только здесь
+});</pre>
+Например, получить выделенный текст:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("GetSelectedText", [], function (text) {
+    console.log(text);
+});</pre>
+Как <code>executeMethod</code> соотносится с <code>callCommand</code> и событиями и когда что выбирать, рассказано в статье «Как плагин взаимодействует с редактором».
+<h2>Как пользоваться справочником</h2>
+Методы разделены на 13 групп по задачам. Найдите группу по тому, что нужно сделать, и откройте страницу метода: там описаны параметры, возвращаемое значение и пример.
+
+В колонке <strong>Редакторы</strong> указано, где работает метод:
+<ul>
+ 	<li><strong>Все</strong> — в редакторах документов, таблиц и презентаций;</li>
+ 	<li><strong>Документы</strong> — только в редакторе документов.</li>
+</ul>
+Если плагин работает в нескольких редакторах, проверяйте тип редактора в <code>window.Asc.plugin.info.editorType</code> перед вызовом метода, который есть только в документах.
+<h2>Текст и выделение</h2>
+Получить выделенный фрагмент, вставить текст или HTML, найти и заменить.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getselectedtext/" target="_blank" rel="noopener">GetSelectedText</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает выделенный текст</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getselectiontype/" target="_blank" rel="noopener">GetSelectionType</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает тип текущего выделения</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/inputtext/" target="_blank" rel="noopener">InputText</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Вставляет текст в документ</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/pastetext/" target="_blank" rel="noopener">PasteText</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Вставляет текст</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/pastehtml/" target="_blank" rel="noopener">PasteHtml</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Вставляет HTML</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/replacetextsmart/" target="_blank" rel="noopener">ReplaceTextSmart</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Заменяет абзацы выделения текстом из массива</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/searchandreplace/" target="_blank" rel="noopener">SearchAndReplace</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Находит и заменяет текст</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removeselectedcontent/" target="_blank" rel="noopener">RemoveSelectedContent</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет выделенный фрагмент</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getcurrentword/" target="_blank" rel="noopener">GetCurrentWord</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает слово, в котором стоит курсор</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/replacecurrentword/" target="_blank" rel="noopener">ReplaceCurrentWord</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Заменяет слово, в котором стоит курсор</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getcurrentsentence/" target="_blank" rel="noopener">GetCurrentSentence</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает предложение, в котором стоит курсор</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/replacecurrentsentence/" target="_blank" rel="noopener">ReplaceCurrentSentence</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Заменяет предложение, в котором стоит курсор</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getdocumentlang/" target="_blank" rel="noopener">GetDocumentLang</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает язык документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Курсор</h2>
+Переместить курсор в начало или конец документа.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/movecursortostart/" target="_blank" rel="noopener">MoveCursorToStart</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Перемещает курсор в начало документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/movecursortoend/" target="_blank" rel="noopener">MoveCursorToEnd</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Перемещает курсор в конец документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+</tbody>
+</table>
+<h2>Элементы управления содержимым</h2>
+Создать поля для заполнения, флажки, списки и даты, найти и изменить их.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontentcontrol/" target="_blank" rel="noopener">AddContentControl</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет пустой элемент управления содержимым</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontentcontrolcheckbox/" target="_blank" rel="noopener">AddContentControlCheckBox</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет флажок</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontentcontroldatepicker/" target="_blank" rel="noopener">AddContentControlDatePicker</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет поле выбора даты</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontentcontrollist/" target="_blank" rel="noopener">AddContentControlList</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет список</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontentcontrolpicture/" target="_blank" rel="noopener">AddContentControlPicture</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет изображение</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getallcontentcontrols/" target="_blank" rel="noopener">GetAllContentControls</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает все элементы управления содержимым</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getcurrentcontentcontrol/" target="_blank" rel="noopener">GetCurrentContentControl</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает идентификатор текущего элемента</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getcurrentcontentcontrolpr/" target="_blank" rel="noopener">GetCurrentContentControlPr</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает свойства текущего элемента</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/insertandreplacecontentcontrols/" target="_blank" rel="noopener">InsertAndReplaceContentControls</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Вставляет или заменяет элементы с данными</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/movecursortocontentcontrol/" target="_blank" rel="noopener">MoveCursorToContentControl</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Перемещает курсор к элементу</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removecontentcontrol/" target="_blank" rel="noopener">RemoveContentControl</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет элемент, сохраняя содержимое</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removecontentcontrols/" target="_blank" rel="noopener">RemoveContentControls</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет несколько элементов</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/selectcontentcontrol/" target="_blank" rel="noopener">SelectContentControl</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Выделяет элемент</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+</tbody>
+</table>
+<h2>Поля надстроек</h2>
+Вставить поля надстроек, найти и изменить их, удалить поле с сохранением текста.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Метод</strong></th>
+<th style="text-align: center;"><strong>Что делает</strong></th>
+<th style="text-align: center;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addaddinfield/" target="_blank" rel="noopener">AddAddinField</a></td>
+<td>Вставляет поле надстройки в позицию курсора</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getalladdinfields/" target="_blank" rel="noopener">GetAllAddinFields</a></td>
+<td>Возвращает все <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addaddinfield/#%D0%A7%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-%D0%BF%D0%BE%D0%BB%D0%B5-%D0%BD%D0%B0%D0%B4%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8" target="_blank" rel="noopener">поля надстроек</a> в документе</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/updateaddinfields/" target="_blank" rel="noopener">UpdateAddinFields</a></td>
+<td>Меняет служебную строку и текст <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addaddinfield/#%D0%A7%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-%D0%BF%D0%BE%D0%BB%D0%B5-%D0%BD%D0%B0%D0%B4%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8" target="_blank" rel="noopener">полей надстроек</a></td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removefieldwrapper/" target="_blank" rel="noopener">RemoveFieldWrapper</a></td>
+<td>Удаляет поле, но оставляет его текст в документе</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+<h2>Комментарии</h2>
+Добавить, изменить, найти и удалить комментарии.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcomment/" target="_blank" rel="noopener">AddComment</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет комментарий</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/changecomment/" target="_blank" rel="noopener">ChangeComment</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Изменяет указанный комментарий</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getallcomments/" target="_blank" rel="noopener">GetAllComments</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает все комментарии документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/movetocomment/" target="_blank" rel="noopener">MoveToComment</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Перемещает курсор к комментарию</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removecomments/" target="_blank" rel="noopener">RemoveComments</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет комментарии</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Рецензирование и защита</h2>
+Принять или отклонить исправления, перейти к следующему, переключить режим отображения, ограничить редактирование документа.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/acceptreviewchanges/" target="_blank" rel="noopener">AcceptReviewChanges</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Принимает исправления</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/rejectreviewchanges/" target="_blank" rel="noopener">RejectReviewChanges</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Отклоняет исправления</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/movetonextreviewchange/" target="_blank" rel="noopener">MoveToNextReviewChange</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Переходит к следующему или предыдущему исправлению</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/setdisplaymodeinreview/" target="_blank" rel="noopener">SetDisplayModeInReview</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Задаёт режим отображения исправлений</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/seteditingrestrictions/" target="_blank" rel="noopener">SetEditingRestrictions</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Включает или снимает ограничение редактирования документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+</tbody>
+</table>
+<h2>OLE-объекты</h2>
+Вставить объект плагина в документ и работать с ним.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addoleobject/" target="_blank" rel="noopener">AddOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Добавляет OLE-объект в текущую позицию</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/changeoleobject/" target="_blank" rel="noopener">ChangeOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Изменяет OLE-объект по InternalId</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/changeoleobjects/" target="_blank" rel="noopener">ChangeOleObjects</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Изменяет несколько OLE-объектов</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/editoleobject/" target="_blank" rel="noopener">EditOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Редактирует OLE-объект</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getalloleobjects/" target="_blank" rel="noopener">GetAllOleObjects</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает данные OLE-объектов плагина</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/insertoleobject/" target="_blank" rel="noopener">InsertOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Вставляет OLE-объект в текущую позицию</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removeoleobject/" target="_blank" rel="noopener">RemoveOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет OLE-объект</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removeoleobjects/" target="_blank" rel="noopener">RemoveOleObjects</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Удаляет несколько OLE-объектов</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/selectoleobject/" target="_blank" rel="noopener">SelectOleObject</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Выделяет OLE-объект</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+</tbody>
+</table>
+<h2>Изображения</h2>
+Получить выделенное изображение и заменить его.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getimagedatafromselection/" target="_blank" rel="noopener">GetImageDataFromSelection</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает данные первого выделенного изображения</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/putimagedatatoselection/" target="_blank" rel="noopener">PutImageDataToSelection</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Заменяет выделенное изображение</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Документ и файл</h2>
+Получить содержимое или файл документа, задать свойства, узнать версию редактора и список шрифтов.
+<table style="table-layout: auto; width: 100%; word-break: normal; overflow-wrap: normal; white-space: normal;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Метод</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Что делает</strong></th>
+<th style="text-align: center; word-break: keep-all; overflow-wrap: normal;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/convertdocument/" target="_blank" rel="noopener">ConvertDocument</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Конвертирует документ в Markdown или HTML</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getfilehtml/" target="_blank" rel="noopener">GetFileHTML</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает содержимое файла в HTML</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getfiletodownload/" target="_blank" rel="noopener">GetFileToDownload</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает текущий файл в заданном формате</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getfields/" target="_blank" rel="noopener">GetFields</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает все поля в виде текста</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/openfile/" target="_blank" rel="noopener">OpenFile</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Открывает файл с полями</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Документы</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/setproperties/" target="_blank" rel="noopener">SetProperties</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Задаёт свойства документа</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getversion/" target="_blank" rel="noopener">GetVersion</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает версию редактора</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+<tr>
+<td style="word-break: keep-all; overflow-wrap: normal;"><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getfontlist/" target="_blank" rel="noopener">GetFontList</a></td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Возвращает список шрифтов</td>
+<td style="word-break: keep-all; overflow-wrap: normal;">Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Макросы</h2>
+Прочитать и записать макросы документа.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Метод</strong></th>
+<th style="text-align: center;"><strong>Что делает</strong></th>
+<th style="text-align: center;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getmacros/" target="_blank" rel="noopener">GetMacros</a></td>
+<td>Возвращает макросы документа</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/setmacros/" target="_blank" rel="noopener">SetMacros</a></td>
+<td>Записывает макросы в документ</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getvbamacros/" target="_blank" rel="noopener">GetVBAMacros</a></td>
+<td>Возвращает VBA-проект файла в виде XML</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Плагины и окно плагина</h2>
+Управлять установленными плагинами, кнопками окна, помощником ввода и индикатором длительной операции.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Метод</strong></th>
+<th style="text-align: center;"><strong>Что делает</strong></th>
+<th style="text-align: center;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getinstalledplugins/" target="_blank" rel="noopener">GetInstalledPlugins</a></td>
+<td>Возвращает установленные плагины</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/installplugin/" target="_blank" rel="noopener">InstallPlugin</a></td>
+<td>Устанавливает плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/updateplugin/" target="_blank" rel="noopener">UpdatePlugin</a></td>
+<td>Обновляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/removeplugin/" target="_blank" rel="noopener">RemovePlugin</a></td>
+<td>Удаляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/showbutton/" target="_blank" rel="noopener">ShowButton</a></td>
+<td>Показывает или скрывает кнопки окна плагина</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/showinputhelper/" target="_blank" rel="noopener">ShowInputHelper</a></td>
+<td>Показывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/unshowinputhelper/" target="_blank" rel="noopener">UnShowInputHelper</a></td>
+<td>Скрывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/startaction/" target="_blank" rel="noopener">StartAction</a></td>
+<td>Начинает длительную операцию</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/endaction/" target="_blank" rel="noopener">EndAction</a></td>
+<td>Завершает длительную операцию</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Контекстное меню</h2>
+Добавить пункты плагина в контекстное меню и изменить их.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Метод</strong></th>
+<th style="text-align: center;"><strong>Что делает</strong></th>
+<th style="text-align: center;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/addcontextmenuitem/" target="_blank" rel="noopener">AddContextMenuItem</a></td>
+<td>Добавляет пункты плагина в контекстное меню</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/updatecontextmenuitem/" target="_blank" rel="noopener">UpdateContextMenuItem</a></td>
+<td>Меняет пункты плагина в уже открытом контекстном меню</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Совместная работа и шифрование</h2>
+Отправить сообщение в чат соавторов, зашифровать документ.
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Метод</strong></th>
+<th style="text-align: center;"><strong>Что делает</strong></th>
+<th style="text-align: center;"><strong>Редакторы</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/coauthoringchatsendmessage/" target="_blank" rel="noopener">CoAuthoringChatSendMessage</a></td>
+<td>Отправляет сообщение в чат соавторов</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/onencryption/" target="_blank" rel="noopener">OnEncryption</a></td>
+<td>Шифрует документ</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+<h2>Смотрите также</h2>
+<ul>
+ 	<li><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/how-plugin-works/" target="_blank" rel="noopener">«Как плагин взаимодействует с редактором: callCommand, executeMethod и события»</a>;</li>
+ 	<li><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/events/events-plugins/" target="_blank" rel="noopener">События</a>;</li>
+ 	<li><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/asc-plugin/methods-plugins/" target="_blank" rel="noopener">Методы window.Asc.plugin: обзор</a>.</li>
+</ul>

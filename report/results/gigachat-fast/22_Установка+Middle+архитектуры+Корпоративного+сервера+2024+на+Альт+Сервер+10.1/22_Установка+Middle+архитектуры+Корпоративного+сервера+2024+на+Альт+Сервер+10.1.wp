@@ -1,0 +1,428 @@
+В статье описана установка Middle архитектуры Корпоративного сервера 2024 на Альт Сервер 10.1: роли PostgreSQL, DS, Р7-Диск, Поиск, NFS, подключение сетевых каталогов и потоковая репликация Master-Slave.
+
+<h2>0. Технические требования</h2>
+- 6 виртуальных машин (без slave и файлового сервера — 4);
+- для сервера NFS дополнительно 3 диска (для Р7-Диск, для Сервера документов, для Сервера поиска);
+- ТХ машин для тестирования, возможно использовать:
+  от 2 CPU;
+  от 4 Гб RAM (для ролей Поиска и Р7-диска рекомендуем использовать от 8 Гб);
+  от 20 Гб свободного пространства на диске;
+  более конкретные данные рассчитываются по обращению в ТП;
+- отключение или перевод selinux в режим permissive для корректной работы сервисов.
+
+<h2>1. Архитектура</h2>
+<h3>1.1. Схема</h3>
+[[РИСУНОК 1 | image1.png | Схема Middle архитектуры]]
+
+<h3>1.2. Описание</h3>
+<h4>1.2.1. Роль Р7-Диск</h4>
+Фронт и бэкенд сервиса Р7-Диска, модули Р7-Диск, Р7-Почта, Р7-Управление, Р7-Календарь и т. д. Хранение и обработка пользовательских сессий и файлов.
+
+<h4>1.2.2. Роль PostgreSQL</h4>
+Хранение информации о пользователях, файлах, ролях, событиях и т. п. Критически важная роль для работы продукта.
+
+<h4>1.2.3. Роль Поиск</h4>
+Отвечает за поиск файлов и писем в продукте Р7-Диск, крайне требователен к ресурсам сервера. Чем больше данных и чаще ведётся поиск, тем больше требуется ресурсов.
+
+<h4>1.2.4. Роль NFS сервер</h4>
+Является файловым хранилищем, в данном примере является хранилищем пользовательских файлов и индексов в Р7-Диске и Сервисе Поиска, а также хранение кеша и лицензии Сервера документов.
+
+<h4>1.2.5. Роль Сервер документов</h4>
+Отвечает за функционал редактирования документов.
+
+<h2>2. Роль PostgreSQL</h2>
+[note type="important"]При включенной службе <strong>firewalld</strong> необходимо выполнить настройку для <strong>PostgreSQL</strong>.[/note]
+# Добавляем службу:
+firewall-cmd --permanent --zone=public --add-service=postgresql
+
+# Перезапускаем службу firewalld:
+firewall-cmd --reload
+
+# Проверяем правила для зоны public:
+firewall-cmd --zone=public --list-all
+
+<h3>2.1. Установите PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">apt-get update -y && apt-get install -y postgresql14-server
+/etc/init.d/postgresql initdb</pre>
+
+<h3>2.2. Отредактируйте postgresql.conf</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/postgresql.conf</pre>
+Приводим параметры к виду:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">listen_addresses = 'localhost,192.168.26.48' # what IP address(es) to listen on;
+port = 5432</pre>
+Где:
+<ul>
+ 	<li><strong>localhost,192.168.26.48</strong> — адреса, которые слушает сервис;</li>
+ 	<li><strong>5432</strong> — порт, который сервис прослушивает.</li>
+</ul>
+
+<h3>2.3. Измените pg_hba.conf</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/pg_hba.conf</pre>
+Добавьте строку:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">host cddisk cddisk 192.168.26.99/24 trust
+host pagesdb cddisk 192.168.26.99/24 trust
+host cddisk postgres 192.168.26.99/24 trust
+host pagesdb postgres 192.168.26.99/24 trust
+host postgres postgres 192.168.26.99/24 trust</pre>
+Где:
+<ul>
+ 	<li><strong>cddisk</strong> — имя базы данных Р7-Диска;</li>
+ 	<li><strong>cddisk</strong> — имя пользователя для Р7-Диска;</li>
+ 	<li><strong>pagesdb</strong> — имя базы данных для модуля Р7-Страницы;</li>
+ 	<li><strong>192.168.26.99</strong> — адрес, с которого будет подключаться Р7-Диск.</li>
+</ul>
+
+<h3>2.4. Запустите службу БД и добавьте в автозагрузку</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable postgresql.service --now</pre>
+
+<h3>2.5. Создайте пользователя и БД</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE USER cddisk WITH password 'cddisk';\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE cddisk TO cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE pagesdb OWNER cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE pagesdb TO cddisk;\""</pre>
+Где:
+<ul>
+ 	<li><strong>cddisk</strong> — имя БД для работы Р7-Диск;</li>
+ 	<li><strong>cddisk</strong> — пользователь с доступом к БД <strong>cddisk</strong>;</li>
+ 	<li><strong>cddisk</strong> — пароль от пользователя <strong>cddisk</strong>.</li>
+ 	<li><strong>pagesdb</strong> — имя базы данных для модуля Р7-Страницы.</li>
+</ul>
+
+<h2>3. Роль DS</h2>
+Актуальная инструкция на сайте:
+<a href="https://support.r7-office.ru/document_server/install-document_server/document_server_linux/install_ds_altlinux">Установка Сервера документов на Альт Linux</a>
+
+[note type="important"]При включенной службе <strong>firewalld</strong> необходимо выполнить настройку для <strong>DS</strong>.[/note]
+# Добавляем службу:
+firewall-cmd --permanent --zone=public --add-service=https
+firewall-cmd --permanent --zone=public --add-service=http
+
+# Перезапускаем службу firewalld:
+firewall-cmd --reload
+
+# Проверяем правила для зоны public:
+firewall-cmd --zone=public --list-all
+
+<h3>3.1. Установка зависимостей</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get update -y && sudo apt-get install -y xorg-x11-font-utils cabextract</pre>
+
+<h3>3.2. Установите NGINX</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install nginx -y</pre>
+После этого отредактируйте конфигурационный файл NGINX <code>/etc/nginx/nginx.conf</code>, чтобы он выглядел следующим образом:
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">worker_processes 1;
+error_log /var/log/nginx/error.log warn;
+pid /var/run/nginx.pid;
+events {
+worker_connections 1024;
+}
+http {
+include /etc/nginx/mime.types;
+default_type application/octet-stream;
+log_format main '$remote_addr - $remote_user $$$time_local$$ "$request" '
+'$status $body_bytes_sent "$http_referer" '
+'"$http_user_agent" "$http_x_forwarded_for"';
+access_log /var/log/nginx/access.log main;
+sendfile on;
+tcp_nopush on;
+tcp_nodelay on;
+keepalive_timeout 65;
+types_hash_max_size 2048;
+include /etc/nginx/conf.d/*.conf;
+}</pre>
+
+<h3>3.3. Установка и настройка PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install postgresql14-server -y</pre>
+
+<h3>3.4. Инициализируйте базу данных PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">/etc/init.d/postgresql initdb</pre>
+
+<h3>3.5. Запустите PostgreSQL</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable postgresql.service --now</pre>
+<h4>Перезапустите сервис PostgreSQL</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart postgresql</pre>
+
+<h3>3.6. Создайте БД и пользователя</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE USER cddisk WITH password 'cddisk';\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE cddisk TO cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"CREATE DATABASE pagesdb OWNER cddisk;\""
+su - postgres -s /bin/bash -c "psql -c \"GRANT ALL privileges ON DATABASE pagesdb TO cddisk;\""</pre>
+
+<h3>3.7. Установите вспомогательных сервисов</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y redis-server rabbitmq-server</pre>
+
+<h3>3.8. Запустите сервисы</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable redis-server --now
+systemctl enable rabbitmq-server --now</pre>
+
+<h3>3.9. Установите дополнительные пакеты</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y python3 python3-pip</pre>
+
+<h3>3.10. Установка Сервера документов</h3>
+<h4>3.10.1. Добавьте репозиторий для установки зависимостей</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y wget
+wget -O - https://r7-office.ru/repo/r7-office.gpg.key | sudo apt-key add -
+echo "deb [arch=amd64] https://r7-office.ru/repo/altlinux/10.1/ r7-office main" | sudo tee /etc/apt/sources.list.d/r7-office.list</pre>
+
+<h4>3.10.2. Установите пакета</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get update -y && sudo apt-get install -y r7-document-server</pre>
+
+<h3>3.11. Запустите DS</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl enable ds --now</pre>
+<h4>3.11.1. Настройка сервера документов</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo /etc/init.d/ds restart</pre>
+<h4>3.11.2. JWT_SECRET</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/r7-document-server/local.json</pre>
+
+<h3>3.12. Переведите на https</h3>
+<h4>3.12.1. Создайте директорию</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mkdir -p /etc/nginx/ssl</pre>
+<h4>3.12.2. Поместите сертификат и ключ в таком виде</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">/etc/nginx/ssl/r7.ru.crt
+/etc/nginx/ssl/r7.ru.key</pre>
+<h4>3.12.3. Замените конфигурационный файл на https</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/nginx/conf.d/ds.conf</pre>
+<h4>3.12.4. Измените конфигурационный файл</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">server {
+listen 443 ssl;
+server_name ds.r7.ru;
+ssl_certificate /etc/nginx/ssl/r7.ru.crt;
+ssl_certificate_key /etc/nginx/ssl/r7.ru.key;
+}</pre>
+<h4>3.12.5. Проверьте конфигурацию</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">nginx -t</pre>
+<h4>3.12.6. Перезапустите сервис nginx</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart nginx</pre>
+<h4>3.12.7. Запустите скрипт для обновления секрета storage</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">/usr/bin/r7-document-server-update-secret</pre>
+
+<h3>3.13. Регистрация Сервера документов</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo /etc/init.d/ds register</pre>
+
+<h2>4. Роль Р7-Диск</h2>
+<h3>4.1. Скачайте архив дистрибутива</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">wget https://download.r7-office.ru/r7-disk/r7-disk.tar.gz</pre>
+
+<h3>4.2. Разметите архив в /mnt</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mkdir -p /mnt/r7-disk
+mv r7-disk.tar.gz /mnt/r7-disk</pre>
+
+<h3>4.3. Распакуйте</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cd /mnt/r7-disk && tar -xzf r7-disk.tar.gz</pre>
+
+<h3>4.4. Для HTTPS</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cp /etc/nginx/ssl/r7.ru.crt /mnt/r7-disk/ssl/
+cp /etc/nginx/ssl/r7.ru.key /mnt/r7-disk/ssl/</pre>
+
+<h3>4.5. Добавьте права на исполнение скрипту</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">chmod +x /mnt/r7-disk/install.sh</pre>
+
+<h3>4.6. Запустите установку (в зависимости от версии дистрибутива, шаги могут отличаться)</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cd /mnt/r7-disk && ./install.sh</pre>
+
+<h3>4.7. В процессе установки</h3>
+<h4>4.7.1. Чистая установка</h4>
+<h4>4.7.2. Установка СУБД на локальную ВМ</h4>
+<h4>4.7.3. Установка Сервера Документов</h4>
+<h5>4.7.3.1. JWT Key Document Server</h5>
+<h5>4.7.3.2. Укажите пароль для БД r7-office из п. 3.6</h5>
+<h4>4.7.4. Установка CDDisk api & web</h4>
+<h4>4.7.5. Выбрать PostgreSQL</h4>
+<h4>4.7.6. Создание БД</h4>
+<h4>4.7.7. Хост СУБД</h4>
+<h5>4.7.7.1. Порт СУБД</h5>
+<h5>4.7.7.2. Пользователь с правами создания БД</h5>
+<h4>4.7.8. Пароль от пользователя cddisk</h4>
+<h4>4.7.9. coremachinkey от CS19</h4>
+<h4>4.7.10. Настройка https</h4>
+<h4>4.7.11. Укажите домен</h4>
+<h5>4.7.11.1. Префиксы для модулей</h5>
+<h5>4.7.11.2. Остальные префиксы укажите по аналогии и укажите в DNS необходимые записи по префиксам</h5>
+<h4>4.7.12. Установить Р7 Почтовый сервер</h4>
+<h4>4.7.13. Перезагрузка сервера</h4>
+
+<h3>4.8. Интеграция корпоративного сервера 2024 с вынесенным сервером документов</h3>
+<h4>4.8.1. На сервере с БД (postgresql) (пункт 2) выведите информацию</h4>
+<h5>4.8.1.1. Обновите на новые значения секрет (если требуется) и адрес сервера документов в БД</h5>
+<h5>4.8.1.2. Секрет</h5>
+<h4>4.8.2. Внесите правки на роле Р7-Диск в nginx конфигурацию и перезапустите cddisk</h4>
+<h4>4.8.3. Перезапустите сервисы на сервере с ролью Р7-Диск</h4>
+<h4>4.8.4. Отключите сервер документов на сервере с ролью Р7-Диск</h4>
+<h4>4.8.5. В файле /etc/hosts вынесенного Сервера документа укажите IP-адрес для Р7-Диска и ДС</h4>
+<h4>4.8.6. В файле /etc/hosts сервере Р7-Диск удалите остальные упоминания ds и оставьте одно значение</h4>
+<h4>4.8.7. Отредактируйте файл /etc/hosts на сервере с ролью Р7-Диск</h4>
+<h4>4.8.8. Проверьте работу сервера документов</h4>
+
+<h2>5. Роль Поиск</h2>
+<h3>5.1. Установите зависимости</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get update -y && sudo apt-get install -y python3 python3-pip</pre>
+<h4>5.1.1. Установите дополнительные пакеты</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y redis-server rabbitmq-server</pre>
+<h4>5.1.2. Установите пакеты необходимые для запуска сервиса Search</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y r7-search-server</pre>
+
+<h3>5.2. Перенесите конфигурационные файлы</h3>
+<h4>5.2.1. Архивируйте их на сервере с ролью Р7-Диск</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">tar -czf search-config.tar.gz /etc/r7-search</pre>
+<h4>5.2.2. Перенесите удобным вам способом архив на сервер с ролью search</h4>
+<h4>5.2.3. Узнайте uid и gid пользователя cddisk на сервере с ролью Р7-Диск</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">id cddisk</pre>
+<h4>5.2.4. Удалите конфигурационный файл на сервере с ролью Р7-Диск</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">rm /etc/r7-search/config.ini</pre>
+<h4>5.2.5. Отредактируйте файл</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/r7-search/config.ini</pre>
+<h4>5.2.6. Отредактируйте файл сервиса Registry</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/systemd/system/r7-search.service</pre>
+<h4>5.2.7. Перезапустите сервис</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart r7-search</pre>
+
+<h3>5.3. На сервере с ролью Search</h3>
+<h4>5.3.1. Создайте группу и пользователя cddisk</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">groupadd cddisk
+useradd -g cddisk cddisk</pre>
+<h4>5.3.2. Распакуйте архив</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">tar -xzf search-config.tar.gz -C /etc/r7-search</pre>
+<h4>5.3.3. Удалите лишнее конфигурационные файлы /etc/supervisord.d</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">rm -rf /etc/supervisord.d/*.ini</pre>
+<h4>5.3.4. Измените файл /etc/supervisord.d/cddisk.ini</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/supervisord.d/cddisk.ini</pre>
+<h4>5.3.5. Перезапустите службу</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart supervisord</pre>
+
+<h3>5.4. Проверьте работу поиска</h3>
+<h4>5.4.1. Введите в модуле Диск, в строке поиска, символы из названия документа</h4>
+<h4>5.4.2. Проверьте дополнительно трафик</h4>
+
+<h2>6. Роль NFS (опционально)</h2>
+<h3>6.1. Установите nfs и запустите</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y nfs-server
+systemctl enable nfs-server --now</pre>
+
+<h3>6.2. Создайте каталог</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mkdir -p /mnt/nfs/r7-disk
+mkdir -p /mnt/nfs/ds
+mkdir -p /mnt/nfs/search</pre>
+
+<h3>6.3. Создайте пользователей ds и cddisk</h3>
+<h4>6.3.1. Проверьте на ВМ с сервисом Поиска и ВМ с Р7-Диск uid и gid</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">id cddisk</pre>
+<h4>6.3.2. Проверьте на ВМ с Сервером документов uid и gid</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">id ds</pre>
+<h5>6.3.2.1. Измените gid и uid на ВМ с Сервером Документов</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">usermod -u 1001 ds
+groupmod -g 1001 ds</pre>
+<h4>6.3.3. Создайте пользователя на сервере NFS</h4>
+<h5>6.3.3.1. Для DS</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">useradd -u 1001 ds</pre>
+<h5>6.3.3.2. Для Р7-Диска и Поиска</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">useradd -u 1001 cddisk</pre>
+
+<h3>6.4. Измените файл</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /etc/exports</pre>
+<h4>6.4.1. Добавьте строки</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">/mnt/nfs/r7-disk 192.168.26.0/24(rw,sync,no_subtree_check)
+/mnt/nfs/ds 192.168.26.0/24(rw,sync,no_subtree_check)
+/mnt/nfs/search 192.168.26.0/24(rw,sync,no_subtree_check)</pre>
+<h4>6.4.2. Обновите права на каталоги</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">chown -R cddisk:cddisk /mnt/nfs/r7-disk
+chown -R ds:ds /mnt/nfs/ds
+chown -R cddisk:cddisk /mnt/nfs/search</pre>
+<h4>6.4.3. Включите сетевые каталоги</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">exportfs -ra</pre>
+
+<h2>7. Подключение сетевых каталогов</h2>
+<h3>7.1. Установите клиент nfs на северах с ролями DS, Р7-Диск, Search</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y nfs-client</pre>
+
+<h3>7.2. Для ВМ с ролью DS</h3>
+<h4>7.2.1. Остановите сервис</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl stop ds</pre>
+<h4>7.2.2. Пропишите в fstab сетевой каталог</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">192.168.26.100:/mnt/nfs/ds /mnt/nfs/ds nfs defaults 0 0</pre>
+<h4>7.2.3. Скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cp -r /var/lib/ds/* /mnt/nfs/ds</pre>
+<h4>7.2.4. Примонтируйте и скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mount /mnt/nfs/ds</pre>
+<h4>7.2.5. Запустите сервисы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl start ds</pre>
+<h4>7.2.6. Проверьте работу редактирования</h4>
+
+<h3>7.3. Для ВМ с ролью Р7-Диск</h3>
+<h4>7.3.1. Остановите сервисы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl stop r7-disk</pre>
+<h4>7.3.2. Пропишите в fstab</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">192.168.26.100:/mnt/nfs/r7-disk /mnt/nfs/r7-disk nfs defaults 0 0</pre>
+<h4>7.3.3. Скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cp -r /var/lib/r7-disk/* /mnt/nfs/r7-disk</pre>
+<h4>7.3.4. Примонитируйте и скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mount /mnt/nfs/r7-disk</pre>
+<h4>7.3.5. Запустите сервисы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl start r7-disk</pre>
+<h4>7.3.6. Проверьте работу портала и сохранение документов</h4>
+<h5>7.3.6.1. Создайте файл и отредактируйте его</h5>
+<h5>7.3.6.2. Проверьте его сохранение</h5>
+
+<h3>7.4. Для ВМ с Сервисом Поиска</h3>
+<h4>7.4.1. Остановите сервис</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl stop r7-search</pre>
+<h4>7.4.2. Пропишите в fstab сетевой каталог</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="ini">192.168.26.100:/mnt/nfs/search /mnt/nfs/search nfs defaults 0 0</pre>
+<h4>7.4.3. Скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">cp -r /var/lib/r7-search/* /mnt/nfs/search</pre>
+<h4>7.4.4. Примонтируйте и скопируйте файлы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">mount /mnt/nfs/search</pre>
+<h4>7.4.5. Запустите сервисы</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl start r7-search</pre>
+<h4>7.4.6. Проверьте работу поиска</h4>
+<h5>7.4.6.1. Введите имя файла в строке поиска</h5>
+
+<h2>8. Настройка потоковой репликации Master-Slave PostgreSQL</h2>
+<h3>8.1. Установите PostgreSQL на Slave</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">sudo apt-get install -y postgresql14-server</pre>
+
+<h3>8.2. Измените postgresql.conf</h3>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/postgresql.conf</pre>
+<h4>8.2.1. Перезапустите PostgreSQL</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart postgresql</pre>
+
+<h3>8.3. На Master</h3>
+<h4>8.3.1. Создайте пользователя</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "createuser repuser"</pre>
+<h5>8.3.1.1. Проверьте расположение конфигурационного файла</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">ls /var/lib/pgsql/data</pre>
+<h4>8.3.2. Выйдите из оболочки postgres</h4>
+<h4>8.3.3. Измените postgresql.conf</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/postgresql.conf</pre>
+<h4>8.3.4. Измените файл pg_hba.conf</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">vim /var/lib/pgsql/data/pg_hba.conf</pre>
+<h4>8.3.5. Перезапустите службу postgresql</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl restart postgresql</pre>
+
+<h3>8.4. На Slave</h3>
+<h4>8.4.1. Проверьте пути до конфигурационных файлов</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">ls /var/lib/pgsql/data</pre>
+<h4>8.4.2. Остановите PostgreSQL</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl stop postgresql</pre>
+<h4>8.4.3. Сделайте бэкап</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "pg_basebackup -h master -U repuser -D /var/lib/pgsql/data -Fp -Xs -P"</pre>
+<h4>8.4.4. Удалите содержимое</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">rm -rf /var/lib/pgsql/data/*</pre>
+<h4>8.4.5. Запустите репликацию с Master на Slave</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "pg_basebackup -h master -U repuser -D /var/lib/pgsql/data -Fp -Xs -P"</pre>
+<h4>8.4.6. Запустите PostgreSQL</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">systemctl start postgresql</pre>
+
+<h3>8.5. Проверка репликации</h3>
+<h4>8.5.1. Посмотрите статус</h4>
+<h5>8.5.1.1. На Master</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "psql -c \"SELECT * FROM pg_stat_replication;\""</pre>
+<h5>8.5.1.2. На Slave</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "psql -c \"SELECT * FROM pg_stat_wal_receiver;\""</pre>
+<h4>8.5.2. Создайте тестовую базу</h4>
+<h5>8.5.2.1. На Master зайдите в командную оболочку Postgres</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "psql"</pre>
+<h5>8.5.2.2. Создайте новую базу данных</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "psql -c \"CREATE DATABASE test_replication;\""</pre>
+<h5>8.5.2.3. На Slave посмотрите список баз</h5>
+<pre class="EnlighterJSRAW" data-enlighter-language="shell">su - postgres -c "psql -c \"\\l\""</pre>

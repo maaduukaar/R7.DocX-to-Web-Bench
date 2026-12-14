@@ -1,0 +1,20 @@
+{
+  "status": "EXTRACTION_ERROR",
+  "error": "No DeepSeek assistant messages found.",
+  "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+  "page": "C3A89E5E905DDC6D819FE6D35F849FB7",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      }
+    ],
+    "focus": false,
+    "url": "https://chat.deepseek.com/a/chat/s/9574f6d8-3658-4abb-9e6a-0b740c54992b",
+    "vis": "hidden"
+  }
+}

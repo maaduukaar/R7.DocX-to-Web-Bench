@@ -1,0 +1,72 @@
+Функция <strong>АГРЕГАТ</strong> — это одна из математических и тригонометрических функций. Возвращает агрегатный результат вычислений по списку или базе данных. С помощью функции <strong>АГРЕГАТ</strong> можно применять различные агрегатные функции к списку или базе данных с возможностью пропускать скрытые строки и значения ошибок.
+
+<h2>Синтаксис</h2>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">АГРЕГАТ(номер_функции;параметры;ссылка1;[ссылка2];...)</pre>
+
+<h2>Аргументы</h2>
+
+<ul>
+ 	<li><code>номер_функции</code> — числовое значение, которое обозначает используемую функцию. Допустимые значения приведены в таблице ниже.<table><thead><tr><th>номер_функции</th><th>Функция</th></tr></thead><tbody><tr><td>1</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-srznach/">СРЗНАЧ</a></td></tr><tr><td>2</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-schjot/">СЧЁТ</a></td></tr><tr><td>3</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-schjotz/">СЧЁТЗ</a></td></tr><tr><td>4</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-maks/">МАКС</a></td></tr><tr><td>5</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-min/">МИН</a></td></tr><tr><td>6</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-proizved/">ПРОИЗВЕД</a></td></tr><tr><td>7</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-standotklon-v/">СТАНДОТКЛОН.В</a></td></tr><tr><td>8</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-standotklon-g/">СТАНДОТКЛОН.Г</a></td></tr><tr><td>9</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-summ/">СУММ</a></td></tr><tr><td>10</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-disp-v/">ДИСП.В</a></td></tr><tr><td>11</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-disp-g/">ДИСП.Г</a></td></tr><tr><td>12</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-mediana/">МЕДИАНА</a></td></tr><tr><td>13</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-moda-odn/">МОДА.ОДН</a></td></tr><tr><td>14</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naibolshij/">НАИБОЛЬШИЙ</a></td></tr><tr><td>15</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naimenshij/">НАИМЕНЬШИЙ</a></td></tr><tr><td>16</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-vkl/">ПРОЦЕНТИЛЬ.ВКЛ</a></td></tr><tr><td>17</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-vkl/">КВАРТИЛЬ.ВКЛ</a></td></tr><tr><td>18</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-iskl/">ПРОЦЕНТИЛЬ.ИСКЛ</a></td></tr><tr><td>19</td><td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-iskl/">КВАРТИЛЬ.ИСКЛ</a></td></tr></tbody></table></li>
+ 	<li><code>параметры</code> — числовое значение, определяющее, какие значения следует пропускать. Допустимые значения приведены в таблице ниже.<table><thead><tr><th>Числовое значение</th><th>Поведение</th></tr></thead><tbody><tr><td>0 или опущен</td><td>Пропускать вложенные функции <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-promezhutochnye-itogi/">ПРОМЕЖУТОЧНЫЕ.ИТОГИ</a> и АГРЕГАТ</td></tr><tr><td>1</td><td>Пропускать скрытые строки и вложенные функции <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-promezhutochnye-itogi/">ПРОМЕЖУТОЧНЫЕ.ИТОГИ</a> и АГРЕГАТ</td></tr><tr><td>2</td><td>Пропускать значения ошибок и вложенные функции <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-promezhutochnye-itogi/">ПРОМЕЖУТОЧНЫЕ.ИТОГИ</a> и АГРЕГАТ</td></tr><tr><td>3</td><td>Пропускать скрытые строки, значения ошибок и вложенные функции <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/mathematical-functions/funkcija-promezhutochnye-itogi/">ПРОМЕЖУТОЧНЫЕ.ИТОГИ</a> и АГРЕГАТ</td></tr><tr><td>4</td><td>Не пропускать ничего</td></tr><tr><td>5</td><td>Пропускать скрытые строки</td></tr><tr><td>6</td><td>Пропускать значения ошибок</td></tr><tr><td>7</td><td>Пропускать скрытые строки и значения ошибок</td></tr></tbody></table></li>
+ 	<li><code>ссылка1(2)</code> — это до 253 числовых значений или ссылка на диапазон ячеек, содержащий значения, для которых требуется найти агрегированное значение.</li>
+</ul>
+
+[note type="clarification"]Если вы хотите использовать одну из следующих функций: <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naibolshij/">НАИБОЛЬШИЙ</a>, <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naimenshij/">НАИМЕНЬШИЙ</a>, <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-vkl/">ПРОЦЕНТИЛЬ.ВКЛ</a>, <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-vkl/">КВАРТИЛЬ.ВКЛ</a>, <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-iskl/">ПРОЦЕНТИЛЬ.ИСКЛ</a> или <a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-iskl/">КВАРТИЛЬ.ИСКЛ</a>, аргумент <code>ссылка1</code> должен быть ссылкой на диапазон ячеек, а аргумент <code>ссылка2</code> должен быть вторым аргументом, требуемым для этих функций (<code>k</code> или <code>часть</code>).[/note]
+
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Синтаксис</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naibolshij/">НАИБОЛЬШИЙ</a></td>
+<td><code>НАИБОЛЬШИЙ(массив;k)</code></td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-naimenshij/">НАИМЕНЬШИЙ</a></td>
+<td><code>НАИМЕНЬШИЙ(массив;k)</code></td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-vkl/">ПРОЦЕНТИЛЬ.ВКЛ</a></td>
+<td><code>ПРОЦЕНТИЛЬ.ВКЛ(массив;k)</code></td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-vkl/">КВАРТИЛЬ.ВКЛ</a></td>
+<td><code>КВАРТИЛЬ.ВКЛ(массив;часть)</code></td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-procentil-iskl/">ПРОЦЕНТИЛЬ.ИСКЛ</a></td>
+<td><code>ПРОЦЕНТИЛЬ.ИСКЛ(массив;k)</code></td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/table-editor/working-with-functions/statistical-functions/funkcija-kvartil-iskl/">КВАРТИЛЬ.ИСКЛ</a></td>
+<td><code>КВАРТИЛЬ.ИСКЛ(массив;часть)</code></td>
+</tr>
+</tbody>
+</table>
+
+<h2>Как применить</h2>
+
+Чтобы применить функцию <strong>АГРЕГАТ</strong>:
+<ol>
+ 	<li>Выделите ячейку, в которой требуется отобразить результат.</li>
+ 	<li>Нажмите [[ИКОНКА | rId29.png | Вставить функцию]] <strong>Вставить функцию</strong> на верхней панели инструментов.<p>Или нажмите правой кнопкой мыши по выделенной ячейке и выберите в меню команду <strong>Вставить функцию</strong>.</p><p>Или нажмите [[ИКОНКА | rId32.png | Вставить функцию]] перед строкой формул.</p></li>
+ 	<li>Выберите из списка группу функций <strong>Математические</strong>.</li>
+ 	<li>Нажмите <strong>АГРЕГАТ</strong>.</li>
+ 	<li>Введите требуемые аргументы через точку с запятой.</li>
+ 	<li>Нажмите клавишу <span class="key">Enter</span>.<p>Результат будет отображён в выбранной ячейке.</p></li>
+</ol>
+
+<h2>Примеры</h2>
+
+На следующем изображении показан результат, возвращаемый функцией <strong>АГРЕГАТ</strong>, если применяется функция <strong>СУММ</strong>.
+
+[[РИСУНОК 1 | rId35.png | Результат функции АГРЕГАТ при применении функции СУММ]]
+
+На следующем изображении показан результат, возвращаемый функцией <strong>АГРЕГАТ</strong>, если применяется функция <strong>НАИБОЛЬШИЙ</strong>, <code>ссылка1</code> — это ссылка на диапазон ячеек, а аргумент <code>k</code> равен 2. Функция возвращает второе наибольшее значение в диапазоне A1–A4.
+
+[[РИСУНОК 2 | rId38.png | Результат функции АГРЕГАТ при применении функции НАИБОЛЬШИЙ]]

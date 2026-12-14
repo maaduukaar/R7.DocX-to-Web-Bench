@@ -1,0 +1,39 @@
+{
+  "status": "SUBMIT_UNCONFIRMED",
+  "error": "SUBMIT_UNCONFIRMED: Alice. {\"url\":\"https://alice.yandex.ru/\",\"users\":0,\"assistants\":0,\"generating\":false,\"promptLen\":841,\"vis\":\"visible\",\"focus\":true}",
+  "url": "https://alice.yandex.ru/",
+  "page": "A7C5A4E1921F8CDCE737E4AE334BB6DD",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796830600424,
+      "focus": {
+        "before": {
+          "focused": true,
+          "url": "https://alice.yandex.ru/",
+          "vis": "visible"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://alice.yandex.ru/",
+          "vis": "visible"
+        },
+        "page": "A7C5A4E1921F8CDCE737E4AE334BB6DD"
+      }
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA",
+        "testId": "inputbase-textarea"
+      }
+    ],
+    "focus": true,
+    "url": "https://alice.yandex.ru/",
+    "vis": "visible"
+  }
+}

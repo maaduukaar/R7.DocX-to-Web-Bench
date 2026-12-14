@@ -1,0 +1,47 @@
+<h1>Таблицы в редакторе писем (базовая реализация)</h1>
+
+В панели управления появилась кнопка вызова меню для создания таблицы. Через неё можно добавить таблицу, а также управлять строками, столбцами и ячейками в уже созданной таблице.
+
+1. Авторизоваться в модуле Почта
+
+2. Нажать «Написать»
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija.jpg"><img class="aligncenter size-full wp-image-55931" src="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija.jpg" alt="" width="269" height="169" /></a>3. В открывшемся письме Нажать на кнопку «Вызов панели» - «Создать Таблицу»
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-1.jpg"><img class="aligncenter size-full wp-image-55932" src="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-1.jpg" alt="" width="686" height="173" /></a>
+
+4. Нажать «Вставить Таблицу»
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-2.jpg"><img class="aligncenter wp-image-55933" src="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-2.jpg" alt="" width="670" height="559" /></a>
+
+5. Возможные действия с таблицей в Редакторе писем:
+<ul>
+ 	<li>Создание таблицы
+<ul>
+ 	<li>Опция «С заголовочной строкой»</li>
+</ul>
+</li>
+ 	<li>Столбец (колонки)
+<ul>
+ 	<li>Добавить столбец слева</li>
+ 	<li>Добавить столбец справа</li>
+ 	<li>Удалить столбец<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-3.jpg"><img class="aligncenter wp-image-55935" src="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-3.jpg" alt="" width="215" height="183" /></a></li>
+</ul>
+</li>
+ 	<li>Строки
+<ul>
+ 	<li>Добавить строку выше</li>
+ 	<li>Добавить строку ниже</li>
+ 	<li>Удалить строку</li>
+</ul>
+</li>
+ 	<li>Заголовки
+<ul>
+ 	<li>Вкл/выкл заголовочную строку</li>
+ 	<li>Вкл/выкл заголовочную колонку</li>
+ 	<li>Переключить ячейку в заголовок</li>
+</ul>
+</li>
+ 	<li>Удалить таблицу (Полное удаление таблицы)</li>
+</ul>
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-4.jpg"><img class="aligncenter wp-image-55936" src="http://support.r7-office.ru/wp-content/uploads/2026/06/tablicy-v-redaktore-pisem-bazovaja-realizacija-4.jpg" alt="" width="226" height="189" /></a>

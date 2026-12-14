@@ -1,0 +1,229 @@
+Помощник ввода — это небольшое окно со списком, которое плагин показывает под курсором, пока пользователь набирает текст. Так работают автодополнение и подсказки: пользователь начинает слово, видит подходящие варианты и выбирает нужный клавишами или мышью.
+
+Примеры задач:
+<ul>
+ 	<li>подсказать термины, названия продуктов или реквизиты компании;</li>
+ 	<li>предложить фамилию сотрудника из справочника;</li>
+ 	<li>исправить частую опечатку сразу при вводе.</li>
+</ul>
+Помощник ввода работает в Документах, Таблицах (при вводе в ячейку) и Презентациях (при вводе в надписи).
+
+<h2>Как это устроено</h2>
+Плагин с помощником ввода — фоновый (<code>"isVisual": false</code>): у него нет своей панели. Страница плагина сама становится окном со списком: редактор показывает её рядом с курсором и прячет, когда список не нужен.
+
+Работа идёт по четырём шагам:
+<ol>
+ 	<li>При запуске плагин создаёт помощник ввода и превращает свою страницу в список.</li>
+ 	<li>Пока пользователь набирает слово, редактор присылает событие <code>onInputHelperInput</code> с набранным текстом. Плагин заполняет список и показывает его или прячет, если подсказать нечего.</li>
+ 	<li>Когда слово закончено, редактор присылает <code>onInputHelperClear</code>, и плагин прячет список.</li>
+ 	<li>Когда пользователь выбирает вариант, вызывается <code>inputHelper_onSelectItem</code>. Плагин стирает набранное начало слова и вводит выбранный вариант методом <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/inputtext/">InputText</a>.</li>
+</ol>
+
+<h3>Методы и события</h3>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/methods-plugin-methods-plugin/createinputhelper/">createInputHelper</a></td>
+<td>Создаёт помощник ввода плагина. Вызывается один раз, в <code>init</code>.</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/methods-plugin-methods-plugin/getinputhelper/">getInputHelper</a></td>
+<td>Возвращает созданный помощник ввода.</td>
+</tr>
+<tr>
+<td><code>createWindow()</code></td>
+<td>Заменяет содержимое страницы плагина списком с прокруткой и подключает управление с клавиатуры.</td>
+</tr>
+<tr>
+<td><code>setItems(items)</code></td>
+<td>Заполняет список. Каждый элемент — объект <code>{ id, text }</code>, первый элемент сразу выделен.</td>
+</tr>
+<tr>
+<td><code>show(ширина, высота, фокус)</code></td>
+<td>Показывает список под курсором, а если снизу нет места — над ним. Размеры в пикселях. С третьим параметром <code>false</code> фокус остаётся в документе, и пользователь продолжает печатать.</td>
+</tr>
+<tr>
+<td><code>unShow()</code></td>
+<td>Прячет список.</td>
+</tr>
+<tr>
+<td><code>getItemsHeight(n)</code></td>
+<td>Высота списка из <code>n</code> строк в пикселях: удобно передать в <code>show</code>.</td>
+</tr>
+<tr>
+<td>Событие <code>onInputHelperInput</code></td>
+<td>Пользователь набирает текст. В <code>data.text</code> — набираемое слово.</td>
+</tr>
+<tr>
+<td>Событие <code>onInputHelperClear</code></td>
+<td>Слово закончено: пользователь ввёл пробел, точку, запятую или нажал <span class="key">Enter</span>.</td>
+</tr>
+<tr>
+<td><code>inputHelper_onSelectItem(item)</code></td>
+<td>Пользователь выбрал вариант клавишей <span class="key">Enter</span> или щелчком. В <code>item</code> — выбранный элемент <code>{ id, text }</code>.</td>
+</tr>
+</tbody>
+</table>
+
+Оба события нужно перечислить в массиве <code>events</code> файла <code>config.json</code>. Методы <code>ShowInputHelper</code> и <code>UnShowInputHelper</code> вызывать не нужно: их вызывают <code>show</code> и <code>unShow</code>.
+
+Пока список на экране, редактор передаёт в него клавиши управления: стрелки вверх и вниз, <span class="key">Tab</span>, <span class="key">Home</span>, <span class="key">End</span>, <span class="key">Page Up</span>, <span class="key">Page Down</span>, <span class="key">Enter</span> и <span class="key">Esc</span>. Все остальные клавиши попадают в документ. Выбор строки, скрытие по <span class="key">Esc</span> и вызов <code>inputHelper_onSelectItem</code> по <span class="key">Enter</span> уже реализованы в <code>createWindow</code>. Подробнее об объекте — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/auxiliary-objects/inputhelper-object/">Объект InputHelper</a>.
+
+<h2>Пример: подсказки терминов</h2>
+Плагин подсказывает термины из словаря: после двух набранных букв показывает термины, которые начинаются с этих букв, а выбранный термин вставляет вместо набранного начала слова. Плагин состоит из трёх файлов и папки с иконками. <code>GUID</code> в <code>config.json</code> у каждого плагина свой: для своего плагина сгенерируйте новый.
+
+<strong>config.json</strong>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="json">{
+    "name": "Term hints",
+    "nameLocale": { "ru": "Подсказки терминов" },
+    "guid": "asc.{A3F1C2D4-5B6E-4F70-8A9B-1C2D3E4F5A61}",
+    "version": "1.0.0",
+    "variations": [
+        {
+            "description": "Suggests terms while typing",
+            "descriptionLocale": { "ru": "Подсказывает термины при вводе текста" },
+            "url": "index.html",
+            "icons": [ "resources/icon.png", "resources/icon@2x.png" ],
+            "isViewer": false,
+            "EditorsSupport": [ "word", "cell", "slide" ],
+            "isVisual": false,
+            "isModal": false,
+            "isInsideMode": false,
+            "initDataType": "none",
+            "initData": "",
+            "buttons": [],
+            "events": [ "onInputHelperInput", "onInputHelperClear" ]
+        }
+    ]
+}</pre>
+
+<strong>index.html</strong>
+
+Разметка не нужна: список создаёт <code>createWindow</code>.
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Term hints&lt;/title&gt;
+    &lt;script type="text/javascript" src="../v1/plugins.js"&gt;&lt;/script&gt;
+    &lt;script type="text/javascript" src="../v1/plugins-ui.js"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" href="../v1/plugins.css"&gt;
+    &lt;script type="text/javascript" src="code.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<strong>code.js</strong>
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">// Пример «Подсказки при вводе текста». Автор: Александр Поляков
+(function (window) {
+    // Словарь терминов: замените своим списком
+    var TERMS = [
+        "договор", "дополнительное соглашение", "доверенность",
+        "спецификация", "счет-фактура", "товарная накладная"
+    ];
+    var MIN_LENGTH = 2;     // подсказки появляются после двух букв
+    var currentText = "";   // слово, которое пользователь сейчас набирает
+
+    // Термины, которые начинаются с набранного текста
+    function findTerms(text) {
+        var start = text.toLowerCase();
+        return TERMS.filter(function (term) {
+            return term.indexOf(start) === 0 && term !== start;
+        });
+    }
+
+    window.Asc.plugin.init = function () {
+        // 1. Создаем помощник ввода и его окно со списком
+        this.createInputHelper();
+        this.getInputHelper().createWindow();
+    };
+
+    // 2. Пользователь набирает текст: в data.text текущее слово
+    window.Asc.plugin.event_onInputHelperInput = function (data) {
+        currentText = data.text;
+        var helper = this.getInputHelper();
+        var terms = currentText.length &gt;= MIN_LENGTH ? findTerms(currentText) : [];
+        if (terms.length === 0) {
+            helper.unShow();
+            return;
+        }
+        helper.setItems(terms.map(function (term, i) {
+            return { id: "term" + i, text: term };
+        }));
+        // Ширина и высота окна в пикселях, false — фокус остается в документе
+        helper.show(220, helper.getItemsHeight(Math.min(terms.length, 6)), false);
+    };
+
+    // 3. Слово закончилось (пробел, точка, запятая, Enter): прячем список
+    window.Asc.plugin.event_onInputHelperClear = function () {
+        currentText = "";
+        this.getInputHelper().unShow();
+    };
+
+    // 4. Пользователь выбрал термин щелчком или клавишей Enter
+    window.Asc.plugin.inputHelper_onSelectItem = function (item) {
+        var helper = this.getInputHelper();
+        helper.unShow();
+        if (!item) {
+            return;
+        }
+        // Стираем набранное начало слова и вводим термин целиком
+        this.executeMethod("InputText", [item.text, currentText]);
+        currentText = "";
+    };
+
+    window.Asc.plugin.button = function () {
+        this.executeCommand("close", "");
+    };
+})(window);</pre>
+
+Второй параметр <code>InputText</code> — текст, который нужно стереть перед вводом: редактор нажимает <span class="key">Backspace</span> столько раз, сколько в нём символов. Поэтому плагин запоминает набранное слово в <code>currentText</code>.
+
+<h2>Как установить и проверить</h2>
+<ol>
+ 	<li>Создайте папку плагина, положите в неё три файла и папку <code>resources</code> с иконками и установите плагин по инструкции <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-install/">Установка и удаление плагина</a>.</li>
+ 	<li>Откройте документ и на вкладке <strong>Плагины</strong> нажмите <strong>Подсказки терминов</strong>. Панель не откроется, а кнопка плагина останется нажатой — плагин работает.</li>
+ 	<li>Наберите с клавиатуры «до». Под курсором появится список терминов.</li>
+ 	<li>Выберите термин стрелками и нажмите <span class="key">Enter</span>. Набранное «до» заменится термином целиком. Чтобы закрыть список без выбора, нажмите <span class="key">Esc</span>.</li>
+</ol>
+В Таблицах набирайте текст в ячейку, в Презентациях — в надпись на слайде. Чтобы выключить плагин, снова нажмите его кнопку. После изменения <code>code.js</code> плагин нужно выключить и включить заново. Если список не появляется, проверьте массив <code>events</code> и откройте консоль по инструкции <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/debugging/">Отладка плагина</a>.
+
+<h2>Результат</h2>
+Документы: после «до» плагин предлагает три термина, первый выделен.
+
+[[РИСУНОК 1 | image1.png | Список терминов под курсором в документе]]
+
+После стрелки вниз и <span class="key">Enter</span> «до» заменено на «дополнительное соглашение»:
+
+[[РИСУНОК 2 | image2.png | Выбранный термин вставлен в документ]]
+
+Таблицы: список появляется под ячейкой, в которую идёт ввод.
+
+[[РИСУНОК 3 | image3.png | Список терминов под ячейкой таблицы]]
+
+Презентации: после «сч» в подзаголовке слайда плагин предлагает один термин.
+
+[[РИСУНОК 4 | image4.png | Подсказка термина в надписи на слайде]]
+
+<h2>Особенности</h2>
+<ul>
+ 	<li>Только ввод с клавиатуры — событие <code>onInputHelperInput</code> приходит, когда текст набирают на клавиатуре. Текст, вставленный из буфера обмена, подсказок не вызывает.</li>
+ 	<li>Выбор мышью — после щелчка по строке списка термин вставляется, но фокус остаётся в окне плагина: пока пользователь не щёлкнет в документе, набранные символы туда не попадают. Выбор клавишей <span class="key">Enter</span> этого недостатка не имеет.</li>
+ 	<li>Таблицы — после выбора термина ячейка остаётся в режиме редактирования. Второе нажатие <span class="key">Enter</span> завершает ввод.</li>
+ 	<li>Текст элементов — это HTML. <code>setItems</code> вставляет <code>text</code> в список как разметку: на проверке &lt;b&gt; отобразился жирным, &lt;i&gt; — курсивом, а <code>&amp;lt;</code> — знаком <code>&lt;</code>. При этом <code>item.text</code> в <code>inputHelper_onSelectItem</code> приходит без изменений, и <code>InputText</code> ввёл в документ теги и <code>&amp;lt;</code> буквально. Если варианты могут содержать <code>&lt;</code> или <code>&amp;</code> (например, приходят с сервера), в <code>text</code> передавайте экранированную строку, а для вставки берите исходный текст по <code>item.id</code>.</li>
+</ul>
+
+<h2>Как доработать</h2>
+<ul>
+ 	<li>Словарь с сервера — загрузите список терминов запросом <code>fetch</code> в <code>init</code>, чтобы все сотрудники пользовались одним словарём.</li>
+ 	<li>Автозамена опечаток — храните пары «опечатка → исправление» и показывайте исправление одной строкой, когда набранное слово совпадает с опечаткой.</li>
+</ul>

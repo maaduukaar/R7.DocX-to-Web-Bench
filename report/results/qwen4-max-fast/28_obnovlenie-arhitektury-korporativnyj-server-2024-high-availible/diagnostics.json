@@ -1,0 +1,38 @@
+{
+  "status": "CONNECTOR_ERROR",
+  "error": "Mobile thinking menu popup did not open.",
+  "url": "https://chat.qwen.ai/",
+  "page": "C0D26ED6CE5240A067D33B1FC0D7CEBE",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "dialog",
+        "tag": "DIV"
+      }
+    ],
+    "focus": false,
+    "url": "https://chat.qwen.ai/",
+    "vis": "hidden"
+  }
+}

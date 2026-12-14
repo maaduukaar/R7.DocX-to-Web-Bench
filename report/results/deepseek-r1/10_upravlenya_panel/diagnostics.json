@@ -1,0 +1,20 @@
+{
+  "status": "FOCUS_REQUIRED",
+  "error": "FOCUS_REQUIRED: {\"before\":{\"focused\":true,\"url\":\"https://chat.deepseek.com/\",\"vis\":\"hidden\"},\"after\":{\"focused\":true,\"url\":\"https://chat.deepseek.com/\",\"vis\":\"hidden\"},\"page\":\"21C393214CC1BCFDDDA684D717DE1338\"}",
+  "url": "https://chat.deepseek.com/",
+  "page": "21C393214CC1BCFDDDA684D717DE1338",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.deepseek.com/",
+    "vis": "hidden"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "status": "TIMEOUT",
+  "error": "qwen-ai ask timed out after 900s",
+  "url": "https://chat.qwen.ai/c/6c0f9d03-b0e4-4f36-8e21-d2eeed01a5d3",
+  "page": "92B5F65F1258475BB731A940C75DD843",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796809901931
+    },
+    {
+      "phase": "confirmed"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Предпросмотр 09_config.json дополненное описание параметров.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 09_config.json дополненное описание параметров.docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Редактировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Удалить",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": "Отправить",
+        "role": null,
+        "tag": "BUTTON"
+      }
+    ],
+    "focus": false,
+    "url": "https://chat.qwen.ai/c/6c0f9d03-b0e4-4f36-8e21-d2eeed01a5d3",
+    "vis": "hidden"
+  }
+}

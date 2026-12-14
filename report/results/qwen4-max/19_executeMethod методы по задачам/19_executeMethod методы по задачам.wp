@@ -1,0 +1,521 @@
+<code>executeMethod</code> вызывает готовый метод редактора по имени: плагин передаёт имя метода и параметры, а редактор возвращает результат в функцию <code>callback</code>.
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("ИмяМетода", [параметры], function (result) {
+    // результат доступен только здесь
+});</pre>
+
+Например, получить выделенный текст:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("GetSelectedText", [], function (text) {
+    console.log(text);
+});</pre>
+
+Как <code>executeMethod</code> соотносится с <code>callCommand</code> и событиями и когда что выбирать, рассказано в статье «<a href="#TODO-ссылка">Как плагин взаимодействует с редактором</a>».
+
+<h2>Как пользоваться справочником</h2>
+
+Методы разделены на 11 групп по задачам. Найдите группу по тому, что нужно сделать, и откройте страницу метода: там описаны параметры, возвращаемое значение и пример.
+
+В колонке <strong>Редакторы</strong> указано, где работает метод:
+<ul>
+	<li><strong>Все</strong> — в редакторах документов, таблиц и презентаций;</li>
+	<li><strong>Документы</strong> — только в редакторе документов.</li>
+</ul>
+
+Если плагин работает в нескольких редакторах, проверяйте тип редактора в <code>window.Asc.plugin.info.editorType</code> перед вызовом метода, который есть только в документах.
+
+<h2>Текст и выделение</h2>
+
+Получить выделенный фрагмент, вставить текст или HTML, найти и заменить.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetSelectedText</code></td>
+<td>Возвращает выделенный текст</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetSelectionType</code></td>
+<td>Возвращает тип текущего выделения</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>InputText</code></td>
+<td>Вставляет текст в документ</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>PasteText</code></td>
+<td>Вставляет текст</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>PasteHtml</code></td>
+<td>Вставляет HTML</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>ReplaceTextSmart</code></td>
+<td>Заменяет абзацы выделения текстом из массива</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>SearchAndReplace</code></td>
+<td>Находит и заменяет текст</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveSelectedContent</code></td>
+<td>Удаляет выделенный фрагмент</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Курсор</h2>
+
+Переместить курсор в начало или конец документа.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MoveCursorToStart</code></td>
+<td>Перемещает курсор в начало документа</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>MoveCursorToEnd</code></td>
+<td>Перемещает курсор в конец документа</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Элементы управления содержимым</h2>
+
+Создать поля для заполнения, флажки, списки и даты, найти и изменить их.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddContentControl</code></td>
+<td>Добавляет пустой элемент управления содержимым</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>AddContentControlCheckBox</code></td>
+<td>Добавляет флажок</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>AddContentControlDatePicker</code></td>
+<td>Добавляет поле выбора даты</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>AddContentControlList</code></td>
+<td>Добавляет список</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>AddContentControlPicture</code></td>
+<td>Добавляет изображение</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>GetAllContentControls</code></td>
+<td>Возвращает все элементы управления содержимым</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>GetCurrentContentControl</code></td>
+<td>Возвращает идентификатор текущего элемента</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>GetCurrentContentControlPr</code></td>
+<td>Возвращает свойства текущего элемента</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>InsertAndReplaceContentControls</code></td>
+<td>Вставляет или заменяет элементы с данными</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>MoveCursorToContentControl</code></td>
+<td>Перемещает курсор к элементу</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveContentControl</code></td>
+<td>Удаляет элемент, сохраняя содержимое</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveContentControls</code></td>
+<td>Удаляет несколько элементов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>SelectContentControl</code></td>
+<td>Выделяет элемент</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Комментарии</h2>
+
+Добавить, изменить, найти и удалить комментарии.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddComment</code></td>
+<td>Добавляет комментарий</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>ChangeComment</code></td>
+<td>Изменяет указанный комментарий</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetAllComments</code></td>
+<td>Возвращает все комментарии документа</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>MoveToComment</code></td>
+<td>Перемещает курсор к комментарию</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveComments</code></td>
+<td>Удаляет комментарии</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Рецензирование</h2>
+
+Принять или отклонить исправления, перейти к следующему, переключить режим отображения.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AcceptReviewChanges</code></td>
+<td>Принимает исправления</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RejectReviewChanges</code></td>
+<td>Отклоняет исправления</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>MoveToNextReviewChange</code></td>
+<td>Переходит к следующему или предыдущему исправлению</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>SetDisplayModeInReview</code></td>
+<td>Задаёт режим отображения исправлений</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>OLE-объекты</h2>
+
+Вставить объект плагина в документ и работать с ним.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddOleObject</code></td>
+<td>Добавляет OLE-объект в текущую позицию</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>ChangeOleObject</code></td>
+<td>Изменяет OLE-объект по <code>InternalId</code></td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>ChangeOleObjects</code></td>
+<td>Изменяет несколько OLE-объектов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>EditOleObject</code></td>
+<td>Редактирует OLE-объект</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetAllOleObjects</code></td>
+<td>Возвращает данные OLE-объектов плагина</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>InsertOleObject</code></td>
+<td>Вставляет OLE-объект в текущую позицию</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveOleObject</code></td>
+<td>Удаляет OLE-объект</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>RemoveOleObjects</code></td>
+<td>Удаляет несколько OLE-объектов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>SelectOleObject</code></td>
+<td>Выделяет OLE-объект</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Изображения</h2>
+
+Получить выделенное изображение и заменить его.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetImageDataFromSelection</code></td>
+<td>Возвращает данные первого выделенного изображения</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>PutImageDataToSelection</code></td>
+<td>Заменяет выделенное изображение</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Документ и файл</h2>
+
+Получить содержимое или файл документа, задать свойства, узнать версию редактора и список шрифтов.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ConvertDocument</code></td>
+<td>Конвертирует документ в Markdown или HTML</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetFileHTML</code></td>
+<td>Возвращает содержимое файла в HTML</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>GetFileToDownload</code></td>
+<td>Возвращает текущий файл в заданном формате</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetFields</code></td>
+<td>Возвращает все поля в виде текста</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>OpenFile</code></td>
+<td>Открывает файл с полями</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><code>SetProperties</code></td>
+<td>Задаёт свойства документа</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetVersion</code></td>
+<td>Возвращает версию редактора</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>GetFontList</code></td>
+<td>Возвращает список шрифтов</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Макросы</h2>
+
+Прочитать и записать макросы документа.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetMacros</code></td>
+<td>Возвращает макросы документа</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>SetMacros</code></td>
+<td>Записывает макросы в документ</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Плагины и окно плагина</h2>
+
+Управлять установленными плагинами, кнопками окна, помощником ввода и индикатором длительной операции.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetInstalledPlugins</code></td>
+<td>Возвращает установленные плагины</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>InstallPlugin</code></td>
+<td>Устанавливает плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>UpdatePlugin</code></td>
+<td>Обновляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>RemovePlugin</code></td>
+<td>Удаляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>ShowButton</code></td>
+<td>Показывает или скрывает кнопки окна плагина</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>ShowInputHelper</code></td>
+<td>Показывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>UnShowInputHelper</code></td>
+<td>Скрывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>StartAction</code></td>
+<td>Начинает длительную операцию</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>EndAction</code></td>
+<td>Завершает длительную операцию</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Совместная работа и защита</h2>
+
+Отправить сообщение в чат соавторов, зашифровать документ.
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CoAuthoringChatSendMessage</code></td>
+<td>Отправляет сообщение в чат соавторов</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><code>OnEncryption</code></td>
+<td>Шифрует документ</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>

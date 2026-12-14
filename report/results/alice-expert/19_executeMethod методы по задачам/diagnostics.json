@@ -1,0 +1,21 @@
+{
+  "status": "SELECTOR_ERROR",
+  "error": "Alice mode verification failed: requested \"Экспертный\", actual \"Интеллект: Авто\"",
+  "url": "https://alice.yandex.ru/",
+  "page": "A08B01616F85F978CA5F28F4106C3769",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA",
+        "testId": "inputbase-textarea"
+      }
+    ],
+    "focus": true,
+    "url": "https://alice.yandex.ru/",
+    "vis": "visible"
+  }
+}

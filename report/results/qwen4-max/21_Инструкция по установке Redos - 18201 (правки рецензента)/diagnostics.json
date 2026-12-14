@@ -1,0 +1,194 @@
+{
+  "status": "TIMEOUT",
+  "error": "qwen-ai ask timed out after 900s",
+  "url": "https://chat.qwen.ai/c/1743fff1-2a2a-4cec-baeb-e673fa6b6fb3",
+  "page": "C0D26ED6CE5240A067D33B1FC0D7CEBE",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796831754600
+    },
+    {
+      "phase": "confirmed"
+    },
+    {
+      "phase": "foreground_recovery",
+      "focus": {
+        "before": {
+          "focused": false,
+          "url": "https://chat.qwen.ai/c/1743fff1-2a2a-4cec-baeb-e673fa6b6fb3",
+          "vis": "hidden"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://chat.qwen.ai/c/1743fff1-2a2a-4cec-baeb-e673fa6b6fb3",
+          "vis": "visible"
+        },
+        "page": "C0D26ED6CE5240A067D33B1FC0D7CEBE"
+      }
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": "Предпросмотр 21_Инструкция по установке Redos - 18201 (правки рецензента).docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 21_Инструкция по установке Redos - 18201 (правки рецензента).docx",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 01-регламент-html-форматирования.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 02-стайлгайд.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Предпросмотр 03-шаблоны-статей.md",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Развернуть",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Редактировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Свернуть код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Копировать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Скачать",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Свернуть код",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": true,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": true,
+        "label": null,
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Прокрутить вниз",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": "Voice Input",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": "Стоп",
+        "role": null,
+        "tag": "BUTTON"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "alert",
+        "tag": "DIV"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "alert",
+        "tag": "DIV"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.qwen.ai/c/1743fff1-2a2a-4cec-baeb-e673fa6b6fb3",
+    "vis": "visible"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "status": "FOCUS_REQUIRED",
+  "error": "FOCUS_REQUIRED: {\"before\":{\"focused\":false,\"url\":\"https://alice.yandex.ru/chat/01a25b72-4b75-4000-93ba-4656538f413e/\",\"vis\":\"hidden\"},\"after\":{\"focused\":true,\"url\":\"https://alice.yandex.ru/chat/01a25b72-4b75-4000-93ba-4656538f413e/\",\"vis\":\"hidden\"},\"page\":\"A7C5A4E1921F8CDCE737E4AE334BB6DD\"}",
+  "url": "https://alice.yandex.ru/chat/01a25b72-4b75-4000-93ba-4656538f413e/",
+  "page": "A7C5A4E1921F8CDCE737E4AE334BB6DD",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796831767760,
+      "focus": {
+        "before": {
+          "focused": false,
+          "url": "https://alice.yandex.ru/",
+          "vis": "hidden"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://alice.yandex.ru/",
+          "vis": "visible"
+        },
+        "page": "A7C5A4E1921F8CDCE737E4AE334BB6DD"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "url": "https://alice.yandex.ru/chat/01a25b72-4b75-4000-93ba-4656538f413e/",
+      "users": 0,
+      "assistants": 0,
+      "generating": true,
+      "promptLen": 0,
+      "vis": "visible",
+      "focus": true
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA",
+        "testId": "inputbase-textarea"
+      }
+    ],
+    "focus": true,
+    "url": "https://alice.yandex.ru/chat/01a25b72-4b75-4000-93ba-4656538f413e/",
+    "vis": "hidden"
+  }
+}

@@ -1,0 +1,389 @@
+<h1>Р7 Команда 1.14 и выше: установка в интерактивном режиме с отдельным AI(ИИ)-сервером</h1>
+
+<h2>1. Об установке</h2>
+В Р7 Команда версии <strong>1.14 и выше</strong> AI(ИИ)-функциональность вынесена в отдельный дистрибутив.
+
+В этой статье описана установка Р7 Команда в интерактивном режиме с размещением AI(ИИ)-сервисов на отдельном сервере.
+
+В такой конфигурации используются три сервера:
+<ul>
+ 	<li>Медиасервер — отвечает за запись и транскрибацию встреч;</li>
+ 	<li>СУ (Сервер управления) — обеспечивает управление системой;</li>
+ 	<li>AI(ИИ)-сервер — выполняет AI(ИИ)-функции, в <strong>версии 1.14</strong> — суммаризацию результата транскрибации встречи.</li>
+</ul>
+<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-1.png"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-1.png" width="306" height="436" /></a>
+
+[note type="important"]AI(ИИ)-сервер можно установить отдельно от СУ. Для работы AI(ИИ)-сервисов требуется видеокарта NVIDIA и корректно установленный драйвер.[/note]
+<h2>2. Архитектура и порядок установки</h2>
+При раздельной установке используйте следующий порядок:
+
+<strong>Медиасервер ⟶ СУ (Сервер управления) ⟶ настройка доступа к PostgreSQL и firewall ⟶ AI(ИИ)-сервер</strong>
+
+Такой порядок необходим по следующим причинам:
+
+1. После установки Медиасервер необходимо получить параметры <code>application.media.id</code> и <code>application.media.token</code>;
+
+2. Эти параметры используются при установке СУ;
+
+3. AI(ИИ)-сервер устанавливается последним, поскольку ему требуется доступ к уже работающему СУ.
+<h3>Серверы в примере</h3>
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="width: 25%; text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Сервер</strong></th>
+<th style="width: 25%; text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Роль</strong></th>
+<th style="width: 25%; text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>IP-адрес в примере</strong></th>
+<th style="width: 25%; text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Hostname</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Медиасервер</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Запись и транскрибация встреч</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>172.16.16.81</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>r7team-m-install.test.ru</code></td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Сервер управления (СУ)</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Сервер управления</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>172.16.16.70</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>r7team-install.test.ru</code></td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервисы и суммаризация</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>172.16.16.82</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Не требуется</td>
+</tr>
+</tbody>
+</table>
+[note type="important"]IP-адреса и доменные имена в таблице приведены только для примера. По соображениям безопасности доменное имя в столбце Hostname изменено на <code>test.ru</code>. В своей инфраструктуре используйте собственные адреса.[/note]
+<h2>3. Что потребуется перед началом</h2>
+Перед началом установки убедитесь, что подготовлены:
+<ul>
+ 	<li>Медиасервер;</li>
+ 	<li>Сервер управления (СУ);</li>
+ 	<li>Отдельный AI(ИИ)-сервер;</li>
+ 	<li>Сетевое взаимодействие между серверами;</li>
+ 	<li>Дистрибутивы Р7 Команда;</li>
+ 	<li>NVIDIA GPU на AI(ИИ)-сервере;</li>
+ 	<li>Установленный и работоспособный драйвер NVIDIA;</li>
+ 	<li>Свободное место и оперативная память в соответствии с требованиями AI(ИИ)-сервера.</li>
+</ul>
+<h3>Требования к AI(ИИ)-серверу</h3>
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Параметр</strong></th>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Требование</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Операционная система</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Debian 12</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Свободное место в <code>/opt</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">не менее 20 ГБ</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Драйвер NVIDIA</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">570 или новее</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">CUDA</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">12.8 или новее</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Память GPU</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">не менее 16 ГБ на GPU</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Количество GPU</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">не менее 1</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">ОЗУ</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">не менее 8 ГБ</td>
+</tr>
+</tbody>
+</table>
+Перед установкой AI(ИИ)-сервера проверьте работу NVIDIA-драйвера.
+
+Введите:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">nvidia-smi</pre>
+Команда должна вывести информацию об установленной видеокарте и драйвере.
+
+[note type="important"]В этой статье не рассматривается установка драйвера NVIDIA. Ниже приведен только пример установки драйвера для видеокарты RTX 5060 Ti / архитектуры Blackwell.[/note]
+<h2>4. Дистрибутивы</h2>
+Для Р7 Команда <strong>версии 1.14 и выше</strong> используются два архива:
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Компоненты</strong></th>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Дистрибутив</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Сервер управления (СУ) + Медиасервер</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>install_r7_team_cmd_media_1.14.0-580.tar.gz</code></td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>install_r7_team_AI_1.14.0-580.tar.gz</code></td>
+</tr>
+</tbody>
+</table>
+AI(ИИ)-функциональность поставляется отдельно от основных компонентов (СУ и Медиасервера).
+<h2>5. Шаг 1. Установка Медиасервера</h2>
+Установка Медиасервера выполняется аналогично предыдущим версиям Р7 Команда. Механизм установки не изменился.
+
+Встроенная транскрибация записи встреч выполняется на Медиасервере и не требует отдельного AI(ИИ)-сервера или GPU.
+
+Параметры транскрибации находятся в файле:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">/etc/media/media.properties.d/transcription.properties</pre>
+После завершения установки Медиасервера получите параметры:
+<ul>
+ 	<li><code>application.media.id</code>;</li>
+ 	<li><code>application.media.token</code>.</li>
+</ul>
+Они находятся в файле:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">/root/.team/application.properties</pre>
+<h3>Получение параметров Медиа</h3>
+На Медиасервере выполните:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cat /root/.team/application.properties</pre>
+Найдите параметры:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">application.media.id=...
+application.media.token=...</pre>
+Сохраните их — они понадобятся при установке СУ-сервера.
+<h3>Результат шага</h3>
+После завершения этого этапа у вас должны быть:
+<ul>
+ 	<li>Установленный Медиасервер;</li>
+ 	<li>Значение <code>application.media.id</code>;</li>
+ 	<li>Значение <code>application.media.token</code>.</li>
+</ul>
+<h2>6. Шаг 2. Установка Сервера управления (СУ)</h2>
+Установка (СУ) Сервера управления выполняется аналогично предыдущим версиям Р7 Команда.
+
+Добавлен скрипт открытия внешнего доступа к СУБД PostgreSQL.
+
+При установке СУ используйте полученные на предыдущем шаге значения:
+<ul>
+ 	<li><code>application.media.id</code>;</li>
+ 	<li><code>application.media.token</code>.</li>
+</ul>
+После завершения установки убедитесь, что СУ доступен по сети.
+
+[note type="important"]На следующем этапе потребуется настроить взаимодействие между СУ и отдельным AI(ИИ)-сервером.[/note]
+<h2>7. Шаг 3. Настройка доступа к PostgreSQL и сетевого взаимодействия</h2>
+Этот шаг необходим, если AI(ИИ)-сервер установлен на отдельной виртуальной машине или физическом сервере и подключается к Серверу управления не через <code>localhost</code>.
+
+[note type="important"]Возможен совместный запуск сервера ИИ и сервера управления. В данной ситуации запуск скрипта, отвечающего за внешний доступ, не нужен, так как все ресурсы будут доступны по адресу <code>localhost</code> при использовании настроек по умолчанию. Все остальные действия по установке идентичны.[/note]
+
+Необходимо выполнить две группы настроек:
+<ol>
+ 	<li>Разрешить AI(ИИ)-серверу подключение к PostgreSQL на СУ;</li>
+ 	<li>Настроить firewall на СУ и AI(ИИ)-сервере.</li>
+</ol>
+<h3>7.1. Открытие внешнего доступа к PostgreSQL</h3>
+На СУ доступ к PostgreSQL можно открыть:
+
+1. Через установщик: <strong>Скрипт установки</strong> (<strong>Р7 Команды сервер управления 1.14.0-580</strong>) <strong>⟶ Сервисное меню ⟶ Исправление ошибок установки</strong>:
+
+[caption id="" align="aligncenter" width="1211"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-2.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-2.jpg" width="1211" height="379" /></a> Окно «Сервисное меню»[/caption]
+
+[caption id="" align="aligncenter" width="1209"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-3.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-3.jpg" width="1209" height="380" /></a> Окно «Исправление ошибок установки»[/caption]
+
+[caption id="" align="aligncenter" width="1221"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-4.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-4.jpg" width="1221" height="379" /></a> Окно «Активация внешнего доступа к PostgreSQL»[/caption]
+
+[caption id="" align="aligncenter" width="1231"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-5.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-5.jpg" width="1231" height="212" /></a> Окно ввода IP-адреса во внутренней сети[/caption]
+
+[caption id="" align="aligncenter" width="1254"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-6.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-6.jpg" width="1254" height="218" /></a> Окно ввода списка IP-адресов для разрешения доступа[/caption]
+
+2. С помощью скрипта <code>enableExternalConnections.sh</code>.
+
+Синтаксис:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">enableExternalConnections.sh &lt;external_server_ip&gt; &lt;allowed_ip_list&gt;</pre>
+Пример:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">enableExternalConnections.sh 192.168.1.2 "10.0.0.5, 172.16.0.0/24"</pre>
+[note type="clarification"]В примере из этой инструкции Сервер управления имеет IP: <code>172.16.16.70</code>, а AI(ИИ)-сервер: <code>172.16.16.82</code>.
+
+Поэтому доступ следует ограничить адресом или сетью, из которой действительно должен подключаться AI(ИИ)-сервер.[/note]
+
+[note type="important"]Не рекомендуется использовать <code>0.0.0.0/0</code> в рабочей инфраструктуре. Такая настройка разрешает подключения с любых IP-адресов. По возможности указывайте конкретный IP-адрес AI(ИИ)-сервера или доверенную сеть.[/note]
+<h3>7.2. Настройка firewall на Сервере управления</h3>
+На СУ разрешите подключения от AI(ИИ)-сервера к следующим портам:
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Порт</strong></th>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Направление</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>8761</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9100</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9200</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9400</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9401</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>8010–8019</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">AI(ИИ)-сервер ⟶ Сервер управления</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3. Настройка firewall на AI(ИИ)-сервере</h3>
+На AI(ИИ)-сервере разрешите подключения от СУ к портам:
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Порт</strong></th>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Направление</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9502</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Сервер управления ⟶ AI(ИИ)-сервер</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;"><code>9503</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Сервер управления ⟶ AI(ИИ)-сервер</td>
+</tr>
+</tbody>
+</table>
+<h3>Результат шага</h3>
+Перед переходом к установке AI(ИИ)-сервера убедитесь, что:
+<ul>
+ 	<li>Сервер управления доступен по сети;</li>
+ 	<li>AI(ИИ)-сервер может обращаться к необходимым портам СУ;</li>
+ 	<li>СУ может обращаться к необходимым портам AI(ИИ)-сервера;</li>
+ 	<li>AI(ИИ)-сервер имеет доступ к PostgreSQL СУ.</li>
+</ul>
+<h2>8. Шаг 4. Подготовка AI(ИИ)-сервера</h2>
+AI(ИИ)-сервер выполняет AI(ИИ)-функции Р7 Команда.
+
+В <strong>версии 1.14</strong> AI(ИИ)-сервер используется для суммаризации результата транскрибации встречи, то есть для формирования резюме встречи.
+
+AI(ИИ)-сервер должен быть подготовлен до запуска установки Р7 Команда AI(ИИ).
+<h3>8.1. Проверка NVIDIA GPU</h3>
+Выполните:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">nvidia-smi</pre>
+Если команда успешно выполняется и отображает видеокарту, можно переходить к установке AI(ИИ).
+<h3>8.2. Пример установки драйвера NVIDIA для RTX 5060 Ti</h3>
+[note type="clarification"]Установка драйвера NVIDIA выходит за рамки основной инструкции. Приведенный ниже пример относится к конкретной видеокарте RTX 5060 Ti / архитектуре Blackwell и не является универсальной инструкцией для всех GPU.[/note]
+
+[note type="important"]Для Blackwell-архитектуры требуется использовать открытый тип kernel-модуля, то есть обязателен флаг:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">--kernel-module-type=open</pre>
+[/note]
+
+Сначала установите зависимости:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">KERNEL=$(uname -r)
+sudo apt-get update
+sudo apt-get install -y linux-headers-${KERNEL} build-essential gcc make dkms</pre>
+Скачайте драйвер:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">wget https://download.nvidia.com/XFree86/Linux-x86_64/580.126.09/NVIDIA-Linux-x86_64-580.126.09.run</pre>
+Сделайте файл исполняемым:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">chmod +x NVIDIA-Linux-x86_64-580.126.09.run</pre>
+Установите драйвер:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo ./NVIDIA-Linux-x86_64-580.126.09.run --kernel-module-type=open --dkms -s</pre>
+Заблокируйте nouveau, чтобы избежать конфликта:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">echo -e "blacklist nouveau\noptions nouveau modeset=0" | sudo tee /etc/modprobe.d/blacklist-nouveau.conf</pre>
+Обновите initramfs:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo update-initramfs -u</pre>
+Загрузите модуль NVIDIA:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo rmmod nouveau 2&gt;/dev/null || true
+sudo modprobe nvidia</pre>
+Проверьте результат:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">nvidia-smi</pre>
+<h3>8.3. Если nvidia-smi не видит драйвер</h3>
+Если <code>nvidia-smi</code> возвращает ошибку:
+<blockquote><em>«couldn't communicate with the NVIDIA driver»</em></blockquote>
+Проверьте, собран ли модуль драйвера для текущего ядра.
+
+Выполните команды для проверки и пересборки:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">KERNEL=$(uname -r)
+sudo apt-get update
+sudo apt-get install -y linux-headers-${KERNEL}
+sudo dkms autoinstall -k ${KERNEL}
+sudo modprobe nvidia
+nvidia-smi   # должен показать GPU</pre>
+После успешного восстановления драйвера перезапустите AI(ИИ)-сервисы:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo systemctl restart team_AI-agent.service team_dictaphone.service</pre>
+<h2>9. Шаг 5. Установка Р7 Команда AI(ИИ)</h2>
+Перед запуском установки проверьте соответствие AI(ИИ)-сервера требованиям:
+<table style="width: 100%; word-break: break-word; overflow-wrap: anywhere;">
+<thead>
+<tr>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Параметр</strong></th>
+<th style="text-align: center; word-break: break-word; overflow-wrap: anywhere;"><strong>Минимальное значение</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Свободное место в <code>/opt</code></td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">20 ГБ</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Драйвер NVIDIA</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">570 и новее</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">CUDA</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">12.8 и новее</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Память GPU</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">16 ГБ на карту</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">Количество GPU</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">1</td>
+</tr>
+<tr>
+<td style="word-break: break-word; overflow-wrap: anywhere;">ОЗУ</td>
+<td style="word-break: break-word; overflow-wrap: anywhere;">8 ГБ</td>
+</tr>
+</tbody>
+</table>
+<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-7.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-7.jpg" width="1009" height="187" /></a>
+<h3>9.1. Запуск интерактивного установщика</h3>
+Распакуйте дистрибутив AI(ИИ)-сервера:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">install_r7_team_AI_1.14.0-580.tar.gz</pre>
+Запустите интерактивный установщик согласно инструкции к дистрибутиву:
+
+[caption id="" align="aligncenter" width="1222"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-8.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-8.jpg" width="1222" height="377" /></a> Окно «Скрипт установки»[/caption]
+
+[caption id="" align="aligncenter" width="1207"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-9.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-9.jpg" width="1207" height="388" /></a> Установка Р7 Команда ИИ-сервисы[/caption]
+
+<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-10.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-10.jpg" width="970" height="197" /></a>
+<h3>9.2. Укажите адрес сервера управления (СУ)</h3>
+При конфигурировании AI(ИИ)-сервера необходимо указать адрес работающего СУ.
+
+[note type="clarification"]В примере: <code>172.16.16.70</code>[/note]
+
+<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-11.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-11.jpg" width="465" height="177" /></a>
+
+[note type="important"]Сервер управления (СУ) должен быть установлен и доступен до начала установки AI(ИИ)-сервера.[/note]
+<h3>9.3. Завершение установки</h3>
+Дождитесь завершения установки AI(ИИ)-компонентов. Критерием успешной интеграции AI(ИИ)-сервера и Сервера управления считается корректная регистрация AI(ИИ)-сервера на Сервере управления:
+
+[caption id="" align="aligncenter" width="2235"]<a href="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-12.jpg"><img class="aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2026/09/r7-komanda-versija-installjatora-1-14-i-vyshe-interaktivnyj-rezhim-ustanovki-12.jpg" width="2235" height="1195" /></a> Успешное завершение интеграции AI(ИИ)-сервера[/caption]

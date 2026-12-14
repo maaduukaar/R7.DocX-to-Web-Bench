@@ -1,0 +1,262 @@
+Работа с OLE-объектами
+
+Автор: Александр Поляков
+
+<h2>Что такое OLE-объект плагина</h2>
+OLE-объект — это картинка в документе, за которой скрыты данные плагина. В объекте хранятся три вещи:
+<ul>
+	<li>картинка, которую видит пользователь;</li>
+	<li>строка данных, из которой эта картинка нарисована;</li>
+	<li>GUID плагина, который создал объект.</li>
+</ul>
+Когда пользователь дважды щелкает по объекту, редактор запускает плагин с этим GUID и передает ему сохраненные данные. Плагин показывает их в своем окне, пользователь их меняет, и плагин перерисовывает картинку.
+Так делают объекты, которые нужно изменять после вставки: штампы, схемы, графики, QR-коды, формулы. Обычную картинку пришлось бы удалять и вставлять заново.
+OLE-объекты плагина работают в Документах, Таблицах и Презентациях.
+<h2>Как это устроено</h2>
+<h3>Настройки в config.json</h3>
+<table>
+<thead>
+<tr><th>Поле</th><th>Значение для OLE</th></tr>
+</thead>
+<tbody>
+<tr><td><code>initDataType</code></td><td><code>"ole"</code>: плагин работает с OLE-объектами.</td></tr>
+<tr><td><code>isUpdateOleOnResize</code></td><td><code>true</code>: когда пользователь меняет размер объекта, редактор запускает плагин без окна, чтобы тот перерисовал картинку под новый размер. С <code>false</code> картинка просто растягивается.</td></tr>
+</tbody>
+</table>
+Остальные поля — как у обычного плагина с окном, см. <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/config-json/config-json/">config.json</a>.
+<h3>Данные объекта в info</h3>
+Когда плагин открыт двойным щелчком по объекту или запущен после изменения размера, в <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/auxiliary-objects/info-object/">объекте info</a> есть поля:
+<table>
+<thead>
+<tr><th>Поле</th><th>Что в нем</th></tr>
+</thead>
+<tbody>
+<tr><td><code>objectId</code></td><td>Идентификатор объекта. Нужен для EditOleObject. Если плагин запущен с вкладки <strong>Плагины</strong>, поля нет.</td></tr>
+<tr><td><code>data</code></td><td>Строка данных, сохраненная в объекте.</td></tr>
+<tr><td><code>width</code>, <code>height</code></td><td>Размер объекта в документе, мм.</td></tr>
+<tr><td><code>widthPix</code>, <code>heightPix</code></td><td>Размер картинки в пикселях.</td></tr>
+<tr><td><code>resize</code></td><td><code>true</code>, если плагин запущен без окна после изменения размера. В <code>width</code> и <code>height</code> при этом уже новый размер.</td></tr>
+</tbody>
+</table>
+<h3>Методы</h3>
+В примере используются два метода. Они есть во всех трех редакторах.
+<table>
+<thead>
+<tr><th>Метод</th><th>Что делает</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addoleobject/">AddOleObject</a></td><td>Вставляет новый объект. Принимает <code>{ guid, data, imgSrc, width, height, widthPix, heightPix }</code>.</td></tr>
+<tr><td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/editoleobject/">EditOleObject</a></td><td>Заменяет данные и картинку существующего объекта. Принимает те же поля, только вместо <code>guid</code> — <code>objectId</code>.</td></tr>
+</tbody>
+</table>
+Поля параметра:
+<ul>
+	<li><code>guid</code> — GUID плагина из <code>info.guid</code>. По нему редактор находит плагин при двойном щелчке;</li>
+	<li><code>data</code> — строка данных. Чтобы сохранить объект, упакуйте его в <code>JSON.stringify</code>;</li>
+	<li><code>imgSrc</code> — картинка, например data URL из <code>canvas.toDataURL()</code>;</li>
+	<li><code>width</code>, <code>height</code> — размер в документе, мм;</li>
+	<li><code>widthPix</code>, <code>heightPix</code> — размер картинки в пикселях.</li>
+</ul>
+Если <code>data</code> — не строка, <code>width</code> или <code>height</code> — не число или <code>imgSrc</code> пустой, метод ничего не вставляет. Функция обратного вызова при этом срабатывает как обычно, поэтому по ней нельзя понять, удалась ли вставка.
+В Документах есть еще методы для работы со всеми OLE-объектами документа: <code>GetAllOleObjects</code>, <code>SelectOleObject</code>, <code>ChangeOleObject</code>, <code>ChangeOleObjects</code>, <code>RemoveOleObject</code>, <code>RemoveOleObjects</code>, <code>InsertOleObject</code>. В Таблицах и Презентациях их нет. Краткое описание — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/executemethod/">executeMethod: методы по задачам</a>.
+<h2>Пример: штамп согласования</h2>
+Плагин вставляет штамп со статусом, фамилией и датой. Штамп рисуется на canvas, а его поля хранятся в объекте строкой JSON. По двойному щелчку плагин открывается с данными штампа, а при изменении размера перерисовывает его. Плагин состоит из трех файлов и папки с иконками. GUID в <code>config.json</code> у каждого плагина свой: для своего плагина сгенерируйте новый.
+<code>config.json</code>
+<pre class="EnlighterJSRAW" data-enlighter-language="json">{
+"name": "Approval stamp",
+"nameLocale": { "ru": "Штамп согласования" },
+"guid": "asc.{B7E2D3C5-6A4F-4E81-9B2C-2D3E4F5A6B72}",
+"version": "1.0.0",
+"variations": [
+{
+"description": "Inserts an editable approval stamp",
+"descriptionLocale": { "ru": "Вставляет штамп согласования, который можно изменить" },
+"url": "index.html",
+"icons": [ "resources/icon.png", "resources/icon@2x.png" ],
+"isViewer": false,
+"EditorsSupport": [ "word", "cell", "slide" ],
+"isVisual": true,
+"isModal": true,
+"isInsideMode": false,
+"initDataType": "ole",
+"initData": "",
+"isUpdateOleOnResize": true,
+"size": [ 360, 260 ],
+"buttons": [
+{ "text": "OK", "primary": true, "textLocale": { "ru": "Вставить" } },
+{ "text": "Cancel", "primary": false, "textLocale": { "ru": "Отмена" } }
+]
+}
+]
+}</pre>
+<code>index.html</code>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Approval stamp&lt;/title&gt;
+&lt;script type="text/javascript" src="../v1/plugins.js"&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="../v1/plugins-ui.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="../v1/plugins.css"&gt;
+&lt;script type="text/javascript" src="code.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body style="padding: 12px;"&gt;
+&lt;label for="status"&gt;Статус&lt;/label&gt;
+&lt;select id="status" class="form-control" style="width: 100%; margin: 4px 0 8px;"&gt;
+&lt;option&gt;СОГЛАСОВАНО&lt;/option&gt;
+&lt;option&gt;НА ДОРАБОТКУ&lt;/option&gt;
+&lt;option&gt;ОТКЛОНЕНО&lt;/option&gt;
+&lt;/select&gt;
+&lt;label for="person"&gt;Кто согласовал&lt;/label&gt;
+&lt;input id="person" class="form-control" style="width: 100%; margin: 4px 0 8px;" value="Иванов И. И."&gt;
+&lt;label for="date"&gt;Дата&lt;/label&gt;
+&lt;input id="date" class="form-control" style="width: 100%; margin: 4px 0 8px;"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<code>code.js</code>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">// Пример «Работа с OLE-объектами». Автор: Александр Поляков
+(function (window) {
+var WIDTH_MM = 60, HEIGHT_MM = 25; // размер штампа в документе по умолчанию
+var PX_PER_MM = 8; // плотность картинки: 8 пикселей на миллиметр
+var COLORS = { "СОГЛАСОВАНО": "#1e7b34", "НА ДОРАБОТКУ": "#b26a00", "ОТКЛОНЕНО": "#b3261e" };
+
+function readForm() {
+return {
+status: document.getElementById("status").value,
+person: document.getElementById("person").value,
+date: document.getElementById("date").value
+};
+}
+
+function fillForm(stamp) {
+document.getElementById("status").value = stamp.status;
+document.getElementById("person").value = stamp.person;
+document.getElementById("date").value = stamp.date;
+}
+
+// Рисуем штамп на canvas и возвращаем картинку в формате data URL
+function drawStamp(stamp, widthPx, heightPx) {
+var canvas = document.createElement("canvas");
+canvas.width = widthPx;
+canvas.height = heightPx;
+var ctx = canvas.getContext("2d");
+var color = COLORS[stamp.status] || "#1e7b34";
+var pad = Math.round(heightPx * 0.06);
+ctx.fillStyle = "#ffffff";
+ctx.fillRect(0, 0, widthPx, heightPx);
+ctx.strokeStyle = color;
+ctx.lineWidth = Math.max(2, Math.round(heightPx * 0.04));
+ctx.strokeRect(pad, pad, widthPx - 2 * pad, heightPx - 2 * pad);
+ctx.fillStyle = color;
+ctx.textAlign = "center";
+ctx.font = "bold " + Math.round(heightPx * 0.28) + "px Arial";
+ctx.fillText(stamp.status, widthPx / 2, heightPx * 0.42, widthPx - 4 * pad);
+ctx.font = Math.round(heightPx * 0.16) + "px Arial";
+ctx.fillText(stamp.person + " " + stamp.date, widthPx / 2, heightPx * 0.75, widthPx - 4 * pad);
+return canvas.toDataURL("image/png");
+}
+
+// Параметры OLE-объекта: данные, картинка и размеры
+function buildOle(stamp, widthMm, heightMm) {
+var widthPx = Math.round(widthMm * PX_PER_MM);
+var heightPx = Math.round(heightMm * PX_PER_MM);
+return {
+data: JSON.stringify(stamp), // данные штампа хранятся в объекте
+imgSrc: drawStamp(stamp, widthPx, heightPx),
+width: widthMm, height: heightMm, // размер в документе, мм
+widthPix: widthPx, heightPix: heightPx // размер картинки, пиксели
+};
+}
+
+window.Asc.plugin.init = function () {
+var info = this.info;
+var stamp = null;
+// У существующего объекта редактор передает его данные в info.data
+if (info.objectId &amp;&amp; info.data) {
+try { stamp = JSON.parse(info.data); } catch (e) { stamp = null; }
+}
+
+// Пользователь изменил размер объекта: перерисовываем без окна
+if (info.resize === true &amp;&amp; stamp) {
+var ole = buildOle(stamp, info.width, info.height);
+ole.objectId = info.objectId;
+this.executeMethod("EditOleObject", [ole], function () {
+window.Asc.plugin.executeCommand("close", "");
+});
+return;
+}
+
+if (stamp) {
+fillForm(stamp); // открыли двойным щелчком: показываем данные
+} else {
+document.getElementById("date").value = new Date().toLocaleDateString("ru-RU");
+}
+};
+
+window.Asc.plugin.button = function (id) {
+if (id !== 0) { // «Отмена» или крестик
+this.executeCommand("close", "");
+return;
+}
+var info = this.info;
+var close = function () { window.Asc.plugin.executeCommand("close", ""); };
+if (info.objectId) {
+// Изменяем существующий штамп, размер оставляем прежним
+var ole = buildOle(readForm(), info.width, info.height);
+ole.objectId = info.objectId;
+this.executeMethod("EditOleObject", [ole], close);
+} else {
+// Вставляем новый штамп. guid связывает объект с плагином
+var newOle = buildOle(readForm(), WIDTH_MM, HEIGHT_MM);
+newOle.guid = info.guid;
+this.executeMethod("AddOleObject", [newOle], close);
+}
+};
+})(window);</pre>
+Плагин открывается модальным окном с двумя кнопками из <code>buttons</code>. В <code>button</code> редактор передает номер кнопки: <code>0</code> — «Вставить», <code>1</code> — «Отмена», <code>-1</code> — крестик в заголовке.
+<h2>Как установить и проверить</h2>
+<ol>
+	<li>Создайте папку плагина, положите в нее три файла и папку <code>resources</code> с иконками и установите плагин по инструкции <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-install/">Установка и удаление плагина</a>.</li>
+	<li>Откройте документ, поставьте курсор на пустую строку и на вкладке <strong>Плагины</strong> нажмите <strong>Штамп согласования</strong>. В окне плагина нажмите <strong>Вставить</strong>.</li>
+	<li>Дважды щелкните по штампу, смените статус и фамилию и нажмите <strong>Вставить</strong>.</li>
+	<li>Снова дважды щелкните по штампу: в окне должны быть новые данные. Закройте окно кнопкой <strong>Отмена</strong>.</li>
+	<li>Выделите штамп и потяните за маркер на правой стороне. После отпускания кнопки мыши штамп перерисуется: рамка станет шире, а текст не растянется.</li>
+</ol>
+В Таблицах штамп вставляется от активной ячейки, в Презентациях — в центр слайда. Если штамп не появляется, откройте консоль по инструкции <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/debugging/">Отладка плагина</a> и проверьте типы полей в параметре AddOleObject.
+<h2>Результат</h2>
+[[РИСУНОК 1 | рисунок 1 | Окно плагина при первом запуске: дата подставлена сегодняшняя]]
+
+[[РИСУНОК 2 | рисунок 2 | Штамп вставлен в документ размером 60 × 25 мм]]
+
+[[РИСУНОК 3 | рисунок 3 | После двойного щелчка и смены данных штамп перерисован]]
+
+[[РИСУНОК 4 | рисунок 4 | Повторный двойной щелчок: плагин прочитал данные из объекта]]
+
+[[РИСУНОК 5 | рисунок 5 | Штамп растянут за правый маркер. Текст не искажен: плагин перерисовал картинку под новый размер]]
+
+[[РИСУНОК 6 | рисунок 6 | Таблицы: штамп вставлен от ячейки C3 и изменен двойным щелчком]]
+
+[[РИСУНОК 7 | рисунок 7 | Презентации: штамп в центре слайда]]
+
+[[РИСУНОК 8 | рисунок 8 | Штамп согласования (скриншот)]]
+
+[[РИСУНОК 9 | рисунок 9 | Штамп согласования (скриншот)]]
+
+[[РИСУНОК 10 | рисунок 10 | Штамп согласования (скриншот)]]
+
+[[РИСУНОК 11 | рисунок 11 | Штамп согласования (скриншот)]]
+
+[[РИСУНОК 12 | рисунок 12 | Штамп согласования (скриншот)]]
+<h2>Особенности</h2>
+<ul>
+	<li><strong>GUID плагина нельзя менять.</strong> При двойном щелчке редактор запускает плагин по GUID, записанному в объекте. Если поменять GUID в новой версии плагина, уже вставленные объекты его не откроют.</li>
+	<li><strong>Размер — в миллиметрах.</strong> <code>width</code> и <code>height</code> задают размер объекта в документе, а <code>widthPix</code> и <code>heightPix</code> — размер картинки. Чтобы штамп не расплывался, рисуйте картинку с запасом: в примере — 8 пикселей на миллиметр.</li>
+	<li><strong>Функция обратного вызова не ждет вставки.</strong> На проверке callback AddOleObject пришел через 11 мс, когда объекта в документе еще не было: GetAllOleObjects вернул 0 объектов, а через 3 секунды — 1. Закрывать плагин в callback можно: штамп вставляется и после закрытия. Но искать новый объект сразу в callback бесполезно.</li>
+	<li><strong>Режим изменения размера идет без окна.</strong> Когда <code>info.resize</code> равно <code>true</code>, пользователь окна плагина не видит. Плагин должен сам перерисовать картинку, вызвать EditOleObject и закрыться.</li>
+	<li><strong>Неверные параметры не дают ошибки.</strong> На проверке AddOleObject с объектом в <code>data</code>, со строкой в <code>width</code> и с пустым <code>imgSrc</code> ничего не вставил, а callback пришел как обычно. Если объект не появился, сначала проверьте типы полей.</li>
+</ul>
+<h2>Как доработать</h2>
+<ul>
+	<li><strong>QR-код со ссылкой.</strong> Подключите библиотеку генерации QR-кодов, рисуйте код на canvas и храните ссылку в <code>data</code>: по двойному щелчку ссылку можно будет изменить.</li>
+	<li><strong>История согласования.</strong> Храните в <code>data</code> массив записей и добавляйте новую при каждом изменении статуса. На штампе показывайте последнюю, а в окне плагина — все.</li>
+</ul>

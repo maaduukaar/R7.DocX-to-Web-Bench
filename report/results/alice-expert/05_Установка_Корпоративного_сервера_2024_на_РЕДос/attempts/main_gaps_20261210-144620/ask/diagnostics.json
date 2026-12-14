@@ -1,0 +1,48 @@
+{
+  "status": "STUB_RESPONSE",
+  "url": "https://alice.yandex.ru/chat/01a25eeb-d566-4000-9b3a-8cf465ba25ef/",
+  "page": "A59B7CD7890B04904270A863B589DEC8",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796888863062,
+      "focus": {
+        "before": {
+          "focused": true,
+          "url": "https://alice.yandex.ru/",
+          "vis": "visible"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://alice.yandex.ru/",
+          "vis": "visible"
+        },
+        "page": "A59B7CD7890B04904270A863B589DEC8"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "url": "https://alice.yandex.ru/chat/01a25eeb-d566-4000-9b3a-8cf465ba25ef/",
+      "users": 1,
+      "assistants": 0,
+      "generating": true,
+      "promptLen": 0,
+      "vis": "visible",
+      "focus": true
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA",
+        "testId": "inputbase-textarea"
+      }
+    ],
+    "focus": false,
+    "url": "https://alice.yandex.ru/chat/01a25eeb-d566-4000-9b3a-8cf465ba25ef/",
+    "vis": "hidden"
+  }
+}

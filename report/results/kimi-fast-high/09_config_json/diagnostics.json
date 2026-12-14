@@ -1,0 +1,21 @@
+{
+  "status": "QUEUE_EXCLUDED",
+  "error": "Kimi UI error during response: Уведомление Слишком много людей сейчас общаются с Kimi. Подпишитесь, чтобы попасть в специальную приоритетную очередь! Понятно Перейти на другой план",
+  "url": "https://www.kimi.ai/",
+  "page": "02EA9C64058BF18E25123AA50CE2D87A",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796807045484
+    },
+    {
+      "phase": "confirmed"
+    }
+  ],
+  "dom": {
+    "controls": [],
+    "focus": false,
+    "url": "https://www.kimi.ai/",
+    "vis": "hidden"
+  }
+}

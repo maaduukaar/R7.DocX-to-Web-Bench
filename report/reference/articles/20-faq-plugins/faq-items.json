@@ -1,0 +1,62 @@
+[
+  {
+    "answer": "Проверьте параметр <code>minVersion</code> в <code>config.json</code>. Если он больше версии редактора, редактор не показывает плагин. Также убедитесь, что плагин лежит в правильной папке (см. следующий вопрос).\n\nОшибки загрузки видны в инструментах разработчика — как их открыть, см. в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/debugging/\" target=\"_blank\" rel=\"noopener\">«Отладка плагина»</a>.",
+    "heading": "Установка и запуск",
+    "question": "Плагин установлен, но его нет на вкладке «Плагины». Почему?"
+  },
+  {
+    "answer": "Установленные пользователем плагины лежат в папке профиля, встроенные — в папке установки редактора. Каждый плагин занимает отдельную папку с именем-идентификатором <code>{GUID}</code>.\n<table style=\"width: 100%; table-layout: fixed;\">\n<thead>\n<tr>\n<th style=\"width: 16%; text-align: center; vertical-align: middle;\"><strong>Система</strong></th>\n<th style=\"width: 42%; text-align: center; vertical-align: middle;\"><strong>Плагины пользователя</strong></th>\n<th style=\"width: 42%; text-align: center; vertical-align: middle;\"><strong>Встроенные плагины</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\">Windows</td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>%LOCALAPPDATA%\\R7-Office\\Editors\\data\\sdkjs-plugins</code></td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>C:\\Program Files\\R7-Office\\Editors\\editors\\sdkjs-plugins</code></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\">Linux</td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>~/.local/share/r7-office/editors/data/sdkjs-plugins</code></td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>/opt/r7-office/desktopeditors/editors/sdkjs-plugins</code></td>\n</tr>\n<tr>\n<td style=\"text-align: center; vertical-align: middle;\">macOS</td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>~/Library/Application Support/ru.nkt.r7-office-signature/data/sdkjs-plugins</code></td>\n<td style=\"vertical-align: middle; overflow-wrap: anywhere; word-break: break-word;\"><code>/Applications/R7-Office.app/Contents/Resources/editors/sdkjs-plugins</code></td>\n</tr>\n</tbody>\n</table>\nПодробнее — в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-install/\" target=\"_blank\" rel=\"noopener\">«Установка и удаление плагина»</a>",
+    "heading": "",
+    "question": "Где лежат файлы плагинов?"
+  },
+  {
+    "answer": "Это поведение редактора: когда вы запускаете плагин с вкладки «Плагины», работающий фоновый или оконный плагин останавливается. Учитывайте это при проектировании: не рассчитывайте, что два таких плагина будут работать одновременно.\n\nО типах плагинов — в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-types/\" target=\"_blank\" rel=\"noopener\">«Типы плагинов»</a>.",
+    "heading": "",
+    "question": "Почему при запуске одного плагина останавливается другой?"
+  },
+  {
+    "answer": "<code>callCommand</code> выполняет функцию внутри редактора: в ней доступен объект <code>Api</code> документа. <code>executeMethod</code> вызывает готовый метод редактора по имени, например вставку комментария или получение выделенного текста. <code>executeCommand</code> устарел: вместо него используйте <code>callCommand</code>.\n\nПодробнее — в статьях <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/how-plugin-works/\" target=\"_blank\" rel=\"noopener\">«Как плагин взаимодействует с редактором: callCommand, executeMethod и события»</a> и <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/asc-plugin/methods-plugins/\" target=\"_blank\" rel=\"noopener\">«Методы window.Asc.plugin: обзор»</a>.",
+    "heading": "Работа с документом",
+    "question": "Чем отличаются callCommand, executeMethod и executeCommand?"
+  },
+  {
+    "answer": "Не все методы есть во всех редакторах: в Документах доступно 77 методов, в Таблицах и Презентациях — по 35.\n\nПроверьте нужный метод в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugins-info/methods-support/\" target=\"_blank\" rel=\"noopener\">«Поддержка методов по редакторам»</a>.",
+    "heading": "",
+    "question": "Метод executeMethod работает в Документах, но не в Таблицах или Презентациях. Почему?"
+  },
+  {
+    "answer": "В Документах метод возвращает язык документа, и после смены языка результат меняется. В Таблицах метод всегда возвращает <code>en-US</code>, какой бы язык ни был задан.\n\nСм. <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/getdocumentlang/\" target=\"_blank\" rel=\"noopener\">GetDocumentLang</a>.",
+    "heading": "",
+    "question": "Почему GetDocumentLang в Таблицах всегда возвращает en-US?"
+  },
+  {
+    "answer": "Не передавайте новое значение пункта в поле <code>data</code> при обновлении — из-за этого появляется второй пункт. Храните значение в переменной плагина и читайте его оттуда при нажатии на пункт.\n\nСм. <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/updatecontextmenuitem/\" target=\"_blank\" rel=\"noopener\">UpdateContextMenuItem</a>.",
+    "heading": "",
+    "question": "Пункт контекстного меню дублируется после UpdateContextMenuItem. Что делать?"
+  },
+  {
+    "answer": "Используйте метод <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/executemethod/seteditingrestrictions/\" target=\"_blank\" rel=\"noopener\">SetEditingRestrictions</a>. Режимы:\n<ul>\n \t<li><code>comments</code> — можно только добавлять комментарии;</li>\n \t<li><code>readOnly</code> — только просмотр, комментарии тоже недоступны;</li>\n \t<li><code>forms</code> — можно заполнять только поля формы, обычный текст заблокирован;</li>\n \t<li><code>none</code> — снимает ограничения.</li>\n</ul>\nНеизвестное значение ничего не меняет.",
+    "heading": "",
+    "question": "Как запретить редактирование документа из плагина?"
+  },
+  {
+    "answer": "Опишите дополнительную вариацию плагина в массиве <code>variations</code> файла <code>config.json</code>. У каждой вариации свой HTML-файл и свои параметры окна.\n\nПодробнее — в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/plugin-variations/\" target=\"_blank\" rel=\"noopener\">«Окно «О программе» и настройки: вариации плагина»</a>.",
+    "heading": "Интерфейс плагина",
+    "question": "Как добавить окно «О программе» или окно настроек?"
+  },
+  {
+    "answer": "Используйте помощник ввода. Метод <code>createInputHelper</code> создаёт его, <code>getInputHelper</code> возвращает уже созданный. Показать и скрыть помощник можно методами <code>ShowInputHelper</code> и <code>UnShowInputHelper</code>.\n\nПодробнее — в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/input-helper/\" target=\"_blank\" rel=\"noopener\">«Подсказки при вводе текста: помощник ввода»</a>.",
+    "heading": "",
+    "question": "Как показывать подсказки при вводе текста?"
+  },
+  {
+    "answer": "Для этого есть группа методов <code>executeMethod</code>: <code>AddOleObject</code>, <code>EditOleObject</code>, <code>GetAllOleObjects</code>, <code>SelectOleObject</code> и <code>RemoveOleObject</code>.\n\nКак они работают вместе, описано в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/ole-objects/\" target=\"_blank\" rel=\"noopener\">«Работа с OLE-объектами»</a>.",
+    "heading": "",
+    "question": "Как вставить или изменить OLE-объект?"
+  },
+  {
+    "answer": "Подключите в <code>index.html</code> стили и скрипты, которые поставляются с редактором:\n<pre class=\"EnlighterJSRAW\" data-enlighter-language=\"html\">&lt;link rel=\"stylesheet\" href=\"../v1/plugins.css\"&gt;\n&lt;script src=\"../v1/plugins.js\"&gt;&lt;/script&gt;\n&lt;script src=\"../v1/plugins-ui.js\"&gt;&lt;/script&gt;</pre>\nПосле этого кнопки и поля ввода в плагине можно оформлять классами <code>btn-text-default</code> и <code>form-control</code>.\n\nПодробнее — в статье <a href=\"https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/plugin-styles/\" target=\"_blank\" rel=\"noopener\">«Оформление интерфейса плагина в стиле Р7»</a>.",
+    "heading": "",
+    "question": "Как оформить плагин в стиле редактора?"
+  }
+]

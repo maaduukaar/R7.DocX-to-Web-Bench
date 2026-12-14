@@ -1,0 +1,558 @@
+Разберу .docx напрямую, чтобы увидеть стили, таблицы и проверить фрагменты кода.
+Данные собраны полностью: код в .docx на месте (в извлечении ранее потерялись переносы строк), 11 таблиц, все ссылки извлечены. Сгенерирую исходник, чтобы исключить опечатки в 64 строках таблиц.
+Готово: .docx прочитала полностью (стили, гиперссылки, списки, 11 таблиц, блоки кода), при первом извлечении потерялись только переносы строк в коде — проверила по стилям абзацев и восстановила дословно.
+
+## 1) Исходник для вкладки «Код»
+
+```text
+executeMethod вызывает готовый метод редактора по имени: плагин передаёт имя метода и параметры, а редактор возвращает результат в функцию callback.
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("ИмяМетода", [параметры], function (result) {
+    // результат доступен только здесь
+});</pre>
+
+Например, получить выделенный текст:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">window.Asc.plugin.executeMethod("GetSelectedText", [], function (text) {
+    console.log(text);
+});</pre>
+
+Как executeMethod соотносится с callCommand и событиями и когда что выбирать, рассказано в статье «Как плагин взаимодействует с редактором».
+
+<h2>Как пользоваться справочником</h2>
+Методы разделены на 11 групп по задачам. Найдите группу по тому, что нужно сделать, и откройте страницу метода: там описаны параметры, возвращаемое значение и пример.
+В колонке <strong>Редакторы</strong> указано, где работает метод:
+<ul>
+ 	<li><strong>Все</strong> — в редакторах документов, таблиц и презентаций;</li>
+ 	<li><strong>Документы</strong> — только в редакторе документов.</li>
+</ul>
+Если плагин работает в нескольких редакторах, проверяйте тип редактора в <code>window.Asc.plugin.info.editorType</code> перед вызовом метода, который есть только в документах.
+
+<h2>Текст и выделение</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getselectedtext/">GetSelectedText</a></td>
+<td>Возвращает выделенный текст</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getselectiontype/">GetSelectionType</a></td>
+<td>Возвращает тип текущего выделения</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/inputtext/">InputText</a></td>
+<td>Вставляет текст в документ</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/pastetext/">PasteText</a></td>
+<td>Вставляет текст</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/pastehtml/">PasteHtml</a></td>
+<td>Вставляет HTML</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/replacetextsmart/">ReplaceTextSmart</a></td>
+<td>Заменяет абзацы выделения текстом из массива</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/searchandreplace/">SearchAndReplace</a></td>
+<td>Находит и заменяет текст</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removeselectedcontent/">RemoveSelectedContent</a></td>
+<td>Удаляет выделенный фрагмент</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Курсор</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/movecursortostart/">MoveCursorToStart</a></td>
+<td>Перемещает курсор в начало документа</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/movecursortoend/">MoveCursorToEnd</a></td>
+<td>Перемещает курсор в конец документа</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Элементы управления содержимым</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcontentcontrol/">AddContentControl</a></td>
+<td>Добавляет пустой элемент управления содержимым</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcontentcontrolcheckbox/">AddContentControlCheckBox</a></td>
+<td>Добавляет флажок</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcontentcontroldatepicker/">AddContentControlDatePicker</a></td>
+<td>Добавляет поле выбора даты</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcontentcontrollist/">AddContentControlList</a></td>
+<td>Добавляет список</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcontentcontrolpicture/">AddContentControlPicture</a></td>
+<td>Добавляет изображение</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getallcontentcontrols/">GetAllContentControls</a></td>
+<td>Возвращает все элементы управления содержимым</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getcurrentcontentcontrol/">GetCurrentContentControl</a></td>
+<td>Возвращает идентификатор текущего элемента</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getcurrentcontentcontrolpr/">GetCurrentContentControlPr</a></td>
+<td>Возвращает свойства текущего элемента</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/insertandreplacecontentcontrols/">InsertAndReplaceContentControls</a></td>
+<td>Вставляет или заменяет элементы с данными</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/movecursortocontentcontrol/">MoveCursorToContentControl</a></td>
+<td>Перемещает курсор к элементу</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removecontentcontrol/">RemoveContentControl</a></td>
+<td>Удаляет элемент, сохраняя содержимое</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removecontentcontrols/">RemoveContentControls</a></td>
+<td>Удаляет несколько элементов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/selectcontentcontrol/">SelectContentControl</a></td>
+<td>Выделяет элемент</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Комментарии</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addcomment/">AddComment</a></td>
+<td>Добавляет комментарий</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/changecomment/">ChangeComment</a></td>
+<td>Изменяет указанный комментарий</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getallcomments/">GetAllComments</a></td>
+<td>Возвращает все комментарии документа</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/movetocomment/">MoveToComment</a></td>
+<td>Перемещает курсор к комментарию</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removecomments/">RemoveComments</a></td>
+<td>Удаляет комментарии</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Рецензирование</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/acceptreviewchanges/">AcceptReviewChanges</a></td>
+<td>Принимает исправления</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/rejectreviewchanges/">RejectReviewChanges</a></td>
+<td>Отклоняет исправления</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/movetonextreviewchange/">MoveToNextReviewChange</a></td>
+<td>Переходит к следующему или предыдущему исправлению</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/setdisplaymodeinreview/">SetDisplayModeInReview</a></td>
+<td>Задаёт режим отображения исправлений</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>OLE-объекты</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/addoleobject/">AddOleObject</a></td>
+<td>Добавляет OLE-объект в текущую позицию</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/changeoleobject/">ChangeOleObject</a></td>
+<td>Изменяет OLE-объект по InternalId</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/changeoleobjects/">ChangeOleObjects</a></td>
+<td>Изменяет несколько OLE-объектов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/editoleobject/">EditOleObject</a></td>
+<td>Редактирует OLE-объект</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getalloleobjects/">GetAllOleObjects</a></td>
+<td>Возвращает данные OLE-объектов плагина</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/insertoleobject/">InsertOleObject</a></td>
+<td>Вставляет OLE-объект в текущую позицию</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removeoleobject/">RemoveOleObject</a></td>
+<td>Удаляет OLE-объект</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removeoleobjects/">RemoveOleObjects</a></td>
+<td>Удаляет несколько OLE-объектов</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/selectoleobject/">SelectOleObject</a></td>
+<td>Выделяет OLE-объект</td>
+<td>Документы</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Изображения</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getimagedatafromselection/">GetImageDataFromSelection</a></td>
+<td>Возвращает данные первого выделенного изображения</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/putimagedatatoselection/">PutImageDataToSelection</a></td>
+<td>Заменяет выделенное изображение</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Документ и файл</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/convertdocument/">ConvertDocument</a></td>
+<td>Конвертирует документ в Markdown или HTML</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getfilehtml/">GetFileHTML</a></td>
+<td>Возвращает содержимое файла в HTML</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getfiletodownload/">GetFileToDownload</a></td>
+<td>Возвращает текущий файл в заданном формате</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getfields/">GetFields</a></td>
+<td>Возвращает все поля в виде текста</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/openfile/">OpenFile</a></td>
+<td>Открывает файл с полями</td>
+<td>Документы</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/setproperties/">SetProperties</a></td>
+<td>Задаёт свойства документа</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getversion/">GetVersion</a></td>
+<td>Возвращает версию редактора</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getfontlist/">GetFontList</a></td>
+<td>Возвращает список шрифтов</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Макросы</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getmacros/">GetMacros</a></td>
+<td>Возвращает макросы документа</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/setmacros/">SetMacros</a></td>
+<td>Записывает макросы в документ</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Плагины и окно плагина</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getinstalledplugins/">GetInstalledPlugins</a></td>
+<td>Возвращает установленные плагины</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/installplugin/">InstallPlugin</a></td>
+<td>Устанавливает плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/updateplugin/">UpdatePlugin</a></td>
+<td>Обновляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/removeplugin/">RemovePlugin</a></td>
+<td>Удаляет плагин</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/showbutton/">ShowButton</a></td>
+<td>Показывает или скрывает кнопки окна плагина</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/showinputhelper/">ShowInputHelper</a></td>
+<td>Показывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/unshowinputhelper/">UnShowInputHelper</a></td>
+<td>Скрывает помощник ввода</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/startaction/">StartAction</a></td>
+<td>Начинает длительную операцию</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/endaction/">EndAction</a></td>
+<td>Завершает длительную операцию</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Совместная работа и защита</h2>
+
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Что делает</th>
+<th>Редакторы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/coauthoringchatsendmessage/">CoAuthoringChatSendMessage</a></td>
+<td>Отправляет сообщение в чат соавторов</td>
+<td>Все</td>
+</tr>
+<tr>
+<td><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/onencryption/">OnEncryption</a></td>
+<td>Шифрует документ</td>
+<td>Все</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Смотрите также</h2>
+<ul>
+ 	<li>«Как плагин взаимодействует с редактором: callCommand, executeMethod и события»</li>
+ 	<li><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/events/events-plugins/">События</a></li>
+ 	<li><a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/methods-plugin-methods-plugin/methods-plugins/">Методы window.Asc.plugin: обзор</a></li>
+</ul>
+```
+
+## 2) Отчёт для редактора
+
+```markdown
+# Отчёт для редактора: «executeMethod: методы по задачам»
+
+## Поля записи
+- Заголовок записи: executeMethod: методы по задачам
+- Версия продукта: в .docx не указана — нужно заполнить
+- Рекомендуемые статьи: в .docx нет; подходят: «Как плагин взаимодействует с редактором:
+  callCommand, executeMethod и события» (упомянута во вводном абзаце), «События» и
+  «Методы window.Asc.plugin: обзор» (оба указаны в «Смотрите также» с адресами)
+
+## Состав
+Разделов H2 — 13, H3 — 0, H4 — 0, H5 — 0; шагов (ol) — 0; блоков кода — 2;
+примечаний — 0; таблиц — 11; рисунков — 0; иконок — 0.
+Строк с методами в таблицах — 64 (8 + 2 + 13 + 5 + 4 + 9 + 2 + 8 + 2 + 9 + 2).
+
+## Рисунки для загрузки
+Нет
+Повторяются файлы: Нет
+Рисунки без подписи в .docx (подпись предложена ИИ): Нет
+
+## Что изменено при вёрстке (без изменения смысла)
+- Заголовок статьи (стиль «Заголовок 1») вынесен в поле «Заголовок записи», из тела удалён (раздел 2 регламента).
+- Заголовки .docx «Заголовок 2» преобразованы в H2; жирность внутри заголовков не встречалась (п. 3 алгоритма).
+- Маркеры «Все» и «Документы» в списке раздела «Как пользоваться справочником» выделены <strong> — как в .docx (п. 6 алгоритма).
+- Идентификатор window.Asc.plugin.info.editorType обёрнут в <code> — значение-параметр по правилу выделения кода в строке (4.10; в .docx он набран обычным шрифтом, жирности и стиля кода не было).
+- Названия методов в таблицах оформлены ссылками без <strong> внутри текста ссылки (4.9); их адреса взяты из гиперссылок .docx, ничего не придумано.
+- Ручное оглавление, строка версии, блок «Рекомендуемые статьи», примечания рецензента, сноски, рисунки — в .docx отсутствуют, удалять нечего.
+- Опечаток и отступлений от типографики стайлгайда не найдено: кавычки «ёлочки», длинные тире с пробелами и буква «ё» в исходнике уже в норме.
+
+## Исправления в коде
+Нет. Все команды перенесены символ в символ (обе выдержки JavaScript — стилем «Code»,
+кавычки прямые, отступы сохранены, экранировать `<`, `>`, `&` не потребовалось).
+
+## Вопросы к автору (смысл, не вёрстка)
+1. **Ссылка на статью «Как плагин взаимодействует с редактором»** — во вводном абзаце
+   и в первом пункте «Смотрите также» название статьи приведено текстом без адреса.
+   В исходнике оставлено текстом. Нужна ли ссылка и какой адрес?
+2. **Язык блоков кода** — обе выдержки написаны на JavaScript, но в разрешённом наборе
+   EnlighterJS из регламента (shell, powershell, json, xml, yaml, ini, sql, generic)
+   javascript отсутствует; выбран generic. Подтвердите, что это ожидаемо, либо
+   разрешите язык javascript.
+```
+
+Пара пояснений сверх отчёта: заголовок статьи и блок «Смотрите также» обработаны по регламенту (заголовок — в поле записи, «Смотрите также» — обычный раздел, потому что в .docx он оформлен как «Заголовок 2»). Если захотите сверить руками — файл с исходником тоже сохранён: [source_executeMethod.txt](https://alice.yandex.ru/rpc/gproxy/get_source_file?FileGuid=10607480-f44911f1-a149b2a1-c9261552).

@@ -1,0 +1,55 @@
+{
+  "status": "QUOTA_LIMIT",
+  "error": "DeepSeek UI error: Server is busy. Usage limit reached. Your usage limit will reset on Dec 11, 2026 at 00:00. Got it",
+  "url": "https://chat.deepseek.com/a/chat/s/88bcac49-ef8b-4c42-a11a-3d06dca460f3",
+  "page": "A6210F48EF0F60698B62AEEA4F4556B0",
+  "submit": [
+    {
+      "phase": "clicked",
+      "submittedAtMs": 1796863238684,
+      "focus": {
+        "before": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "after": {
+          "focused": true,
+          "url": "https://chat.deepseek.com/",
+          "vis": "visible"
+        },
+        "page": "A6210F48EF0F60698B62AEEA4F4556B0"
+      }
+    },
+    {
+      "phase": "confirmed",
+      "cleared": true,
+      "completion": false,
+      "count": 2,
+      "focused": true,
+      "session": true,
+      "stop": false,
+      "url": "https://chat.deepseek.com/a/chat/s/88bcac49-ef8b-4c42-a11a-3d06dca460f3",
+      "vis": "visible"
+    }
+  ],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA"
+      },
+      {
+        "disabled": false,
+        "label": null,
+        "role": "dialog",
+        "tag": "DIV"
+      }
+    ],
+    "focus": true,
+    "url": "https://chat.deepseek.com/a/chat/s/88bcac49-ef8b-4c42-a11a-3d06dca460f3",
+    "vis": "visible"
+  }
+}

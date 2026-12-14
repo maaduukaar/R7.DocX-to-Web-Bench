@@ -1,0 +1,381 @@
+<h1>Установка Корпоративного сервера 2024 на РЕД ОС</h1>
+
+<h2>Системные требования</h2>
+<ul>
+ 	<li>Поддерживается только 64-битная архитектура;</li>
+ 	<li>Процессор: рекомендуется от 2 ядер;</li>
+ 	<li>Оперативная память: рекомендуется от 8 Гб;</li>
+ 	<li>Свободное место на жестком диске: рекомендуется от 50 Гб;</li>
+ 	<li><a href="https://support.r7-office.ru/corporate-server2024/general_r7server/na-kakie-os-vozmozhno-ustanovit/" target="_blank" rel="noopener">Операционная система из перечня поддерживаемых</a>;</li>
+ 	<li>Подключение к сети Интернет;</li>
+ 	<li>Требуется сертификат типа wildcard.</li>
+</ul>
+[note type="important"]Минимальные системные требования рассчитаны при одновременной работе до 300 пользователей.[/note]
+
+[wbcr_text_snippet id="38915"]
+<h2>1. Скачайте архив Р7 Диск для установки и положите его на ВМ</h2>
+Рекомендуем, для корректной установки, архив разместите в директории, отличной от <code>/root</code>, например в <code>/mnt</code> или <code>/tmp</code>.
+<h2>2. Перейдите в директорию с архивом</h2>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">cd /mnt</pre>
+<h2>3. Распаковка</h2>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">unzip RedOS_*.zip</pre>
+<h2>4. Установка</h2>
+<h3>4.1. SSL инсталляция</h3>
+Для корректной работы Корпоративного сервера 2024 обязательно требуется настройка HTTPS. Перед установкой скопируйте <code>crt</code> и <code>key</code> файлы в папку <code>sslcert</code>.
+
+[note type="attention"]Потребуется использовать SSL сертификат типа wildcard с соответствующей А записью (пример, <code>*.yourdomain.ru</code>) на используемом DNS сервере в сети сервера.[/note]
+
+[note type="important"]Имя файла должно содержать название домена и расширение. Рекомендуем в <code>.crt</code> указывать всю цепочку сертификатов, домен, промежуточные и корневой.
+
+Например, для домена <code>r7.ru</code> имена файлов должны быть <code>r7.ru.crt</code> и <code>r7.ru.key</code>.[/note]
+
+При работе с самоподписанными сертификатами скопируйте сертификаты в каталог:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo cp имя_сертификата.crt /etc/pki/ca-trust/source/anchors/</pre>
+Затем выполните команду:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo update-ca-trust extract</pre>
+<h3>4.2. Добавьте права на исполнение скрипту</h3>
+<h4>4.2.1. Online установка</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">chmod +x online_installer.sh</pre>
+<h4>4.2.2. Offline установка</h4>
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">chmod +x offline_installer.sh</pre>
+[note type="important"]В папку <code>./distr</code> положите ISO-образ установочного диска операционной системы. Файл должен быть с расширением <code>.iso</code>. Данный образ вы можете скачать с официального сайта производителя.[/note]
+<h3>4.3. Запустите установку</h3>
+[note type="important"]
+
+Перед установкой Корпоративного сервера 2024 в offline режиме отключите внешние репозитории, чтобы избежать ошибок при разрешении зависимостей.
+
+1. Проверьте список подключенных репозиториев:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">dnf repolist</pre>
+2. Отключите внешние репозитории с помощью команды:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">dnf config-manager --disable yandex-browser-release base kernels6 updates</pre>
+Где,
+<ul>
+ 	<li><code>yandex-browser-release base kernels6 updates</code> - названия репозиториев из полученного списка.</li>
+</ul>
+После отработки скрипта установки Корпоративного сервера 2024, включить внешние репозитории:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">dnf config-manager --enable yandex-browser-release base kernels6 updates</pre>
+[/note]
+
+Если установка online:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo bash ./online_installer.sh</pre>
+Если установка offline:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">sudo bash  ./offline_installer.sh</pre>
+На запрос пароля для <code>sudo</code> ввести его.
+<h4>4.3.1. В процессе установки</h4>
+<h5>4.3.1.1. Чистая установка</h5>
+Если требуется выполнить чистую установку (удалит имеющуюся инсталляцию Р7 Диск и зависимости):
+<ul>
+ 	<li>Выберите <strong>Да</strong>:</li>
+</ul>
+[caption id="" align="aligncenter" width="657"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-20.png"><img class="wp-image-23505 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-20.png" alt="" width="657" height="217" /></a> Окно подтверждения чистой установки Корпоративного сервера 2024[/caption]
+<h5>4.3.1.2. Установка СУБД на локальную ВМ</h5>
+Для установки PostgreSQL (при инсталляции всё в одном) на локальный компьютер:
+<ul>
+ 	<li>Выберите <strong>Да</strong>.</li>
+</ul>
+Если PostgreSQL будет на другой ВМ, то:
+<ul>
+ 	<li>Выберите <strong>Нет</strong>:</li>
+</ul>
+[caption id="" align="aligncenter" width="661"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-1-1.png"><img class="wp-image-23506 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-1-1.png" alt="" width="661" height="220" /></a> Окно выбора установки PostgreSQL на локальную виртуальную машину[/caption]
+<h5>4.3.1.3. Установка Сервера документов</h5>
+[caption id="" align="aligncenter" width="656"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-2-1.png"><img class="wp-image-23507 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-2-1.png" alt="" width="656" height="220" /></a> Окно выбора установки Сервера документов[/caption]
+
+Для его установки:
+<ul>
+ 	<li>Выберите <strong>Да</strong>.</li>
+</ul>
+Если Сервер документов находится на другой ВМ, то:
+<ul>
+ 	<li>Выберите <strong>Нет</strong>.</li>
+</ul>
+Также, необходимо сделать А запись в DNS <code>ds.r7.ru</code>, где <code>r7.ru</code> — Ваш домен.
+
+Пример добавленной А записи в DNS у провайдера Selectel указан на скриншоте:
+
+[caption id="" align="aligncenter" width="930"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-3-1.png"><img class="wp-image-23508 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-3-1.png" alt="" width="930" height="355" /></a> Пример А-записи для Сервера документов в панели управления DNS провайдера Selectel[/caption]
+<h6>4.3.1.3.1. Секрет для DS и формирования JWT</h6>
+Необходимо ввести секрет (Набор цифр, букв и спецсимволов. Длина от 8 символов) для защищённого доступа Р7 Диска и Сервера документов:
+
+[caption id="" align="aligncenter" width="654"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-4-1.png"><img class="wp-image-23509 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-4-1.png" alt="" width="654" height="218" /></a> Окно ввода секрета для Сервера документов и формирования JWT[/caption]
+<h6>4.3.1.3.2. Пароль для Базы Данных DS</h6>
+Ввести пароль для пользователя <code>ds</code>, который будет создан в PostgreSQL для доступа к БД <code>ds</code>:
+
+[caption id="" align="aligncenter" width="618"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-5-1.png"><img class="wp-image-23510 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-5-1.png" alt="" width="618" height="220" /></a> Окно ввода пароля базы данных Сервера документов[/caption]
+<h5>4.3.1.4. Установка api и web диска</h5>
+Основное приложения Р7 Диска и веба (статика) сайта:
+
+[caption id="" align="aligncenter" width="658"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-6-1.png"><img class="wp-image-23511 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-6-1.png" alt="" width="658" height="220" /></a> Окно выбора установки API и веб-интерфейса Р7 Диска[/caption]
+
+Для его установки:
+<ul>
+ 	<li>Выбрать <strong>Да</strong>.</li>
+</ul>
+<h5>4.3.1.5. Тип СУБД Р7 Диск</h5>
+[caption id="" align="aligncenter" width="381"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-7-1.png"><img class="wp-image-23512 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-7-1.png" alt="" width="381" height="261" /></a> Окно выбора типа СУБД Р7 Диска[/caption]
+<ul>
+ 	<li>Выбрать <strong>PostgreSQL</strong>.</li>
+</ul>
+<h5>4.3.1.6. Создание БД</h5>
+Создать ли БД <code>cddisk</code> для работы приложения:
+
+[caption id="" align="aligncenter" width="379"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-8-1.png"><img class="wp-image-23513 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-8-1.png" alt="" width="379" height="197" /></a> Окно подтверждения создания базы данных Р7 Диска[/caption]
+<ul>
+ 	<li>Выбрать<strong> Да</strong>.</li>
+</ul>
+Если создание БД не требуется, и Вы её создали самостоятельно:
+<ul>
+ 	<li>Выбрать <strong>Нет</strong>.</li>
+</ul>
+<h5>4.3.1.7. Хост СУБД</h5>
+[caption id="" align="aligncenter" width="386"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-9-1.png"><img class="wp-image-23514 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-9-1.png" alt="" width="386" height="221" /></a> Окно ввода адреса хоста СУБД[/caption]
+
+При локальной установки:
+<ul>
+ 	<li>Выбрать <strong>Ок</strong>.</li>
+</ul>
+Если СУБД установлена отдельно:
+<ul>
+ 	<li>Указать IP-адрес или имя хоста.</li>
+</ul>
+<h5>4.3.1.8. Порт СУБД</h5>
+По умолчанию <code>5432</code> используется. Если Вы настроили другой, указать верный:
+
+[caption id="" align="aligncenter" width="601"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-1.png"><img class="aligncenter size-full wp-image-71511" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-1.png" alt="" width="601" height="201" /></a> Окно ввода порта СУБД[/caption]
+
+&nbsp;
+<h5>4.3.1.9. Пользователь cddisk</h5>
+Обязательно оставить по умолчанию <code>cddisk</code>:
+<ul>
+ 	<li>Нажать <strong>Ок</strong>:</li>
+</ul>
+[caption id="" align="aligncenter" width="657"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-11-1.png"><img class="wp-image-23516 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-11-1.png" alt="" width="657" height="219" /></a> Окно ввода имени пользователя базы данных cddisk[/caption]
+<h5>4.3.1.10. Пароль для пользователя cddisk</h5>
+Ввести пароль для пользователя <code>cddisk</code>:
+
+[caption id="" align="aligncenter" width="596"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-1-1.png"><img class="aligncenter size-full wp-image-71512" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-1-1.png" alt="" width="596" height="203" /></a> Окно ввода пароля пользователя базы данных cddisk[/caption]
+
+&nbsp;
+<h5>4.3.1.11. coremachinkey от Корпоративного сервера 2024</h5>
+Изменить на актуальный, если есть Корпоративный сервер 2024 и нажмите ОК.
+
+Если нет, нажмите Ок без редактирования:
+
+[caption id="" align="aligncenter" width="651"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-13-1.png"><img class="wp-image-23518 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-13-1.png" alt="" width="651" height="224" /></a> Окно настройки параметра coremachinkey Корпоративного сервера 2024[/caption]
+<h5>4.3.1.12. Настройка https</h5>
+[caption id="" align="aligncenter" width="658"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-14-1.png"><img class="wp-image-23519 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-14-1.png" alt="" width="658" height="213" /></a> Окно выбора настройки HTTPS[/caption]
+
+Если выполнили пункт 5.1:
+<ul>
+ 	<li>Выберите <strong>Да</strong>.</li>
+</ul>
+В ином случае:
+<ul>
+ 	<li>Выберете <strong>Нет</strong>.</li>
+</ul>
+<h5>4.3.1.13. Укажите домен</h5>
+[caption id="" align="aligncenter" width="385"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-15-1.png"><img class="wp-image-23520 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-15-1.png" alt="" width="385" height="220" /></a> Окно ввода основного домена Корпоративного сервера 2024[/caption]
+
+Необходимо указать домен, в котором у Вас созданы записи.
+
+Например, при домене <code>r7.ru</code>, необходимо создать запись <code>disk.r7.ru</code>. Пример записи в Selectel ниже:
+
+[caption id="" align="aligncenter" width="1024"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-16-1.png"><img class="wp-image-23521 size-large aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-16-1-1024x97.png" alt="" width="1024" height="97" /></a> Пример DNS-записи для поддомена Р7 Диска в панели управления Selectel[/caption]
+
+В значении указываем именно <code>r7.ru</code>, не созданную А запись.
+<h5>4.3.1.14. Префикс Р7 Диск</h5>
+[caption id="" align="aligncenter" width="382"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-17-1.png"><img class="wp-image-23522 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-17-1.png" alt="" width="382" height="217" /></a> Окно ввода префикса Р7 Диска[/caption]
+
+Указать имя, которое будет открываться в браузере для веб р7-Диска.
+
+Например, если Вы хотите, чтобы открылся Р7 Диск по адресу <code>disk.r7.ru</code>, то указать нужно именно <code>disk</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS, пример в п.5.3.1.13.
+<h5>4.3.1.15. Префикс Р7-Управление</h5>
+[caption id="" align="aligncenter" width="382"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-18-1.png"><img class="wp-image-23523 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-18-1.png" alt="" width="382" height="214" /></a> Окно ввода префикса Р7-Управление[/caption]
+
+Указать имя, которое будет открываться в браузере для веб админ панели.
+
+Например, если Вы хотите, чтобы открылся Р7-Управление по адресу <code>admin.r7.ru</code>, то указать нужно именно <code>admin</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS. Пример ниже:
+
+[caption id="" align="aligncenter" width="1024"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-19-1.png"><img class="wp-image-23524 size-large aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-19-1-1024x100.png" alt="" width="1024" height="100" /></a> Пример DNS-записи для панели Р7-Управление[/caption]
+<h5>4.3.1.16. Префикс Р7-контакты</h5>
+Указать имя, которое будет открываться в браузере для веб контакты.
+
+Например, если Вы хотите, чтобы открылся Р7 Контакты по адресу <code>contacts.r7.ru</code>, то указать нужно именно <code>contacts</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS:
+
+[caption id="" align="aligncenter" width="610"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-24.png"><img class="wp-image-23529 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-24.png" alt="" width="610" height="213" /></a> Пример DNS-записи для веб-клиента Р7 Контакты[/caption]
+<h5>4.3.1.17. Префикс Р7 Проекты</h5>
+[caption id="" align="aligncenter" width="729"]<a href="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-20.png"><img class="wp-image-24364 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-20.png" alt="" width="729" height="278" /></a> Окно ввода префикса Р7 Проекты[/caption]
+
+Указать имя, которое будет открываться в браузере для веб клиента проектов.
+
+[note type="clarification"]Например, если вы хотите, чтобы открылся Р7 Проекты по адресу <code>projects.r7.ru</code>, то указать нужно именно <code>projects</code>, без указания домена.[/note]
+
+Также, необходимо сделать соответствующую <strong>А</strong> запись в <strong>DNS</strong>.
+<h5>4.3.1.18. Префикс Р7 Страницы</h5>
+[caption id="" align="aligncenter" width="600"]<a href="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-0.png"><img class="aligncenter wp-image-33558 size-full" src="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-0-e1759238364541.png" alt="" width="600" height="198" /></a> Окно ввода префикса Р7 Страницы[/caption]
+
+Указать имя, которое будет открываться в браузере для «Страницы».
+
+[note type="clarification"]Например, если вы хотите, чтобы открылся Р7 Страницы по адресу <code>pages.r7.ru</code>, то указать нужно именно <code>pages</code> без указания домена.[/note]
+
+Также, необходимо сделать соответствующую <strong>А</strong> запись в <strong>DNS</strong>.
+<h5>4.3.1.19. Префикс Р7 Формы</h5>
+[caption id="" align="aligncenter" width="600"]<a href="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-1-1.png"><img class="aligncenter wp-image-33559 size-full" src="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-1-1-e1759238612709.png" alt="" width="600" height="199" /></a> Окно ввода префикса Р7 Формы[/caption]
+
+Указать имя, которое будет открываться в браузере для «Формы».
+
+[note type="clarification"]Например, если вы хотите, чтобы открылся Р7 Формы по адресу <code>forms.r7.ru</code>, то указать нужно именно <code>forms</code> без указания домена.[/note]
+
+Также, необходимо сделать соответствующую <strong>А</strong> запись в <strong>DNS</strong>.
+<h5>4.3.1.20. Локализация интерфейса</h5>
+[caption id="attachment_71575" align="aligncenter" width="598"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-111.png"><img class="wp-image-71575 size-full" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-111.png" alt="" width="598" height="201" /></a> Окно выбора языка интерфейса Корпоративного сервера 2024[/caption]
+
+Выбрать язык локализации интерфейса Корпоративного сервера 2024. Для выбора русского языка введите <code>ru</code>.
+<h5>4.3.1.21. Префикс Р7 Почта</h5>
+[caption id="" align="aligncenter" width="382"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-20-1.png"><img class="wp-image-23525 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-20-1.png" alt="" width="382" height="214" /></a> Окно ввода префикса Р7 Почта[/caption]
+
+Указать имя, которое будет открываться в браузере для веб клиенты почты.
+
+Например, если Вы хотите, чтобы открылся Р7 Почта по адресу <code>mail.r7.ru</code>, то указать нужно именно <code>mail</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS. Пример ниже:
+
+[caption id="" align="aligncenter" width="1024"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-21.png"><img class="wp-image-23526 size-large aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-21-1024x104.png" alt="" width="1024" height="104" /></a> Пример DNS-записи для веб-клиента Р7 Почта[/caption]
+<h5>4.3.1.22. Префикс Р7 Календарь</h5>
+[caption id="" align="aligncenter" width="381"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-22.png"><img class="wp-image-23527 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-22.png" alt="" width="381" height="217" /></a> Окно ввода префикса Р7 Календарь[/caption]
+
+Указать имя, которое будет открываться в браузере для веб календаря.
+
+Например, если Вы хотите, чтобы открылся Р7 Календарь по адресу <code>calendar.r7.ru</code>, то указать нужно именно <code>calendar</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS. Пример ниже:
+
+[caption id="" align="aligncenter" width="1024"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-23.png"><img class="wp-image-23528 size-large aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-23-1024x101.png" alt="" width="1024" height="101" /></a> Пример DNS-записи для веб-клиента Р7 Календарь[/caption]
+<h5>4.3.1.23. Префикс Сервер документов</h5>
+[caption id="" align="aligncenter" width="602"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-25.png"><img class="wp-image-23530 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-25.png" alt="" width="602" height="201" /></a> Окно ввода префикса Сервера документов[/caption]
+
+Указать имя, которое будет открываться в браузере для Сервера документов.
+
+Например, если Вы хотите, чтобы Сервер документов открылся по адресу <code>ds.r7.ru</code>, то указать нужно именно <code>ds</code>, без указания домена.
+
+Также, необходимо сделать соответствующую А запись в DNS.
+<h4>4.3.2. Установка Р7 Почтовый сервер</h4>
+[note type="important"]Рекомендуем, перед продолжением инсталляции, прописать записи в DNS, для работы почтового сервера.
+
+Необходимо добавить запись А (<code>mx.your-domain.ru</code>) и обратную запись, а также запись MX и TXT <code>v=spf1 +mx ~all</code>.
+
+Пример:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">MX r7.ru TTL Приоритет
+mx.r7.ru 300 10
+TXT r7.ru TTL
+v=spf1+mx~all 300
+A mx.vr7.ru TTL
+33.195.16.110 300</pre>
+[/note]
+
+[note type="attention"]Если Вы выбрали установки без HTTPS, то, после инсталляции, почтовый сервер работать не будет.
+
+Для его работы необходимо положить сертификаты по пути:
+<pre class="EnlighterJSRAW" data-enlighter-language="generic">smtpd_tls_cert_file = /etc/nginx/ssl/r7.ru.crt
+smtpd_tls_key_file = /etc/nginx/ssl/r7.ru.key</pre>
+Где: <code>r7.ru</code> — имя вашего домена, который ввели в п.5.3.1.13.[/note]
+
+[caption id="" align="aligncenter" width="655"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-19.png"><img class="wp-image-21184 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-19.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="655" height="216" /></a> Окно выбора установки почтового сервера[/caption]
+
+Если требуется установка:
+<ul>
+ 	<li>Выберите <strong>Да</strong>.</li>
+</ul>
+Если не требуется установка:
+<ul>
+ 	<li>Выберите <strong>Нет</strong>.</li>
+</ul>
+<h5>4.3.2.1. Введите MX запись</h5>
+[caption id="" align="aligncenter" width="655"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-20.png"><img class="wp-image-21185 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-20.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="655" height="211" /></a> Окно ввода имени MX-записи для почтового сервера[/caption]
+
+Укажите имя MX записи, которая сделана или будет сделана в DNS, без домена.
+
+Если MX запись выглядит, как <code>mx.r7.ru</code>, то ввести необходимо просто <code>mx</code>.
+<h5>4.3.2.2. Укажите IP-адрес</h5>
+[caption id="" align="aligncenter" width="655"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-21.png"><img class="wp-image-21186 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-21.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="655" height="216" /></a> Окно ввода внешнего IP-адреса почтового сервера[/caption]
+
+Укажите внешний IP-адрес сервера, для корректной работы почтового сервера.
+
+Если указать приватный внутренний IP-адрес, то почта будет работать только внутри сети организации.
+<h5>4.3.2.3. Для PostgresSQL (если была выбрана данная БД)</h5>
+<h6>4.3.2.3.1. Пароль postfix для почтовой БД</h6>
+[caption id="" align="aligncenter" width="600"]<a href="https://support.r7-office.ru/wp-content/uploads/2025/10/ustanovka-r7-disk-na-redos-2.png"><img class="size-full wp-image-33698 aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2025/10/ustanovka-r7-disk-na-redos-2.png" alt="" width="600" height="199" /></a> Окно ввода пароля пользователя postfix для почтовой базы данных[/caption]
+
+Укажите пароль для пользователя <code>postfix</code>, для действий в БД.
+<h6>4.3.2.3.2. Адрес сервера БД PostgreSQL для postfix</h6>
+[caption id="" align="aligncenter" width="600"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-11.png"><img class="aligncenter size-full wp-image-71513" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-11.png" alt="" width="600" height="199" /></a> Окно ввода адреса сервера PostgreSQL для postfix[/caption]
+
+Укажите адрес сервера БД PostgreSQL для postfix. Если БД устанавливается локально оставьте <code>127.0.0.1</code>
+<h6>4.3.2.3.3. Порт сервера БД PostgreSQL для postfix</h6>
+[caption id="" align="aligncenter" width="598"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-12.png"><img class="aligncenter size-full wp-image-71514" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-12.png" alt="" width="598" height="198" /></a> Окно ввода порта сервера PostgreSQL для postfix[/caption]
+
+Укажите порт сервера БД PostgreSQL для postfix. Стандартный порт - <code>5432</code>.
+<h6>4.3.2.3.4. Имя сервера БД PostgreSQL для postfix</h6>
+[caption id="" align="aligncenter" width="595"]<a href="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-13.png"><img class="aligncenter size-full wp-image-71515" src="http://support.r7-office.ru/wp-content/uploads/2023/12/ustanovka-r7-disk-redos-10-1-13.png" alt="" width="595" height="200" /></a> Окно ввода имени сервера базы данных PostgreSQL для postfix[/caption]
+
+Укажите имя сервера БД PostgreSQL для postfix.
+<h5>4.3.2.4. Установка SpamAssassin</h5>
+[caption id="" align="aligncenter" width="657"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-24.png"><img class="wp-image-21189 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-24.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="657" height="328" /></a> Окно выбора установки SpamAssassin[/caption]
+
+Если требуется установка:
+<ul>
+ 	<li>Выберите <strong>1</strong>.</li>
+</ul>
+Если не требуется установка:
+<ul>
+ 	<li>Выберите <strong>2</strong>.</li>
+</ul>
+<h5>4.3.2.5. Установка OpenDKIM</h5>
+[caption id="" align="aligncenter" width="654"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-25.png"><img class="wp-image-21190 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-25.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="654" height="211" /></a> Окно выбора установки OpenDKIM[/caption]
+
+Если требуется установка:
+<ul>
+ 	<li>Выберите <strong>Да</strong>.</li>
+</ul>
+Если не требуется установка:
+<ul>
+ 	<li>Выберите <strong>Нет</strong>.</li>
+</ul>
+После инсталляции в консоли будет предложено сделать TXT запись:
+
+[caption id="" align="aligncenter" width="1249"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-26.png"><img class="wp-image-21191 size-full aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/09/ustanovka-r7-disk-na-os-astra-linux-i-debian-26.png" alt="Установка Р7 Диск на ОС Astra Linux и Debian" width="1249" height="166" /></a> Пример TXT-записи для OpenDKIM в выводе установщика[/caption]
+
+Затем требуется перезагрузка.
+<h3>4.4. Перезагрузить сервер</h3>
+Для корректной работоспособности системы требуется перезагрузка:
+
+[caption id="" align="aligncenter" width="810"]<a href="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-2-1.png"><img class="aligncenter wp-image-33561 size-full" src="https://support.r7-office.ru/wp-content/uploads/2024/09/ustanovka-korporativnogo-servera-2024-na-os-alt-linux-10-2-1-e1759239098591.png" alt="" width="810" height="102" /></a> Запрос на перезагрузку сервера после завершения установки[/caption]
+
+На вопрос о перезагрузке системы введите «Да» и нажмите Enter.
+<h3>4.5. Перейти по URL</h3>
+<h2>5. По завершении почтовый сервер можно добавить для интеграции следующим образом</h2>
+<code>https://admin.example.ru/organizations/edit/1/mail-servers</code>:
+
+[caption id="" align="aligncenter" width="1024"]<a href="https://support.r7-office.ru/wp-content/uploads/2025/03/server-dokumentov-na-astra-0.png"><img class="aligncenter wp-image-33366 size-large" src="https://support.r7-office.ru/wp-content/uploads/2025/03/server-dokumentov-na-astra-0-e1759156784419-1024x511.png" alt="" width="1024" height="511" /></a> Раздел настройки почтовых серверов в панели администрирования[/caption]
+
+Укажите настройки почтового сервера, для интеграции установите чек-бокс, добавьте значение в поле ключ:
+
+[caption id="" align="aligncenter" width="1206"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/2.png"><img class="size-full wp-image-24547 aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/2.png" alt="" width="1206" height="609" /></a> Форма настройки параметров почтового сервера для интеграции[/caption]
+
+Ключ можно найти в консоли после завершения инсталляции или в логе установки:
+
+[caption id="" align="aligncenter" width="920"]<a href="https://support.r7-office.ru/wp-content/uploads/2023/12/3.png"><img class="size-full wp-image-24548 aligncenter" src="https://support.r7-office.ru/wp-content/uploads/2023/12/3.png" alt="" width="920" height="159" /></a> Ключ интеграции почтового сервера в выводе установщика[/caption]
+
+Первоначальные данные для авторизации:
+
+Логин: <code>superadmin</code>
+
+Пароль: <code>superadmin</code>
+
+[note type="attention"]При публикации портала в публичную сеть потребуется изменить пароли для указанных учетных данных![/note]

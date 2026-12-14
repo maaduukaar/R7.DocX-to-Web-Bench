@@ -1,0 +1,150 @@
+Готово. Ниже — исходник для вкладки «Код» (статья «Часто задаваемые вопросы: плагины») и отчёт для редактора.
+
+**1) Исходный текст статьи**
+
+```
+Здесь собраны короткие ответы на вопросы, которые чаще всего возникают при разработке плагинов для Редакторов документов Р7. Подробности — в статьях по ссылкам.
+
+<h2>Установка и запуск</h2>
+
+<h3>Плагин установлен, но его нет на вкладке «Плагины». Почему?</h3>
+
+Проверьте параметр <code>minVersion</code> в <code>config.json</code>. Если он больше версии редактора, редактор не показывает плагин. Также убедитесь, что плагин лежит в правильной папке (см. следующий вопрос). Ошибки загрузки видны в инструментах разработчика — как их открыть, см. в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/debugging/">«Отладка плагина»</a>.
+
+<h3>Где лежат файлы плагинов?</h3>
+
+Установленные пользователем плагины лежат в папке профиля, встроенные — в папке установки редактора. Каждый плагин занимает отдельную папку с именем-идентификатором <code>{GUID}</code>.
+
+<table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Плагины пользователя</th>
+<th>Встроенные плагины</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%LOCALAPPDATA%\R7-Office\Editors\data\sdkjs-plugins</code></td>
+<td><code>C:\Program Files\R7-Office\Editors\editors\sdkjs-plugins</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.local/share/r7-office/editors/data/sdkjs-plugins</code></td>
+<td><code>/opt/r7-office/desktopeditors/editors/sdkjs-plugins</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/ru.nkt.r7-office-signature/data/sdkjs-plugins</code></td>
+<td><code>/Applications/R7-Office.app/Contents/Resources/editors/sdkjs-plugins</code></td>
+</tr>
+</tbody>
+</table>
+
+Подробнее — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-install/">«Установка и удаление плагина»</a>.
+
+<h3>Почему при запуске одного плагина останавливается другой?</h3>
+
+Это поведение редактора: когда вы запускаете плагин с вкладки «Плагины», работающий фоновый или оконный плагин останавливается. Учитывайте это при проектировании: не рассчитывайте, что два таких плагина будут работать одновременно. О типах плагинов — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/get-started/plugin-types/">«Типы плагинов»</a>.
+
+<h2>Работа с документом</h2>
+
+<h3>Чем отличаются callCommand, executeMethod и executeCommand?</h3>
+
+<code>callCommand</code> выполняет функцию внутри редактора: в ней доступен объект <code>Api</code> документа. <code>executeMethod</code> вызывает готовый метод редактора по имени, например вставку комментария или получение выделенного текста. <code>executeCommand</code> устарел: вместо него используйте <code>callCommand</code>. Подробнее — в статьях <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/how-plugin-works/">«Как плагин взаимодействует с редактором: callCommand, executeMethod и события»</a> и <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/methods-plugin-methods-plugin/methods-plugins/">«Методы window.Asc.plugin: обзор»</a>.
+
+<h3>Метод executeMethod работает в Документах, но не в Таблицах или Презентациях. Почему?</h3>
+
+Не все методы есть во всех редакторах: в Документах доступно 77 методов, в Таблицах и Презентациях — по 35. Проверьте нужный метод в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugins-info/methods-support/">«Поддержка методов по редакторам»</a>.
+
+<h3>Почему GetDocumentLang в Таблицах всегда возвращает en-US?</h3>
+
+В Документах метод возвращает язык документа, и после смены языка результат меняется. В Таблицах метод всегда возвращает <code>en-US</code>, какой бы язык ни был задан. См. <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/getdocumentlang/">GetDocumentLang</a>.
+
+<h3>Пункт контекстного меню дублируется после UpdateContextMenuItem. Что делать?</h3>
+
+Не передавайте новое значение пункта в поле <code>data</code> при обновлении — из-за этого появляется второй пункт. Храните значение в переменной плагина и читайте его оттуда при нажатии на пункт. См. <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/updatecontextmenuitem/">UpdateContextMenuItem</a>.
+
+<h3>Как запретить редактирование документа из плагина?</h3>
+
+Используйте метод <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-structure/plugin-code/methods-plugin/executemethod/seteditingrestrictions/">SetEditingRestrictions</a>.
+
+Режимы:
+<ul>
+ 	<li><code>comments</code> — можно только добавлять комментарии;</li>
+ 	<li><code>readOnly</code> — только просмотр, комментарии тоже недоступны;</li>
+ 	<li><code>forms</code> — можно заполнять только поля формы, обычный текст заблокирован;</li>
+ 	<li><code>none</code> — снимает ограничения.</li>
+</ul>
+
+Неизвестное значение ничего не меняет.
+
+<h2>Интерфейс плагина</h2>
+
+<h3>Как добавить окно «О программе» или окно настроек?</h3>
+
+Опишите дополнительную вариацию плагина в массиве <code>variations</code> файла <code>config.json</code>. У каждой вариации свой HTML-файл и свои параметры окна. Подробнее — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/plugin-variations/">«Окно „О программе“ и настройки: вариации плагина»</a>.
+
+<h3>Как показывать подсказки при вводе текста?</h3>
+
+Используйте помощник ввода. Метод <code>createInputHelper</code> создаёт его, <code>getInputHelper</code> возвращает уже созданный. Показать и скрыть помощник можно методами <code>ShowInputHelper</code> и <code>UnShowInputHelper</code>. Подробнее — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/input-helper/">«Подсказки при вводе текста: помощник ввода»</a>.
+
+<h3>Как вставить или изменить OLE-объект?</h3>
+
+Для этого есть группа методов <code>executeMethod</code>: <code>AddOleObject</code>, <code>EditOleObject</code>, <code>GetAllOleObjects</code>, <code>SelectOleObject</code> и <code>RemoveOleObject</code>. Как они работают вместе, описано в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/ole-objects/">«Работа с OLE-объектами»</a>.
+
+<h3>Как оформить плагин в стиле редактора?</h3>
+
+Подключите в <code>index.html</code> стили и скрипты, которые поставляются с редактором:
+
+<pre class="EnlighterJSRAW" data-enlighter-language="xml">&lt;link rel="stylesheet" href="../v1/plugins.css"&gt;
+&lt;script src="../v1/plugins.js"&gt;&lt;/script&gt;
+&lt;script src="../v1/plugins-ui.js"&gt;&lt;/script&gt;</pre>
+
+После этого кнопки и поля ввода в плагине можно оформлять классами <code>btn-text-default</code> и <code>form-control</code>. Подробнее — в статье <a href="https://support.r7-office.ru/desktop-editors/developers-de/plugins/plugin-development/plugin-styles/">«Оформление интерфейса плагина в стиле Р7»</a>.
+```
+
+**2) Отчёт для редактора**
+
+```
+# Отчёт для редактора: «Часто задаваемые вопросы: плагины»
+
+## Поля записи
+- Заголовок записи: Часто задаваемые вопросы: плагины
+- Версия продукта: 2026.3.1.3296–2026.3.1.3906 (в .docx указан диапазон — см. вопрос 2)
+- Рубрика: Справочная информация
+- Адрес записи: /desktop-editors/developers-de/plugins/plugins-info/faq-plugins/ (не меняется)
+- Автор: Александр Поляков
+- Рекомендуемые статьи: в .docx нет; подходят статьи, на которые есть ссылки в тексте («Отладка плагина», «Установка и удаление плагина», «Типы плагинов» и др.)
+
+## Состав
+Разделов H2 — 3, H3 — 12, H4 — 0, H5 — 0; шагов (ol) — 0; блоков кода — 1;
+примечаний — 0; таблиц — 1; рисунков — 0; иконок — 0. Ссылок — 13.
+
+## Рисунки для загрузки
+Нет.
+Повторяются файлы: Нет
+Рисунки без подписи в .docx: Нет
+
+## Что изменено при вёрстке (без изменения смысла)
+- «Десктоп редакторов Р7» → «Редакторов документов Р7» по стайлгайду (вводный абзац).
+- Группы вопросов («Установка и запуск», «Работа с документом», «Интерфейс плагина») оформлены H2, вопросы — H3 (в .docx группы — «Заголовок 3», вопросы — жирные абзацы).
+- Имена методов, параметров и файлов (callCommand, executeMethod, minVersion, config.json, variations, data, createInputHelper, en-US, index.html, классы btn-text-default и form-control, пути из таблицы) выделены <code>.
+- В названии статьи-ссылки вложенные кавычки приведены к лапкам: «Окно „О программе“ и настройки: вариации плагина».
+- В ячейке macOS перенос строки внутри пути заменён пробелом.
+- Блоку кода с HTML-фрагментом присвоен язык xml.
+- Удалены служебные элементы: шапка «Nov 18, 2026 · @Alexandr», маркер «Текст статьи», служебный раздел в конце .docx (см. вопросы 1, 3, 4).
+
+## Исправления в коде
+- Экранированы символы < и > во фрагменте HTML: <link …> → &lt;link …&gt;, <script …> → &lt;script …&gt; и т. д.
+- Экранированные кавычки \" внутри кода заменены на прямые " (артефакт Word).
+Остальное перенесено символ в символ.
+
+## Вопросы к автору (смысл, не вёрстка)
+1. **Замена существующей страницы** — из служебного блока: статья полностью заменяет текущую страницу «Часто задаваемые вопросы: Плагины и макросы», адрес не меняется; вопросы о макросах VBA и глобальных макросах убраны. Подтвердить замену и перенос вопросов про макросы в раздел макросов. В исходник этот блок не включён.
+2. **Диапазон версий** — в поле «Версия» указан диапазон «2026.3.1.3296 -- 2026.3.1.3906»: допустимо ли диапазон в поле версии или заполнить одной версией.
+3. **Ссылки на неопубликованные страницы** — статья ссылается на страницы из задач OPPO-156 (getdocumentlang, updatecontextmenuitem, seteditingrestrictions), OPPO-157 (input-helper, ole-objects) и OPPO-158 (methods-support): публиковать FAQ после закрытия этих задач или сверить адреса при публикации.
+4. **Замена ссылок по карте редиректов** — служебная пометка «При уплощении адресов» требует заменить все ссылки на новые адреса из карты редиректов, чтобы не вести читателя через цепочку 301: если это произойдёт до публикации, ссылки в исходнике устареют.
+5. **Отсылка «см. следующий вопрос»** — вопросы в статье не пронумерованы, текстовая отсылка в первом ответе работает только как текст: оставить как есть или пронумеровать вопросы.
+```

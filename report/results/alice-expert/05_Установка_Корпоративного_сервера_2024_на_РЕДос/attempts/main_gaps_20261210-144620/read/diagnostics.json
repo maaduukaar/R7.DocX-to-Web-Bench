@@ -1,0 +1,20 @@
+{
+  "status": "STUB_RESPONSE",
+  "url": "https://alice.yandex.ru/chat/01a25eeb-d566-4000-9b3a-8cf465ba25ef/",
+  "page": "0B33B4D63245C162E3809854CC55DD82",
+  "submit": [],
+  "dom": {
+    "controls": [
+      {
+        "disabled": false,
+        "label": null,
+        "role": null,
+        "tag": "TEXTAREA",
+        "testId": "inputbase-textarea"
+      }
+    ],
+    "focus": false,
+    "url": "https://alice.yandex.ru/chat/01a25eeb-d566-4000-9b3a-8cf465ba25ef/",
+    "vis": "visible"
+  }
+}

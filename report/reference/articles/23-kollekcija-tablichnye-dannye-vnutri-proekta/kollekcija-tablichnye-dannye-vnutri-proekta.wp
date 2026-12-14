@@ -1,0 +1,146 @@
+<h1>Коллекция (табличные данные) внутри Проекта</h1>
+
+Коллекция - это табличная структура данных, которая создаётся внутри проекта и используется как справочник данных.
+
+Коллекция позволяет:
+<ul>
+ 	<li>Хранить структурированные данные в виде таблицы;</li>
+ 	<li>Управлять колонками и строками;</li>
+ 	<li>Использовать данные коллекции внутри задач;</li>
+ 	<li>Централизованно обновлять данные для всех связанных задач.</li>
+</ul>
+<h2><strong>1. Создание коллекции</strong></h2>
+<ol>
+ 	<li>Открыть нужный проект;</li>
+ 	<li>Нажать на иконку <img class="size-full wp-image-55946 alignnone" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-1.jpg" alt="" width="6" height="17" /> у проекта;</li>
+ 	<li>Выбрать «Добавить коллекцию»;<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta.jpg"><img class="aligncenter size-full wp-image-55945" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta.jpg" alt="" width="383" height="345" /></a></li>
+ 	<li>Открывается форма «Создание коллекции».</li>
+</ol>
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-2.jpg"><img class="aligncenter size-full wp-image-55947" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-2.jpg" alt="" width="616" height="469" /></a>
+<h2>2. Настройки при создании коллекции</h2>
+В форме пользователь настраивает/указывает:
+<ul>
+ 	<li>Расположение - проект, в котором будет находиться коллекция;</li>
+ 	<li>Название - имя коллекции;</li>
+ 	<li>Цвет - цвет иконки коллекции (визуальная настройка).</li>
+</ul>
+<h2>3. Добавление столбцов</h2>
+В форме создания коллекции пользователь сразу задаёт структуру таблицы.
+
+Колонки можно добавлять через кнопку «Добавить столбец».
+
+Типы столбцов:
+<ul>
+ 	<li>Текст</li>
+ 	<li>Число</li>
+ 	<li>Email</li>
+ 	<li>Дата</li>
+ 	<li>Телефон</li>
+</ul>
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-3.jpg"><img class="aligncenter size-full wp-image-55948" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-3.jpg" alt="" width="623" height="295" /></a>
+
+Поле «1 столбец» означает, что таблица должна содержать минимум один столбец, но пользователь может сразу добавить несколько колонок.
+
+Например:
+<h2><a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-4-1.jpg"><img class="aligncenter wp-image-55952 size-full" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-4-1.jpg" alt="" width="922" height="48" /></a>4. Сохранение</h2>
+После нажатия «Сохранить» создаётся таблица коллекции.
+
+Внутри коллекции пользователь может:
+<ul>
+ 	<li>добавлять новые столбцы;</li>
+ 	<li>удалять столбцы;</li>
+ 	<li>добавлять строки;</li>
+ 	<li>редактировать данные.</li>
+</ul>
+<h2>5. Подключение коллекции к задачам</h2>
+Чтобы использовать коллекцию в задачах, необходимо вызвать меню проекта, нажав на иконку <img class="alignnone size-full wp-image-55946" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-1.jpg" alt="" width="6" height="17" /> рядом с названием проекта. Выбрать пункт «Редактировать».<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-6.jpg"><img class="aligncenter wp-image-55953 size-full" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-6.jpg" alt="" width="218" height="295" /></a>В открывшемся окне выбрать пункт «Пользовательские поля».
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-7.jpg"><img class="aligncenter size-full wp-image-55954" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-7.jpg" alt="" width="614" height="627" /></a>
+
+В окне «Пользовательские поля»:
+<ol>
+ 	<li>Нажать «Добавить поле»;</li>
+ 	<li>Выбрать тип «Коллекции»;</li>
+ 	<li>Выбрать нужную коллекцию.</li>
+</ol>
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-5.jpg"><img class="aligncenter size-full wp-image-55950" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-5.jpg" alt="" width="623" height="617" /></a>
+<h2>6. Настройка отображаемых колонок</h2>
+Коллекция может содержать много столбцов, но в задаче пользователь выбирает какие именно столбцы будут отображаться.
+
+Например для коллекции «Клиенты»
+
+<a href="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-8.jpg"><img class="aligncenter size-full wp-image-55955" src="http://support.r7-office.ru/wp-content/uploads/2026/06/kollekcija-tablichnye-dannye-vnutri-proekta-8.jpg" alt="" width="1396" height="133" /></a>
+
+В задаче можно показывать только:
+<ul>
+ 	<li>Имя</li>
+ 	<li>Email</li>
+ 	<li>Статус</li>
+</ul>
+<h2>7. Использование в задаче и особенности работы</h2>
+В задаче появляется поле «Коллекция», в которой пользователь:
+<ol>
+ 	<li>нажимает на поле;</li>
+ 	<li>выбирает строку из коллекции<strong>.</strong></li>
+</ol>
+После выбора отображаются выбранные атрибуты.
+<h3>Использование коллекции в задачах</h3>
+Коллекции можно использовать как пользовательское поле внутри задач.
+<h3>Подключение коллекции</h3>
+<ol>
+ 	<li>Открыть «Редактирование» Проекта;</li>
+ 	<li>Перейти в «Пользовательские поля»;</li>
+ 	<li>Активировать поле типа «Коллекции»;</li>
+ 	<li>Выбрать нужную коллекцию.</li>
+</ol>
+После этого поле становится доступным в задачах проекта.
+<h3><strong>Синхронизация данных</strong></h3>
+Все изменения в коллекции автоматически синхронизируются с задачами. Если в коллекции изменились данные каких-либо полей, то эти изменения автоматически отображаются во всех задачах, где используется эта строка коллекции.
+<h3>Удаление колонок</h3>
+Если колонка удаляется из коллекции:
+<ul>
+ 	<li>Колонка исчезает из таблицы;</li>
+ 	<li>Колонка исчезает из блока «Пользовательские поля»<strong>;</strong></li>
+ 	<li>Все данные этой колонки удаляются из задач.</li>
+</ul>
+<h3>Добавление новых колонок</h3>
+При добавлении новой колонки:
+<ul>
+ 	<li>колонка появляется в таблице коллекции;</li>
+ 	<li>она становится доступной для отображения.</li>
+</ul>
+Но новая колонка не появляется автоматически в задачах, пользователь должен вручную включить её отображение через «Пользовательские поля».
+<h3>Поведение при отсутствии колонок</h3>
+Если пользователь удалил все колонки коллекции:
+<ul>
+ 	<li><strong>В настройках </strong>
+<ul>
+ 	<li>Коллекция остаётся в системе;</li>
+ 	<li>Отображается пустое поле «Нет данных».</li>
+</ul>
+</li>
+ 	<li><strong>В задаче </strong>
+<ul>
+ 	<li>Поле Коллекции остаётся, но показывает сообщение «Нет данных»;</li>
+ 	<li>Выбор строки становится невозможным.</li>
+</ul>
+</li>
+</ul>
+<h3>Корзина (Trash)</h3>
+Удалённые коллекции теперь отображаются в Корзине, в которой пользователь может:
+<ul>
+ 	<li>видеть удалённые коллекции;</li>
+ 	<li>восстанавливать их при необходимости.</li>
+</ul>
+<h3><strong>Права доступа
+</strong></h3>
+При создании новой коллекции, автор коллекции:
+<ul>
+ 	<li>получает Full Access;</li>
+ 	<li>отображается с ролью «Владелец».</li>
+</ul>
+Дополнительно
+<ul>
+ 	<li>Все участники Проекта по умолчанию приобретают право на просмотр коллекции;</li>
+ 	<li>Владелец или участник с полным доступом может изменить права других участников.</li>
+</ul>
